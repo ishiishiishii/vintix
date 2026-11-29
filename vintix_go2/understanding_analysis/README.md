@@ -22,7 +22,7 @@ Notion: [現状理解解析（ロボット・エキスパート・AD）](https:/
 | A1 | ロボット仕様一覧表 | `tables/robot_specs.csv`（**済**） |
 | A2 | 観測ベクトル内訳 | `tables/obs_layout.md`（**済**） |
 | A3 | 行動の意味・範囲・統計 | `tables/action_stats.csv`（**済**） |
-| A4 | 関節分布ヒストグラム | `figures/joint_*_hist.png` |
+| A4 | 関節分布ヒストグラム | `figures/joint_*_hist.png`（**済**） |
 | A5 | 無次元化後の比較 | `figures/joint_*_nondim_hist.png` |
 | B1 | 同一入力でのエキスパート出力差 | `tables/expert_same_input.csv` |
 | B2 | PCA / UMAP・t-SNE | `figures/embedding_*.png` |
@@ -45,6 +45,12 @@ cd /workspace/vintix_go2/understanding_analysis
 ```
 
 ## 実行ログ
+
+### 2026-11-29 16:15 UTC — A4 関節分布ヒストグラム
+- **分かったこと:** 役割別（hip/thigh/calf）に重ねると、**thigh の関節角オフセット**で MiniCheetah が +0.3〜0.5 rad 側に別山、**calf** で A1 が −0.5〜−0.3 rad 側に別山。行動オフセットでも calf は Go1 寄り正・MiniCheetah 寄り負で山がずれ、A3 の平均差が分布形状としても見える。H5 の `proprio_observation` は **33 次元**（前回行動なし）。`dof_vel` は観測スケール 0.05 を戻して [rad/s] で描画
+- **実行内容:** `scripts/a4_joint_histograms.py`。各機学習後半 ≈5×10⁴ step。12 関節パネル＋役割集約図。学習コードは未変更
+- **結果:** `figures/joint_dof_pos_offset_hist.png` / `joint_dof_vel_hist.png` / `joint_action_offset_hist.png` / `joint_role_dof_pos_offset_hist.png` / `joint_role_action_offset_hist.png`、`results/a4_joint_histograms.json`
+- **次:** A5（無次元化後の比較）
 
 ### 2026-11-29 15:35 UTC — A3 行動パイプライン + 走行統計
 - **分かったこと:** 行動はトルクではなく `target_dof_pos = clip(action) * 0.25 + default_dof_pos`。学習後半のオフセット平均 [rad] は Go1 **+0.082** / Go2 **+0.041** / A1 **≈0** / MiniCheetah **-0.121**（機体間差 ≈0.20 rad）。前脚 calf の平均は Go1 正・A1 負。MiniCheetah は関節名が異なり横断比較には役割対応が必要
