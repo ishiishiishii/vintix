@@ -1,0 +1,131 @@
+{
+  "roll_win_target": 200,
+  "robots": {
+    "go1": {
+      "meta": {
+        "path": "/workspace/vintix_go2/data/go1_trajectories/trajectories_env_0000.h5",
+        "n_chunks": 21,
+        "n_steps": 1000746,
+        "n_episodes": 29478,
+        "return_min": -3.3713150145485997,
+        "return_max": 22.551222073612735,
+        "return_mean": 0.19209620592127885,
+        "return_std": 2.5774944382590945,
+        "length_mean": 33.948911052310194,
+        "length_median": 14.0,
+        "length_p90": 41.0,
+        "frac_fullish_ge900": 0.01251780989212294
+      },
+      "early_late": {
+        "k": 2947,
+        "early_return_mean": -0.606251425770875,
+        "early_return_std": 0.4746598537426374,
+        "late_return_mean": 3.8387988367159926,
+        "late_return_std": 7.118747846902279,
+        "delta_return_mean": 4.445050262486868,
+        "early_length_mean": 11.988802171700033,
+        "late_length_mean": 192.24058364438412,
+        "delta_length_mean": 180.2517814726841,
+        "early_frac_ge900": 0.0,
+        "late_frac_ge900": 0.12521208008143875
+      }
+    },
+    "go2": {
+      "meta": {
+        "path": "/workspace/vintix_go2/data/go2_trajectories/data_1M/trajectories_env_0000.h5",
+        "n_chunks": 21,
+        "n_steps": 1000922,
+        "n_episodes": 15993,
+        "return_min": -3.0633023977279663,
+        "return_max": 21.35077562252991,
+        "return_mean": 0.38769298225328536,
+        "return_std": 3.65852602399676,
+        "length_mean": 62.585005940098796,
+        "length_median": 15.0,
+        "length_p90": 107.0,
+        "frac_fullish_ge900": 0.02920027512036516
+      },
+      "early_late": {
+        "k": 1599,
+        "early_return_mean": -0.620758716844656,
+        "early_return_std": 0.2955200335137411,
+        "late_return_mean": 7.507876456309738,
+        "late_return_std": 8.730787397267123,
+        "delta_return_mean": 8.128635173154393,
+        "early_length_mean": 11.804252657911194,
+        "late_length_mean": 394.1119449656035,
+        "delta_length_mean": 382.3076923076923,
+        "early_frac_ge900": 0.0,
+        "late_frac_ge900": 0.29205753595997497
+      }
+    },
+    "a1": {
+      "meta": {
+        "path": "/workspace/vintix_go2/data/a1_trajectories/trajectories_env_0000.h5",
+        "n_chunks": 21,
+        "n_steps": 1000101,
+        "n_episodes": 20569,
+        "return_min": -2.227926567895338,
+        "return_max": 20.830074280500412,
+        "return_mean": 0.4664471187707619,
+        "return_std": 3.2068257175381105,
+        "length_mean": 48.621760902328745,
+        "length_median": 16.0,
+        "length_p90": 47.0,
+        "frac_fullish_ge900": 0.026253099324225777
+      },
+      "early_late": {
+        "k": 2056,
+        "early_return_mean": -0.3450386795734043,
+        "early_return_std": 0.24322381144400435,
+        "late_return_mean": 5.899215516899931,
+        "late_return_std": 8.347214311839272,
+        "delta_return_mean": 6.244254196473335,
+        "early_length_mean": 10.70330739299611,
+        "late_length_mean": 324.60943579766536,
+        "delta_length_mean": 313.90612840466923,
+        "early_frac_ge900": 0.0,
+        "late_frac_ge900": 0.26264591439688717
+      }
+    },
+    "minicheetah": {
+      "meta": {
+        "path": "/workspace/vintix_go2/data/minicheetah_trajectories/trajectories_env_0000.h5",
+        "n_chunks": 21,
+        "n_steps": 1000837,
+        "n_episodes": 15377,
+        "return_min": -1.2367704659700394,
+        "return_max": 20.432057878002524,
+        "return_mean": 0.32903534236635,
+        "return_std": 3.6337457329505773,
+        "length_mean": 65.08662287832477,
+        "length_median": 14.0,
+        "length_p90": 41.0,
+        "frac_fullish_ge900": 0.04584769460883137
+      },
+      "early_late": {
+        "k": 1537,
+        "early_return_mean": -0.5327905395923961,
+        "early_return_std": 0.1523683707483833,
+        "late_return_mean": 7.286928583064591,
+        "late_return_std": 8.8415085418217,
+        "delta_return_mean": 7.819719122656987,
+        "early_length_mean": 10.888093689004554,
+        "late_length_mean": 503.6005204944697,
+        "delta_length_mean": 492.71242680546516,
+        "early_frac_ge900": 0.0,
+        "late_frac_ge900": 0.4586857514638907
+      }
+    }
+  },
+  "figures": [
+    "/workspace/vintix_go2/understanding_analysis/figures/reward_over_history_episode_return.png",
+    "/workspace/vintix_go2/understanding_analysis/figures/reward_over_history_episode_length.png",
+    "/workspace/vintix_go2/understanding_analysis/figures/reward_over_history_rolling_overlay.png"
+  ],
+  "tables": [
+    "/workspace/vintix_go2/understanding_analysis/tables/reward_over_history.csv",
+    "/workspace/vintix_go2/understanding_analysis/tables/reward_over_history.md"
+  ],
+  "definition": "Episode return = sum of per-step reward between step_num==0 resets. Order = H5 chunk start index then within-chunk time (PPO collection order). env_0000 only (one parallel env)."
+}

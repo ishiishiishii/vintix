@@ -29,7 +29,7 @@ Notion: [現状理解解析（ロボット・エキスパート・AD）](https:/
 | B3 | 歩容比較 | `tables/gait_metrics.csv`（**済**・H5 オフライン） |
 | B4 | 中間表現 CKA（任意） | `tables/cka.csv` |
 | C1 | AD データセット構造 | `results/batch_sample.json`（**済**） |
-| C2 | 履歴の改善プロット | `figures/reward_over_history.png` |
+| C2 | 履歴の改善プロット | `figures/reward_over_history_*.png`（**済**） |
 | C3 | 報酬スケール比較 | `tables/reward_scale.csv` |
 | D1 | 論文↔コード対応表 | `tables/ad_paper_code_map.md` |
 | D2 | 順伝播 shape 追跡 | `results/forward_shapes.json` |
@@ -45,6 +45,13 @@ cd /workspace/vintix_go2/understanding_analysis
 ```
 
 ## 実行ログ
+
+### 2026-11-29 19:42 UTC — C2 履歴の改善プロット
+- **分かったこと:** 4 機ともエピソード累積報酬は収集順で**明確に改善**する（early→late の Δ return: Go1 **+4.4** / Go2 **+8.1** / A1 **+6.2** / MiniCheetah **+7.8**）。初期は短い転倒（len≈11–12、return≈−0.5）が大半で、エピソード番号の後半 10% で return と完走寄り長さが跳ねる（frac≥900: 0→0.13〜0.46）。AD の「上達の履歴」前提はデータ上は満たされる。ただしエピソード数ベースでは改善が末尾に集中し、窓の一様サンプルでは成功区間の重みがステップ数に比例して増える
+- **実行内容:** `scripts/c2_reward_over_history.py`（CPU）。H5 `env_0000` を `step_num==0` で分割しエピソード return / length を収集順プロット。学習コード未変更
+- **結果:** `figures/reward_over_history_episode_return.png` / `_episode_length.png` / `_rolling_overlay.png`、`tables/reward_over_history.*`、`results/c2_reward_over_history.json`
+- **次:** C3（報酬スケール比較）
+
 
 ### 2026-11-29 19:06 UTC — C1 AD データセット構造
 - **分かったこと:** 学習設定どおり 1 サンプルは長さ **1024** の連続窓（`observation` `[1024,33]`、`action`/`prev_action` `[1024,12]`、`prev_reward` `[1024,1]`）。バッチは `[4, 1024, …]`。トークンは **1 ステップ＝1 トークン**で `(prev_reward, prev_action, observation) → action`（emb 127+127+2=256）。H5 は 4 機とも chunks 21・proprio 33 次元。Go1 sample0 では `step_num==0` が **82** 回（学習初期の短い転倒エピソードが連なる）。Go1 窓数 **624635**
