@@ -23,7 +23,7 @@ Notion: [現状理解解析（ロボット・エキスパート・AD）](https:/
 | A2 | 観測ベクトル内訳 | `tables/obs_layout.md`（**済**） |
 | A3 | 行動の意味・範囲・統計 | `tables/action_stats.csv`（**済**） |
 | A4 | 関節分布ヒストグラム | `figures/joint_*_hist.png`（**済**） |
-| A5 | 無次元化後の比較 | `figures/joint_*_nondim_hist.png` |
+| A5 | 無次元化後の比較 | `figures/joint_*_nondim_hist.png`（**済**） |
 | B1 | 同一入力でのエキスパート出力差 | `tables/expert_same_input.csv` |
 | B2 | PCA / UMAP・t-SNE | `figures/embedding_*.png` |
 | B3 | 歩容比較 | `tables/gait_metrics.csv` |
@@ -45,6 +45,12 @@ cd /workspace/vintix_go2/understanding_analysis
 ```
 
 ## 実行ログ
+
+### 2026-11-29 16:50 UTC — A5 無次元化後の比較
+- **分かったこと:** 角速度を ω0=√(g/L) で割っても機体間の分布差はほぼ縮まない（役割別 mean の std 比 = shrink_ratio: hip **0.99** / thigh **1.06** / calf **0.97**）。脚長は 0.400–0.485 m と近いため ω0 差は小さい。関節角・行動オフセットはもともと \[rad\]（無次元）で、A4 の thigh/calf 山ずれはスケールでは説明できない
+- **実行内容:** `scripts/a5_nondim_compare.py`。定義: ˙q* = ˙q / √(g/L)、角度・行動は再スケールなし。学習コード未変更
+- **結果:** `figures/joint_role_dof_vel_before_after_nondim.png` / `joint_role_dof_vel_nondim_hist.png` / `joint_dof_vel_nondim_hist.png`、`results/a5_nondim_compare.json`
+- **次:** B1（同一入力でのエキスパート出力差）
 
 ### 2026-11-29 16:15 UTC — A4 関節分布ヒストグラム
 - **分かったこと:** 役割別（hip/thigh/calf）に重ねると、**thigh の関節角オフセット**で MiniCheetah が +0.3〜0.5 rad 側に別山、**calf** で A1 が −0.5〜−0.3 rad 側に別山。行動オフセットでも calf は Go1 寄り正・MiniCheetah 寄り負で山がずれ、A3 の平均差が分布形状としても見える。H5 の `proprio_observation` は **33 次元**（前回行動なし）。`dof_vel` は観測スケール 0.05 を戻して [rad/s] で描画
