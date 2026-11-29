@@ -1,0 +1,60 @@
+# 現状理解解析（ロボット・エキスパート・AD）
+
+Issue: [#28](https://github.com/ishiishiishii/vintix/issues/28)  
+ブランチ: `exp/understanding-analysis`  
+Notion: [現状理解解析（ロボット・エキスパート・AD）](https://app.notion.com/p/AD-427d65e6123f81fba42fe48264faf374)（page_id `427d65e6-123f-81fb-a42f-e48264faf374`）
+
+## 目的
+
+学習コードは変えず、四足ロボット（Go1 / Go2 / A1 / MiniCheetah）とエキスパート・アルゴリズム蒸留（AD）の
+**中身を数値と図で把握する**。仮説「絶対行動だから分布外へ外挿しにくい」などを、実装前にデータで検証する材料にする。
+
+## 共通ルール
+
+1. **既存の学習コードは変更しない**。解析スクリプトは本ディレクトリの `scripts/` に置く。
+2. 各項目で表・図・数値を `tables/` `figures/` `results/` に保存し、最後に `report.md` へまとめる。
+3. 配列は必ず **shape / min / max / mean / std / 単位** を出す。単位不明なら生成箇所をコード追跡する。
+
+## 項目一覧
+
+| ID | 内容 | 主な成果物 |
+|----|------|------------|
+| A1 | ロボット仕様一覧表 | `tables/robot_specs.csv`（**済**） |
+| A2 | 観測ベクトル内訳 | `tables/obs_layout.md`（**済**） |
+| A3 | 行動の意味・範囲・統計 | `tables/action_stats.csv` |
+| A4 | 関節分布ヒストグラム | `figures/joint_*_hist.png` |
+| A5 | 無次元化後の比較 | `figures/joint_*_nondim_hist.png` |
+| B1 | 同一入力でのエキスパート出力差 | `tables/expert_same_input.csv` |
+| B2 | PCA / UMAP・t-SNE | `figures/embedding_*.png` |
+| B3 | 歩容比較 | `tables/gait_metrics.csv` |
+| B4 | 中間表現 CKA（任意） | `tables/cka.csv` |
+| C1 | AD データセット構造 | `results/batch_sample.json` |
+| C2 | 履歴の改善プロット | `figures/reward_over_history.png` |
+| C3 | 報酬スケール比較 | `tables/reward_scale.csv` |
+| D1 | 論文↔コード対応表 | `tables/ad_paper_code_map.md` |
+| D2 | 順伝播 shape 追跡 | `results/forward_shapes.json` |
+| D3 | Attention 可視化 | `figures/attention_*.png` |
+
+## 実行方法
+
+各スクリプトは `scripts/` に追加していく。稼働中の学習プロセスには触れない。
+
+```bash
+cd /workspace/vintix_go2/understanding_analysis
+# 例: python scripts/a1_robot_specs.py
+```
+
+## 実行ログ
+
+### 2026-11-29 15:00 UTC — A1 仕様表 + A2 観測レイアウト
+- **分かったこと:** Go1/Go2/A1/MiniCheetah の質量は **13.1 / 15.0 / 13.7 / 8.3 kg**、脚長は **0.426 / 0.426 / 0.400 / 0.485 m**。制御は 4 機とも **kp=20, kd=0.5, action_scale=0.25**。DR narrow 100 体の質量は **10.6–19.5 kg**（mean 14.9）、脚長 **0.21–0.76 m**（mean 0.44）。観測は 4 機とも **同一 45 次元**（角速度3・重力3・指令3・関節角12・関節速度12・前回行動12）。線形速度は観測に入っていない
+- **実行内容:** `scripts/a1_robot_specs.py` を追加・実行（URDF=`embodiment_schema.parse_urdf_physics`、制御=`train.py` の `get_*_cfgs`）。A2 は各 `*_env.py` の `obs_buf` を照合して `tables/obs_layout.md` を作成。学習コードは未変更
+- **結果:** `tables/robot_specs.csv` / `.md`、`results/a1_robot_specs.json`、`tables/obs_layout.md`
+- **次:** A3（行動の意味・エキスパート走行の統計）
+
+### 2026-11-29 23:57 JST — Issue 起票と解説ページ
+- Issue [#28](https://github.com/ishiishiishii/vintix/issues/28)（`task` + `autopilot`）を作成
+- Notion 解説ページを新設（用語集・A〜D 詳細）: https://app.notion.com/p/AD-427d65e6123f81fba42fe48264faf374
+- ローカル詳細ガイド: `GUIDE.md`
+- autopilot を `schedule_mode=active`（約 30 分間隔）にして消化開始
+- 次: A1（ロボット仕様一覧表）

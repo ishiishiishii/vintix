@@ -1,0 +1,855 @@
+{
+  "robots": {
+    "go1": {
+      "robot": "go1",
+      "urdf_path": "Genesis/genesis/assets/urdf/go1/urdf/go1.urdf",
+      "cfg_source": "Genesis/examples/locomotion/train.py::get_go1_cfgs",
+      "total_mass_kg": 13.100528,
+      "base_mass_kg": 5.204,
+      "base_length_m": 0.3762,
+      "base_width_m": 0.0935,
+      "base_height_m": 0.114,
+      "thigh_length_m": 0.213,
+      "calf_length_m": 0.213,
+      "leg_length_m": 0.426,
+      "joint_lower_min_rad": -2.818,
+      "joint_lower_max_rad": -0.686,
+      "joint_upper_min_rad": -0.888,
+      "joint_upper_max_rad": 4.501,
+      "torque_effort_min_nm": 23.7,
+      "torque_effort_max_nm": 35.55,
+      "torque_effort_mean_nm": 27.649999999999995,
+      "joint_vel_limit_min_rad_s": 20.06,
+      "joint_vel_limit_max_rad_s": 30.1,
+      "kp": 20.0,
+      "kd": 0.5,
+      "action_scale_rad": 0.25,
+      "clip_actions": 100.0,
+      "num_actions": 12,
+      "num_obs": 45,
+      "base_init_z_m": 0.42,
+      "base_height_target_m": 0.32,
+      "default_joint_angles_rad": "[0.000, 0.800, -1.600, 0.000, 0.800, -1.600, 0.000, 1.000, -1.600, 0.000, 1.000, -1.600]",
+      "default_joint_mean_rad": -0.23333333333333336,
+      "default_joint_std_rad": 1.0354816378006044,
+      "cmd_lin_vel_x": "[0.5, 0.5]",
+      "notes": ""
+    },
+    "go2": {
+      "robot": "go2",
+      "urdf_path": "Genesis/genesis/assets/urdf/go2/urdf/go2.urdf",
+      "cfg_source": "Genesis/examples/locomotion/train.py::get_go2_cfgs",
+      "total_mass_kg": 15.018999999999997,
+      "base_mass_kg": 6.921,
+      "base_length_m": 0.3762,
+      "base_width_m": 0.0935,
+      "base_height_m": 0.114,
+      "thigh_length_m": 0.213,
+      "calf_length_m": 0.213,
+      "leg_length_m": 0.426,
+      "joint_lower_min_rad": -2.7227,
+      "joint_lower_max_rad": -0.5236,
+      "joint_upper_min_rad": -0.83776,
+      "joint_upper_max_rad": 4.5379,
+      "torque_effort_min_nm": 23.7,
+      "torque_effort_max_nm": 35.55,
+      "torque_effort_mean_nm": 27.649999999999995,
+      "joint_vel_limit_min_rad_s": 20.07,
+      "joint_vel_limit_max_rad_s": 30.1,
+      "kp": 20.0,
+      "kd": 0.5,
+      "action_scale_rad": 0.25,
+      "clip_actions": 100.0,
+      "num_actions": 12,
+      "num_obs": 45,
+      "base_init_z_m": 0.42,
+      "base_height_target_m": 0.3,
+      "default_joint_angles_rad": "[0.000, 0.800, -1.500, 0.000, 0.800, -1.500, 0.000, 1.000, -1.500, 0.000, 1.000, -1.500]",
+      "default_joint_mean_rad": -0.19999999999999998,
+      "default_joint_std_rad": 0.9916316520429012,
+      "cmd_lin_vel_x": "[0.5, 0.5]",
+      "notes": ""
+    },
+    "a1": {
+      "robot": "a1",
+      "urdf_path": "Genesis/genesis/assets/urdf/a1/urdf/a1.urdf",
+      "cfg_source": "Genesis/examples/locomotion/train.py::get_unitreea1_cfgs",
+      "total_mass_kg": 13.741000000000001,
+      "base_mass_kg": 6.0,
+      "base_length_m": 0.267,
+      "base_width_m": 0.194,
+      "base_height_m": 0.114,
+      "thigh_length_m": 0.2,
+      "calf_length_m": 0.2,
+      "leg_length_m": 0.4,
+      "joint_lower_min_rad": -2.69653369433,
+      "joint_lower_max_rad": -0.802851455917,
+      "joint_upper_min_rad": -0.916297857297,
+      "joint_upper_max_rad": 4.18879020479,
+      "torque_effort_min_nm": 33.5,
+      "torque_effort_max_nm": 33.5,
+      "torque_effort_mean_nm": 33.5,
+      "joint_vel_limit_min_rad_s": 21.0,
+      "joint_vel_limit_max_rad_s": 21.0,
+      "kp": 20.0,
+      "kd": 0.5,
+      "action_scale_rad": 0.25,
+      "clip_actions": 100.0,
+      "num_actions": 12,
+      "num_obs": 45,
+      "base_init_z_m": 0.42,
+      "base_height_target_m": 0.27,
+      "default_joint_angles_rad": "[0.000, 0.800, -1.500, 0.000, 0.800, -1.500, 0.000, 1.000, -1.500, 0.000, 1.000, -1.500]",
+      "default_joint_mean_rad": -0.19999999999999998,
+      "default_joint_std_rad": 0.9916316520429012,
+      "cmd_lin_vel_x": "[0.5, 0.5]",
+      "notes": ""
+    },
+    "minicheetah": {
+      "robot": "minicheetah",
+      "urdf_path": "Genesis/genesis/assets/urdf/mini_cheetah/urdf/mini_cheetah.urdf",
+      "cfg_source": "Genesis/examples/locomotion/train.py::get_minicheetah_cfgs",
+      "total_mass_kg": 8.252,
+      "base_mass_kg": 3.3,
+      "base_length_m": 0.27549999999999997,
+      "base_width_m": 0.197,
+      "base_height_m": 0.0985,
+      "thigh_length_m": 0.27049999999817514,
+      "calf_length_m": 0.21461599877708767,
+      "leg_length_m": 0.4851159987752628,
+      "joint_lower_min_rad": null,
+      "joint_lower_max_rad": null,
+      "joint_upper_min_rad": null,
+      "joint_upper_max_rad": null,
+      "torque_effort_min_nm": null,
+      "torque_effort_max_nm": null,
+      "torque_effort_mean_nm": null,
+      "joint_vel_limit_min_rad_s": null,
+      "joint_vel_limit_max_rad_s": null,
+      "kp": 20.0,
+      "kd": 0.5,
+      "action_scale_rad": 0.25,
+      "clip_actions": 100.0,
+      "num_actions": 12,
+      "num_obs": 45,
+      "base_init_z_m": 0.4,
+      "base_height_target_m": 0.3,
+      "default_joint_angles_rad": "[0.000, -0.800, 1.500, 0.000, -0.800, 1.500, 0.000, -0.800, 1.500, 0.000, -0.800, 1.500]",
+      "default_joint_mean_rad": 0.2333333333333333,
+      "default_joint_std_rad": 0.9533566430716728,
+      "cmd_lin_vel_x": "[0.5, 0.5]",
+      "notes": ""
+    }
+  },
+  "go2_dr_narrow": {
+    "profile": "dr_narrow_genloco",
+    "template": "go2",
+    "source_dir": "vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated",
+    "total_mass_kg": {
+      "n": 100,
+      "min": 10.628476180000003,
+      "max": 19.519088600000003,
+      "mean": 14.8928045699,
+      "std": 2.5754966027131414
+    },
+    "thigh_length_m": {
+      "n": 100,
+      "min": 0.102944,
+      "max": 0.378257,
+      "mean": 0.21953497,
+      "std": 0.06616623347923849
+    },
+    "calf_length_m": {
+      "n": 100,
+      "min": 0.102944,
+      "max": 0.378257,
+      "mean": 0.21953497,
+      "std": 0.06616623347923849
+    },
+    "leg_length_m": {
+      "n": 100,
+      "min": 0.205888,
+      "max": 0.756514,
+      "mean": 0.43906994,
+      "std": 0.13233246695847697
+    },
+    "alpha": {
+      "n": 100,
+      "min": 0.80414966155428,
+      "max": 1.19560460539024,
+      "mean": 0.9894920942322006,
+      "std": 0.11582036400218174
+    },
+    "control_note": "DR narrow 個体は Go2 の env_cfg（kp=20, kd=0.5, action_scale=0.25）を流用。形態は URDF 生成で変動。go2_domain_randomized_env の質量スケール (0.9–1.1) とは別系統。"
+  },
+  "go2_dr_narrow_row": {
+    "robot": "go2_dr_narrow",
+    "urdf_path": "vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed*/",
+    "cfg_source": "Go2 cfgs + generated URDFs (narrow genloco)",
+    "total_mass_kg": 14.8928045699,
+    "base_mass_kg": "",
+    "base_length_m": "",
+    "base_width_m": "",
+    "base_height_m": "",
+    "thigh_length_m": 0.21953497,
+    "calf_length_m": 0.21953497,
+    "leg_length_m": 0.43906994,
+    "joint_lower_min_rad": "",
+    "joint_lower_max_rad": "",
+    "joint_upper_min_rad": "",
+    "joint_upper_max_rad": "",
+    "torque_effort_min_nm": "",
+    "torque_effort_max_nm": "",
+    "torque_effort_mean_nm": "",
+    "joint_vel_limit_min_rad_s": "",
+    "joint_vel_limit_max_rad_s": "",
+    "kp": 20.0,
+    "kd": 0.5,
+    "action_scale_rad": 0.25,
+    "clip_actions": 100.0,
+    "num_actions": 12,
+    "num_obs": 45,
+    "base_init_z_m": 0.42,
+    "base_height_target_m": 0.3,
+    "default_joint_angles_rad": "(same as Go2)",
+    "default_joint_mean_rad": "",
+    "default_joint_std_rad": "",
+    "cmd_lin_vel_x": "[0.5, 0.5]",
+    "notes": "mass[10.628476180000003,19.519088600000003] leg[0.205888,0.756514] n=100"
+  },
+  "details": {
+    "go1": {
+      "physics": {
+        "total_mass_kg": 13.100528,
+        "base_mass_kg": 5.204,
+        "base_length_m": 0.3762,
+        "base_width_m": 0.0935,
+        "base_height_m": 0.114,
+        "thigh_length_m": 0.213,
+        "calf_length_m": 0.213,
+        "leg_length_m": 0.426
+      },
+      "limits": {
+        "joints": [
+          {
+            "name": "FR_hip_joint",
+            "type": "revolute",
+            "lower_rad": -0.863,
+            "upper_rad": 0.863,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "FR_thigh_joint",
+            "type": "revolute",
+            "lower_rad": -0.686,
+            "upper_rad": 4.501,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "FR_calf_joint",
+            "type": "revolute",
+            "lower_rad": -2.818,
+            "upper_rad": -0.888,
+            "effort_nm": 35.55,
+            "velocity_rad_s": 20.06
+          },
+          {
+            "name": "FL_hip_joint",
+            "type": "revolute",
+            "lower_rad": -0.863,
+            "upper_rad": 0.863,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "FL_thigh_joint",
+            "type": "revolute",
+            "lower_rad": -0.686,
+            "upper_rad": 4.501,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "FL_calf_joint",
+            "type": "revolute",
+            "lower_rad": -2.818,
+            "upper_rad": -0.888,
+            "effort_nm": 35.55,
+            "velocity_rad_s": 20.06
+          },
+          {
+            "name": "RR_hip_joint",
+            "type": "revolute",
+            "lower_rad": -0.863,
+            "upper_rad": 0.863,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "RR_thigh_joint",
+            "type": "revolute",
+            "lower_rad": -0.686,
+            "upper_rad": 4.501,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "RR_calf_joint",
+            "type": "revolute",
+            "lower_rad": -2.818,
+            "upper_rad": -0.888,
+            "effort_nm": 35.55,
+            "velocity_rad_s": 20.06
+          },
+          {
+            "name": "RL_hip_joint",
+            "type": "revolute",
+            "lower_rad": -0.863,
+            "upper_rad": 0.863,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "RL_thigh_joint",
+            "type": "revolute",
+            "lower_rad": -0.686,
+            "upper_rad": 4.501,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "RL_calf_joint",
+            "type": "revolute",
+            "lower_rad": -2.818,
+            "upper_rad": -0.888,
+            "effort_nm": 35.55,
+            "velocity_rad_s": 20.06
+          }
+        ],
+        "lower_rad": {
+          "min": -2.818,
+          "max": -0.686,
+          "mean": -1.4556666666666667,
+          "std": 0.9660215088472697,
+          "n": 12
+        },
+        "upper_rad": {
+          "min": -0.888,
+          "max": 4.501,
+          "mean": 1.492,
+          "std": 2.244558011428234,
+          "n": 12
+        },
+        "effort_nm": {
+          "min": 23.7,
+          "max": 35.55,
+          "mean": 27.649999999999995,
+          "std": 5.586143571373724,
+          "n": 12
+        },
+        "velocity_rad_s": {
+          "min": 20.06,
+          "max": 30.1,
+          "mean": 26.753333333333334,
+          "std": 4.7329013887419595,
+          "n": 12
+        }
+      },
+      "env_cfg_keys": [
+        "action_scale",
+        "base_init_pos",
+        "base_init_quat",
+        "clip_actions",
+        "default_joint_angles",
+        "episode_length_s",
+        "joint_names",
+        "kd",
+        "kp",
+        "num_actions",
+        "resampling_time_s",
+        "simulate_action_latency",
+        "termination_if_pitch_greater_than",
+        "termination_if_roll_greater_than"
+      ]
+    },
+    "go2": {
+      "physics": {
+        "total_mass_kg": 15.018999999999997,
+        "base_mass_kg": 6.921,
+        "base_length_m": 0.3762,
+        "base_width_m": 0.0935,
+        "base_height_m": 0.114,
+        "thigh_length_m": 0.213,
+        "calf_length_m": 0.213,
+        "leg_length_m": 0.426
+      },
+      "limits": {
+        "joints": [
+          {
+            "name": "FL_hip_joint",
+            "type": "revolute",
+            "lower_rad": -1.0472,
+            "upper_rad": 1.0472,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "FL_thigh_joint",
+            "type": "revolute",
+            "lower_rad": -1.5708,
+            "upper_rad": 3.4907,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "FL_calf_joint",
+            "type": "revolute",
+            "lower_rad": -2.7227,
+            "upper_rad": -0.83776,
+            "effort_nm": 35.55,
+            "velocity_rad_s": 20.07
+          },
+          {
+            "name": "FR_hip_joint",
+            "type": "revolute",
+            "lower_rad": -1.0472,
+            "upper_rad": 1.0472,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "FR_thigh_joint",
+            "type": "revolute",
+            "lower_rad": -1.5708,
+            "upper_rad": 3.4907,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "FR_calf_joint",
+            "type": "revolute",
+            "lower_rad": -2.7227,
+            "upper_rad": -0.83776,
+            "effort_nm": 35.55,
+            "velocity_rad_s": 20.07
+          },
+          {
+            "name": "RL_hip_joint",
+            "type": "revolute",
+            "lower_rad": -1.0472,
+            "upper_rad": 1.0472,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "RL_thigh_joint",
+            "type": "revolute",
+            "lower_rad": -0.5236,
+            "upper_rad": 4.5379,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "RL_calf_joint",
+            "type": "revolute",
+            "lower_rad": -2.7227,
+            "upper_rad": -0.83776,
+            "effort_nm": 35.55,
+            "velocity_rad_s": 20.07
+          },
+          {
+            "name": "RR_hip_joint",
+            "type": "revolute",
+            "lower_rad": -1.0472,
+            "upper_rad": 1.0472,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "RR_thigh_joint",
+            "type": "revolute",
+            "lower_rad": -0.5236,
+            "upper_rad": 4.5379,
+            "effort_nm": 23.7,
+            "velocity_rad_s": 30.1
+          },
+          {
+            "name": "RR_calf_joint",
+            "type": "revolute",
+            "lower_rad": -2.7227,
+            "upper_rad": -0.83776,
+            "effort_nm": 35.55,
+            "velocity_rad_s": 20.07
+          }
+        ],
+        "lower_rad": {
+          "min": -2.7227,
+          "max": -0.5236,
+          "mean": -1.6057,
+          "std": 0.8457128078333291,
+          "n": 12
+        },
+        "upper_rad": {
+          "min": -0.83776,
+          "max": 4.5379,
+          "mean": 1.4079133333333331,
+          "std": 2.0199481218640796,
+          "n": 12
+        },
+        "effort_nm": {
+          "min": 23.7,
+          "max": 35.55,
+          "mean": 27.649999999999995,
+          "std": 5.586143571373724,
+          "n": 12
+        },
+        "velocity_rad_s": {
+          "min": 20.07,
+          "max": 30.1,
+          "mean": 26.75666666666667,
+          "std": 4.7281873435340485,
+          "n": 12
+        }
+      },
+      "env_cfg_keys": [
+        "action_scale",
+        "base_init_pos",
+        "base_init_quat",
+        "clip_actions",
+        "default_joint_angles",
+        "episode_length_s",
+        "joint_names",
+        "kd",
+        "kp",
+        "num_actions",
+        "resampling_time_s",
+        "simulate_action_latency",
+        "termination_if_pitch_greater_than",
+        "termination_if_roll_greater_than"
+      ]
+    },
+    "a1": {
+      "physics": {
+        "total_mass_kg": 13.741000000000001,
+        "base_mass_kg": 6.0,
+        "base_length_m": 0.267,
+        "base_width_m": 0.194,
+        "base_height_m": 0.114,
+        "thigh_length_m": 0.2,
+        "calf_length_m": 0.2,
+        "leg_length_m": 0.4
+      },
+      "limits": {
+        "joints": [
+          {
+            "name": "FR_hip_joint",
+            "type": "revolute",
+            "lower_rad": -0.802851455917,
+            "upper_rad": 0.802851455917,
+            "effort_nm": 33.5,
+            "velocity_rad_s": 21.0
+          },
+          {
+            "name": "FR_thigh_joint",
+            "type": "revolute",
+            "lower_rad": -1.0471975512,
+            "upper_rad": 4.18879020479,
+            "effort_nm": 33.5,
+            "velocity_rad_s": 21.0
+          },
+          {
+            "name": "FR_calf_joint",
+            "type": "revolute",
+            "lower_rad": -2.69653369433,
+            "upper_rad": -0.916297857297,
+            "effort_nm": 33.5,
+            "velocity_rad_s": 21.0
+          },
+          {
+            "name": "FL_hip_joint",
+            "type": "revolute",
+            "lower_rad": -0.802851455917,
+            "upper_rad": 0.802851455917,
+            "effort_nm": 33.5,
+            "velocity_rad_s": 21.0
+          },
+          {
+            "name": "FL_thigh_joint",
+            "type": "revolute",
+            "lower_rad": -1.0471975512,
+            "upper_rad": 4.18879020479,
+            "effort_nm": 33.5,
+            "velocity_rad_s": 21.0
+          },
+          {
+            "name": "FL_calf_joint",
+            "type": "revolute",
+            "lower_rad": -2.69653369433,
+            "upper_rad": -0.916297857297,
+            "effort_nm": 33.5,
+            "velocity_rad_s": 21.0
+          },
+          {
+            "name": "RR_hip_joint",
+            "type": "revolute",
+            "lower_rad": -0.802851455917,
+            "upper_rad": 0.802851455917,
+            "effort_nm": 33.5,
+            "velocity_rad_s": 21.0
+          },
+          {
+            "name": "RR_thigh_joint",
+            "type": "revolute",
+            "lower_rad": -1.0471975512,
+            "upper_rad": 4.18879020479,
+            "effort_nm": 33.5,
+            "velocity_rad_s": 21.0
+          },
+          {
+            "name": "RR_calf_joint",
+            "type": "revolute",
+            "lower_rad": -2.69653369433,
+            "upper_rad": -0.916297857297,
+            "effort_nm": 33.5,
+            "velocity_rad_s": 21.0
+          },
+          {
+            "name": "RL_hip_joint",
+            "type": "revolute",
+            "lower_rad": -0.802851455917,
+            "upper_rad": 0.802851455917,
+            "effort_nm": 33.5,
+            "velocity_rad_s": 21.0
+          },
+          {
+            "name": "RL_thigh_joint",
+            "type": "revolute",
+            "lower_rad": -1.0471975512,
+            "upper_rad": 4.18879020479,
+            "effort_nm": 33.5,
+            "velocity_rad_s": 21.0
+          },
+          {
+            "name": "RL_calf_joint",
+            "type": "revolute",
+            "lower_rad": -2.69653369433,
+            "upper_rad": -0.916297857297,
+            "effort_nm": 33.5,
+            "velocity_rad_s": 21.0
+          }
+        ],
+        "lower_rad": {
+          "min": -2.69653369433,
+          "max": -0.802851455917,
+          "mean": -1.515527567149,
+          "std": 0.8410342275632268,
+          "n": 12
+        },
+        "upper_rad": {
+          "min": -0.916297857297,
+          "max": 4.18879020479,
+          "mean": 1.35844793447,
+          "std": 2.120848354731532,
+          "n": 12
+        },
+        "effort_nm": {
+          "min": 33.5,
+          "max": 33.5,
+          "mean": 33.5,
+          "std": 0.0,
+          "n": 12
+        },
+        "velocity_rad_s": {
+          "min": 21.0,
+          "max": 21.0,
+          "mean": 21.0,
+          "std": 0.0,
+          "n": 12
+        }
+      },
+      "env_cfg_keys": [
+        "action_scale",
+        "base_init_pos",
+        "base_init_quat",
+        "clip_actions",
+        "default_joint_angles",
+        "episode_length_s",
+        "joint_names",
+        "kd",
+        "kp",
+        "num_actions",
+        "resampling_time_s",
+        "simulate_action_latency",
+        "termination_if_pitch_greater_than",
+        "termination_if_roll_greater_than"
+      ]
+    },
+    "minicheetah": {
+      "physics": {
+        "total_mass_kg": 8.252,
+        "base_mass_kg": 3.3,
+        "base_length_m": 0.27549999999999997,
+        "base_width_m": 0.197,
+        "base_height_m": 0.0985,
+        "thigh_length_m": 0.27049999999817514,
+        "calf_length_m": 0.21461599877708767,
+        "leg_length_m": 0.4851159987752628
+      },
+      "limits": {
+        "joints": [
+          {
+            "name": "torso_to_abduct_fr_j",
+            "type": "continuous",
+            "lower_rad": null,
+            "upper_rad": null,
+            "effort_nm": null,
+            "velocity_rad_s": null
+          },
+          {
+            "name": "abduct_fr_to_thigh_fr_j",
+            "type": "continuous",
+            "lower_rad": null,
+            "upper_rad": null,
+            "effort_nm": null,
+            "velocity_rad_s": null
+          },
+          {
+            "name": "thigh_fr_to_knee_fr_j",
+            "type": "continuous",
+            "lower_rad": null,
+            "upper_rad": null,
+            "effort_nm": null,
+            "velocity_rad_s": null
+          },
+          {
+            "name": "torso_to_abduct_fl_j",
+            "type": "continuous",
+            "lower_rad": null,
+            "upper_rad": null,
+            "effort_nm": null,
+            "velocity_rad_s": null
+          },
+          {
+            "name": "abduct_fl_to_thigh_fl_j",
+            "type": "continuous",
+            "lower_rad": null,
+            "upper_rad": null,
+            "effort_nm": null,
+            "velocity_rad_s": null
+          },
+          {
+            "name": "thigh_fl_to_knee_fl_j",
+            "type": "continuous",
+            "lower_rad": null,
+            "upper_rad": null,
+            "effort_nm": null,
+            "velocity_rad_s": null
+          },
+          {
+            "name": "torso_to_abduct_hr_j",
+            "type": "continuous",
+            "lower_rad": null,
+            "upper_rad": null,
+            "effort_nm": null,
+            "velocity_rad_s": null
+          },
+          {
+            "name": "abduct_hr_to_thigh_hr_j",
+            "type": "continuous",
+            "lower_rad": null,
+            "upper_rad": null,
+            "effort_nm": null,
+            "velocity_rad_s": null
+          },
+          {
+            "name": "thigh_hr_to_knee_hr_j",
+            "type": "continuous",
+            "lower_rad": null,
+            "upper_rad": null,
+            "effort_nm": null,
+            "velocity_rad_s": null
+          },
+          {
+            "name": "torso_to_abduct_hl_j",
+            "type": "continuous",
+            "lower_rad": null,
+            "upper_rad": null,
+            "effort_nm": null,
+            "velocity_rad_s": null
+          },
+          {
+            "name": "abduct_hl_to_thigh_hl_j",
+            "type": "continuous",
+            "lower_rad": null,
+            "upper_rad": null,
+            "effort_nm": null,
+            "velocity_rad_s": null
+          },
+          {
+            "name": "thigh_hl_to_knee_hl_j",
+            "type": "continuous",
+            "lower_rad": null,
+            "upper_rad": null,
+            "effort_nm": null,
+            "velocity_rad_s": null
+          }
+        ],
+        "lower_rad": {
+          "min": null,
+          "max": null,
+          "mean": null,
+          "std": null,
+          "n": 0
+        },
+        "upper_rad": {
+          "min": null,
+          "max": null,
+          "mean": null,
+          "std": null,
+          "n": 0
+        },
+        "effort_nm": {
+          "min": null,
+          "max": null,
+          "mean": null,
+          "std": null,
+          "n": 0
+        },
+        "velocity_rad_s": {
+          "min": null,
+          "max": null,
+          "mean": null,
+          "std": null,
+          "n": 0
+        }
+      },
+      "env_cfg_keys": [
+        "action_scale",
+        "base_init_pos",
+        "base_init_quat",
+        "clip_actions",
+        "default_joint_angles",
+        "episode_length_s",
+        "joint_names",
+        "kd",
+        "kp",
+        "num_actions",
+        "resampling_time_s",
+        "simulate_action_latency",
+        "termination_if_pitch_greater_than",
+        "termination_if_roll_greater_than"
+      ]
+    }
+  },
+  "units": {
+    "mass": "kg",
+    "length": "m",
+    "angle": "rad",
+    "angular_velocity": "rad/s",
+    "torque_effort": "N·m",
+    "kp_kd": "Genesis DOF PD gains (scalar per joint group)",
+    "action_scale": "rad (multiplies network action before adding default pose)"
+  }
+}
