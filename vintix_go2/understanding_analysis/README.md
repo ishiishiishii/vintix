@@ -24,7 +24,7 @@ Notion: [現状理解解析（ロボット・エキスパート・AD）](https:/
 | A3 | 行動の意味・範囲・統計 | `tables/action_stats.csv`（**済**） |
 | A4 | 関節分布ヒストグラム | `figures/joint_*_hist.png`（**済**） |
 | A5 | 無次元化後の比較 | `figures/joint_*_nondim_hist.png`（**済**） |
-| B1 | 同一入力でのエキスパート出力差 | `tables/expert_same_input.csv` |
+| B1 | 同一入力でのエキスパート出力差 | `tables/expert_same_input.csv`（**済**） |
 | B2 | PCA / UMAP・t-SNE | `figures/embedding_*.png` |
 | B3 | 歩容比較 | `tables/gait_metrics.csv` |
 | B4 | 中間表現 CKA（任意） | `tables/cka.csv` |
@@ -45,6 +45,12 @@ cd /workspace/vintix_go2/understanding_analysis
 ```
 
 ## 実行ログ
+
+### 2026-11-29 17:25 UTC — B1 同一入力でのエキスパート出力差
+- **分かったこと:** 同じ 45 次元観測を 4 機のエキスパートに入れても、相対オフセット（`action×0.25`）の平均ペアワイズ L2 は **≈1.16–1.21 rad**（Unitree 3 機だけでも **≈0.73–0.91 rad**）。Go1 学習後半観測（n=2000）では Go1–A1 が最も近く **0.53 rad**、Go1–Go2 は **1.23 rad**。役割平均では calf が Go1 **+0.223** / Go2 **−0.172** / MiniCheetah **−0.207** rad と符号が分かれる。相対でも差が大きい → 単なる default 姿勢オフセットでは説明できない戦略差の候補
+- **実行内容:** `scripts/b1_same_input.py`（CPU のみ）。ckpt: Go1 `model_2000` / Go2 `1000` / A1 `350` / MiniCheetah `2990`。入力セット: 合成 8 状態、Go1 学習後半 2000、4 機プール 2000。学習コード未変更
+- **結果:** `tables/expert_same_input.csv` / `.md`、`figures/expert_same_input_*_{pairwise_l2_offset_rad,role_mean_offset_rad}.png`、`results/b1_same_input.json`
+- **次:** B2（行動・観測の PCA / UMAP）
 
 ### 2026-11-29 16:50 UTC — A5 無次元化後の比較
 - **分かったこと:** 角速度を ω0=√(g/L) で割っても機体間の分布差はほぼ縮まない（役割別 mean の std 比 = shrink_ratio: hip **0.99** / thigh **1.06** / calf **0.97**）。脚長は 0.400–0.485 m と近いため ω0 差は小さい。関節角・行動オフセットはもともと \[rad\]（無次元）で、A4 の thigh/calf 山ずれはスケールでは説明できない
