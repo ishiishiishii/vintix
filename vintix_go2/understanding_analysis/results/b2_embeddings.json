@@ -1,0 +1,153 @@
+{
+  "n_per_robot": 2500,
+  "robots": [
+    "go1",
+    "go2",
+    "a1",
+    "minicheetah"
+  ],
+  "metas": {
+    "go1": {
+      "path": "/workspace/vintix_go2/data/go1_trajectories/trajectories_env_0000.h5",
+      "chunks": [
+        "950000-999999",
+        "1000000-1000745"
+      ],
+      "n_steps": 50746,
+      "obs_dim": 33,
+      "action_dim": 12,
+      "n_used": 2500
+    },
+    "go2": {
+      "path": "/workspace/vintix_go2/data/go2_trajectories/data_1M/trajectories_env_0000.h5",
+      "chunks": [
+        "950000-999999",
+        "1000000-1000921"
+      ],
+      "n_steps": 50922,
+      "obs_dim": 33,
+      "action_dim": 12,
+      "n_used": 2500
+    },
+    "a1": {
+      "path": "/workspace/vintix_go2/data/a1_trajectories/trajectories_env_0000.h5",
+      "chunks": [
+        "950000-999999",
+        "1000000-1000100"
+      ],
+      "n_steps": 50101,
+      "obs_dim": 33,
+      "action_dim": 12,
+      "n_used": 2500
+    },
+    "minicheetah": {
+      "path": "/workspace/vintix_go2/data/minicheetah_trajectories/trajectories_env_0000.h5",
+      "chunks": [
+        "950000-999999",
+        "1000000-1000836"
+      ],
+      "n_steps": 50837,
+      "obs_dim": 33,
+      "action_dim": 12,
+      "n_used": 2500
+    }
+  },
+  "action_unit": "offset_rad = action * 0.25",
+  "observation_note": "H5 proprio_observation (typically 33-d; no last action)",
+  "methods": {
+    "pca": "StandardScaler + PCA(n_components=2)",
+    "tsne": "StandardScaler + PCA(50) + TSNE(perplexity=40, max_iter=1000, random_state=0)"
+  },
+  "views": {
+    "action": {
+      "dim": 12,
+      "n_total": 10000,
+      "pca_explained_variance_ratio": [
+        0.496702390514996,
+        0.1564700569723466
+      ],
+      "pca_silhouette": -0.0010020343590212966,
+      "tsne_silhouette": -0.0004776649584528059,
+      "pca_centroid_l2": {
+        "go1-go2": 0.22036539735167085,
+        "go1-a1": 0.5319226781186515,
+        "go1-minicheetah": 1.9192491043675899,
+        "go2-a1": 0.7005683370057043,
+        "go2-minicheetah": 2.1051966421088633,
+        "a1-minicheetah": 1.4061105463305184
+      },
+      "tsne_centroid_l2": {
+        "go1-go2": 10.36570930480957,
+        "go1-a1": 29.288570404052734,
+        "go1-minicheetah": 44.27326202392578,
+        "go2-a1": 39.039310455322266,
+        "go2-minicheetah": 52.43632507324219,
+        "a1-minicheetah": 19.118547439575195
+      },
+      "figures": [
+        "figures/embedding_pca_action.png",
+        "figures/embedding_tsne_action.png"
+      ]
+    },
+    "observation": {
+      "dim": 33,
+      "n_total": 10000,
+      "pca_explained_variance_ratio": [
+        0.20235879753410768,
+        0.17195354765814366
+      ],
+      "pca_silhouette": -0.04531304665727402,
+      "tsne_silhouette": -0.03090003691613674,
+      "pca_centroid_l2": {
+        "go1-go2": 0.8941220975800453,
+        "go1-a1": 1.5922734049394949,
+        "go1-minicheetah": 1.823615879606555,
+        "go2-a1": 0.7024366103045754,
+        "go2-minicheetah": 2.676367825174174,
+        "a1-minicheetah": 3.375871993230383
+      },
+      "tsne_centroid_l2": {
+        "go1-go2": 21.921466827392578,
+        "go1-a1": 37.892616271972656,
+        "go1-minicheetah": 16.609704971313477,
+        "go2-a1": 19.188947677612305,
+        "go2-minicheetah": 36.9234504699707,
+        "a1-minicheetah": 54.23739242553711
+      },
+      "figures": [
+        "figures/embedding_pca_observation.png",
+        "figures/embedding_tsne_observation.png"
+      ]
+    },
+    "obs_action": {
+      "dim": 45,
+      "n_total": 10000,
+      "pca_explained_variance_ratio": [
+        0.26383367389524703,
+        0.15076899792479695
+      ],
+      "pca_silhouette": -0.03855282975790126,
+      "tsne_silhouette": -0.01865302212536335,
+      "pca_centroid_l2": {
+        "go1-go2": 0.6688085759881296,
+        "go1-a1": 1.0089041001589731,
+        "go1-minicheetah": 2.5641771934304685,
+        "go2-a1": 0.3406231426710728,
+        "go2-minicheetah": 3.232126504843673,
+        "a1-minicheetah": 3.572666479530335
+      },
+      "tsne_centroid_l2": {
+        "go1-go2": 21.801788330078125,
+        "go1-a1": 27.16370964050293,
+        "go1-minicheetah": 22.627790451049805,
+        "go2-a1": 10.771231651306152,
+        "go2-minicheetah": 41.97052001953125,
+        "a1-minicheetah": 49.300193786621094
+      },
+      "figures": [
+        "figures/embedding_pca_obs_action.png",
+        "figures/embedding_tsne_obs_action.png"
+      ]
+    }
+  }
+}
