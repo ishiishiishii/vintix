@@ -1,0 +1,785 @@
+{
+  "item": "C1",
+  "train_reference": {
+    "config": "vintix_go2/configs/train_config.yaml",
+    "dataset_config": "vintix_go2/configs/all_onegroup_config.yaml",
+    "context_len": 1024,
+    "batch_size": 4,
+    "trajectory_sparsity": 16
+  },
+  "h5_on_disk": {
+    "go1": {
+      "path": "vintix_go2/data/go1_trajectories/trajectories_env_0000.h5",
+      "n_chunks": 21,
+      "first_chunk": "0-49999",
+      "last_chunk": "1000000-1000745",
+      "datasets_in_chunk": {
+        "action": {
+          "shape": [
+            50000,
+            12
+          ],
+          "dtype": "float32"
+        },
+        "proprio_observation": {
+          "shape": [
+            50001,
+            33
+          ],
+          "dtype": "float32"
+        },
+        "reward": {
+          "shape": [
+            50000
+          ],
+          "dtype": "float32"
+        },
+        "step_num": {
+          "shape": [
+            50000
+          ],
+          "dtype": "int32"
+        }
+      },
+      "first_chunk_n_step0": 4189,
+      "first_chunk_episode_lens_sample": [
+        8,
+        15,
+        8,
+        13,
+        12,
+        13,
+        27,
+        12
+      ],
+      "note": "proprio_observation is (T+1, 33); action/reward/step_num are (T, …). H5 stores scaled proprio (no last action); env obs is 45-d with last action."
+    },
+    "go2": {
+      "path": "vintix_go2/data/go2_trajectories/data_1M/trajectories_env_0000.h5",
+      "n_chunks": 21,
+      "first_chunk": "0-49999",
+      "last_chunk": "1000000-1000921",
+      "datasets_in_chunk": {
+        "action": {
+          "shape": [
+            50000,
+            12
+          ],
+          "dtype": "float32"
+        },
+        "proprio_observation": {
+          "shape": [
+            50001,
+            33
+          ],
+          "dtype": "float32"
+        },
+        "reward": {
+          "shape": [
+            50000
+          ],
+          "dtype": "float32"
+        },
+        "step_num": {
+          "shape": [
+            50000
+          ],
+          "dtype": "int32"
+        }
+      },
+      "first_chunk_n_step0": 4065,
+      "first_chunk_episode_lens_sample": [
+        8,
+        12,
+        12,
+        12,
+        14,
+        12,
+        34,
+        11
+      ],
+      "note": "proprio_observation is (T+1, 33); action/reward/step_num are (T, …). H5 stores scaled proprio (no last action); env obs is 45-d with last action."
+    },
+    "a1": {
+      "path": "vintix_go2/data/a1_trajectories/trajectories_env_0000.h5",
+      "n_chunks": 21,
+      "first_chunk": "0-49999",
+      "last_chunk": "1000000-1000100",
+      "datasets_in_chunk": {
+        "action": {
+          "shape": [
+            50000,
+            12
+          ],
+          "dtype": "float32"
+        },
+        "proprio_observation": {
+          "shape": [
+            50001,
+            33
+          ],
+          "dtype": "float32"
+        },
+        "reward": {
+          "shape": [
+            50000
+          ],
+          "dtype": "float32"
+        },
+        "step_num": {
+          "shape": [
+            50000
+          ],
+          "dtype": "int32"
+        }
+      },
+      "first_chunk_n_step0": 4467,
+      "first_chunk_episode_lens_sample": [
+        6,
+        12,
+        12,
+        12,
+        11,
+        7,
+        20,
+        8
+      ],
+      "note": "proprio_observation is (T+1, 33); action/reward/step_num are (T, …). H5 stores scaled proprio (no last action); env obs is 45-d with last action."
+    },
+    "minicheetah": {
+      "path": "vintix_go2/data/minicheetah_trajectories/trajectories_env_0000.h5",
+      "n_chunks": 21,
+      "first_chunk": "0-49999",
+      "last_chunk": "1000000-1000836",
+      "datasets_in_chunk": {
+        "action": {
+          "shape": [
+            50000,
+            12
+          ],
+          "dtype": "float32"
+        },
+        "proprio_observation": {
+          "shape": [
+            50001,
+            33
+          ],
+          "dtype": "float32"
+        },
+        "reward": {
+          "shape": [
+            50000
+          ],
+          "dtype": "float32"
+        },
+        "step_num": {
+          "shape": [
+            50000
+          ],
+          "dtype": "int32"
+        }
+      },
+      "first_chunk_n_step0": 4261,
+      "first_chunk_episode_lens_sample": [
+        10,
+        10,
+        9,
+        6,
+        10,
+        12,
+        8,
+        10
+      ],
+      "note": "proprio_observation is (T+1, 33); action/reward/step_num are (T, …). H5 stores scaled proprio (no last action); env obs is 45-d with last action."
+    }
+  },
+  "dataset_getitem_shift": {
+    "code": "sample['observation']=obs[1:]; prev_action=acs[:-1]; prev_reward=rew[:-1]; action=acs[1:]",
+    "reason": "Internal window loads context_len+1 raw steps so that prev_* and current action/obs align after a 1-step shift."
+  },
+  "go1_sample0": {
+    "task_name": "go1_walking_ad",
+    "observation": {
+      "shape": [
+        1024,
+        33
+      ],
+      "dtype": "float32",
+      "min": -1.904497742652893,
+      "max": 3.4632418155670166,
+      "mean": 0.05570855313184999,
+      "std": 0.45147408905814507,
+      "unit": "scaled proprio (no physical unit; train may re-normalize)"
+    },
+    "prev_action": {
+      "shape": [
+        1024,
+        12
+      ],
+      "dtype": "float32",
+      "min": -6.66806697845459,
+      "max": 14.621099472045898,
+      "mean": 1.0002035574628323,
+      "std": 4.307620080322138,
+      "unit": "network action (pre action_scale; ~[-1,1] typical)"
+    },
+    "action": {
+      "shape": [
+        1024,
+        12
+      ],
+      "dtype": "float32",
+      "min": -6.66806697845459,
+      "max": 14.621099472045898,
+      "mean": 0.9981381472128348,
+      "std": 4.3057006597159795,
+      "unit": "network action (pre action_scale; ~[-1,1] typical)"
+    },
+    "prev_reward": {
+      "shape": [
+        1024,
+        1
+      ],
+      "dtype": "float32",
+      "min": -0.22228430211544037,
+      "max": 0.0014959346735849977,
+      "mean": -0.06387409663332733,
+      "std": 0.04006135452895304,
+      "unit": "reward [dimensionless env units]"
+    },
+    "step_num": {
+      "shape": [
+        1024
+      ],
+      "dtype": "int64",
+      "min": 0.0,
+      "max": 31.0,
+      "mean": 6.9208984375,
+      "std": 5.857736668740757,
+      "unit": "int steps within episode (0 = episode start)"
+    },
+    "episodes_in_window": {
+      "n_step0": 82,
+      "step0_indices_first8": [
+        7,
+        22,
+        30,
+        43,
+        55,
+        68,
+        95,
+        107
+      ],
+      "step_num_min": 0,
+      "step_num_max": 31,
+      "interpretation": "One sample is a contiguous window of context_len transitions (after the shift that drops the first obs). It may span multiple episodes when step_num resets to 0 inside the window."
+    }
+  },
+  "go1_dataset_len": 624635,
+  "multitask_per_robot": {
+    "go1_walking_ad": {
+      "dataset_len": 624635,
+      "sample0": {
+        "task_name": "go1_walking_ad",
+        "observation": {
+          "shape": [
+            1024,
+            33
+          ],
+          "dtype": "float32",
+          "min": -1.904497742652893,
+          "max": 3.4632418155670166,
+          "mean": 0.05570855313184999,
+          "std": 0.45147408905814507,
+          "unit": "scaled proprio (no physical unit; train may re-normalize)"
+        },
+        "prev_action": {
+          "shape": [
+            1024,
+            12
+          ],
+          "dtype": "float32",
+          "min": -6.66806697845459,
+          "max": 14.621099472045898,
+          "mean": 1.0002035574628323,
+          "std": 4.307620080322138,
+          "unit": "network action (pre action_scale; ~[-1,1] typical)"
+        },
+        "action": {
+          "shape": [
+            1024,
+            12
+          ],
+          "dtype": "float32",
+          "min": -6.66806697845459,
+          "max": 14.621099472045898,
+          "mean": 0.9981381472128348,
+          "std": 4.3057006597159795,
+          "unit": "network action (pre action_scale; ~[-1,1] typical)"
+        },
+        "prev_reward": {
+          "shape": [
+            1024,
+            1
+          ],
+          "dtype": "float32",
+          "min": -0.22228430211544037,
+          "max": 0.0014959346735849977,
+          "mean": -0.06387409663332733,
+          "std": 0.04006135452895304,
+          "unit": "reward [dimensionless env units]"
+        },
+        "step_num": {
+          "shape": [
+            1024
+          ],
+          "dtype": "int64",
+          "min": 0.0,
+          "max": 31.0,
+          "mean": 6.9208984375,
+          "std": 5.857736668740757,
+          "unit": "int steps within episode (0 = episode start)"
+        },
+        "episodes_in_window": {
+          "n_step0": 82,
+          "step0_indices_first8": [
+            7,
+            22,
+            30,
+            43,
+            55,
+            68,
+            95,
+            107
+          ],
+          "step_num_min": 0,
+          "step_num_max": 31,
+          "interpretation": "One sample is a contiguous window of context_len transitions (after the shift that drops the first obs). It may span multiple episodes when step_num resets to 0 inside the window."
+        }
+      },
+      "metadata_keys": [
+        "acs_mean",
+        "acs_std",
+        "action_dim",
+        "action_type",
+        "algorithm_distillation",
+        "env_idx",
+        "group_name",
+        "obs_mean",
+        "obs_std",
+        "observation_shape",
+        "reward_max",
+        "reward_mean",
+        "reward_min",
+        "reward_scale",
+        "reward_std",
+        "task_name",
+        "total_transitions"
+      ],
+      "obs_dim": 33,
+      "action_dim": 12,
+      "total_transitions": 1000593,
+      "reward_mean": 0.005673686508089304,
+      "reward_std": 0.023434255047516086
+    },
+    "go2_walking_ad": {
+      "dataset_len": 624685,
+      "sample0": {
+        "task_name": "go2_walking_ad",
+        "observation": {
+          "shape": [
+            1024,
+            33
+          ],
+          "dtype": "float32",
+          "min": -1.9954783916473389,
+          "max": 2.863959312438965,
+          "mean": 0.006530521283638026,
+          "std": 0.37647784735162393,
+          "unit": "scaled proprio (no physical unit; train may re-normalize)"
+        },
+        "prev_action": {
+          "shape": [
+            1024,
+            12
+          ],
+          "dtype": "float32",
+          "min": -9.391596794128418,
+          "max": 14.071301460266113,
+          "mean": 0.4055527980398243,
+          "std": 4.11604026499719,
+          "unit": "network action (pre action_scale; ~[-1,1] typical)"
+        },
+        "action": {
+          "shape": [
+            1024,
+            12
+          ],
+          "dtype": "float32",
+          "min": -9.391596794128418,
+          "max": 14.071301460266113,
+          "mean": 0.4035292313939971,
+          "std": 4.114270227950192,
+          "unit": "network action (pre action_scale; ~[-1,1] typical)"
+        },
+        "prev_reward": {
+          "shape": [
+            1024,
+            1
+          ],
+          "dtype": "float32",
+          "min": -0.17501723766326904,
+          "max": -0.008687617257237434,
+          "mean": -0.05775680287388241,
+          "std": 0.02933929855514955,
+          "unit": "reward [dimensionless env units]"
+        },
+        "step_num": {
+          "shape": [
+            1024
+          ],
+          "dtype": "int64",
+          "min": 0.0,
+          "max": 33.0,
+          "mean": 6.0791015625,
+          "std": 4.8936534925666795,
+          "unit": "int steps within episode (0 = episode start)"
+        },
+        "episodes_in_window": {
+          "n_step0": 86,
+          "step0_indices_first8": [
+            7,
+            19,
+            31,
+            43,
+            57,
+            69,
+            103,
+            114
+          ],
+          "step_num_min": 0,
+          "step_num_max": 33,
+          "interpretation": "One sample is a contiguous window of context_len transitions (after the shift that drops the first obs). It may span multiple episodes when step_num resets to 0 inside the window."
+        }
+      },
+      "metadata_keys": [
+        "acs_mean",
+        "acs_std",
+        "action_dim",
+        "action_type",
+        "algorithm_distillation",
+        "env_idx",
+        "group_name",
+        "obs_mean",
+        "obs_std",
+        "observation_shape",
+        "reward_max",
+        "reward_mean",
+        "reward_min",
+        "reward_scale",
+        "reward_std",
+        "task_name",
+        "total_transitions"
+      ],
+      "obs_dim": 33,
+      "action_dim": 12,
+      "total_transitions": 1000922,
+      "reward_mean": 0.006194532383233309,
+      "reward_std": 0.02248141920183403
+    },
+    "a1_walking_ad": {
+      "dataset_len": 624739,
+      "sample0": {
+        "task_name": "a1_walking_ad",
+        "observation": {
+          "shape": [
+            1024,
+            33
+          ],
+          "dtype": "float32",
+          "min": -1.4608689546585083,
+          "max": 2.8964433670043945,
+          "mean": 0.01954504935105486,
+          "std": 0.3885611148677571,
+          "unit": "scaled proprio (no physical unit; train may re-normalize)"
+        },
+        "prev_action": {
+          "shape": [
+            1024,
+            12
+          ],
+          "dtype": "float32",
+          "min": -8.099821090698242,
+          "max": 13.371278762817383,
+          "mean": 0.4814473484347867,
+          "std": 4.046602218959166,
+          "unit": "network action (pre action_scale; ~[-1,1] typical)"
+        },
+        "action": {
+          "shape": [
+            1024,
+            12
+          ],
+          "dtype": "float32",
+          "min": -8.099821090698242,
+          "max": 13.371278762817383,
+          "mean": 0.4793599091796186,
+          "std": 4.044922970467663,
+          "unit": "network action (pre action_scale; ~[-1,1] typical)"
+        },
+        "prev_reward": {
+          "shape": [
+            1024,
+            1
+          ],
+          "dtype": "float32",
+          "min": -0.15700353682041168,
+          "max": 0.006217630580067635,
+          "mean": -0.03904055420456487,
+          "std": 0.02783086042780452,
+          "unit": "reward [dimensionless env units]"
+        },
+        "step_num": {
+          "shape": [
+            1024
+          ],
+          "dtype": "int64",
+          "min": 0.0,
+          "max": 20.0,
+          "mean": 5.2900390625,
+          "std": 4.03195953039265,
+          "unit": "int steps within episode (0 = episode start)"
+        },
+        "episodes_in_window": {
+          "n_step0": 98,
+          "step0_indices_first8": [
+            5,
+            17,
+            29,
+            41,
+            52,
+            59,
+            79,
+            87
+          ],
+          "step_num_min": 0,
+          "step_num_max": 20,
+          "interpretation": "One sample is a contiguous window of context_len transitions (after the shift that drops the first obs). It may span multiple episodes when step_num resets to 0 inside the window."
+        }
+      },
+      "metadata_keys": [
+        "acs_mean",
+        "acs_std",
+        "action_dim",
+        "action_type",
+        "algorithm_distillation",
+        "env_idx",
+        "group_name",
+        "obs_mean",
+        "obs_std",
+        "observation_shape",
+        "reward_max",
+        "reward_mean",
+        "reward_min",
+        "reward_scale",
+        "reward_std",
+        "task_name",
+        "total_transitions"
+      ],
+      "obs_dim": 33,
+      "action_dim": 12,
+      "total_transitions": 1000101,
+      "reward_mean": 0.009593181312084198,
+      "reward_std": 0.015619243366046172
+    },
+    "minicheetah_walking_ad": {
+      "dataset_len": 624791,
+      "sample0": {
+        "task_name": "minicheetah_walking_ad",
+        "observation": {
+          "shape": [
+            1024,
+            33
+          ],
+          "dtype": "float32",
+          "min": -2.353102922439575,
+          "max": 2.417391300201416,
+          "mean": 0.05765013023706396,
+          "std": 0.39567585298094543,
+          "unit": "scaled proprio (no physical unit; train may re-normalize)"
+        },
+        "prev_action": {
+          "shape": [
+            1024,
+            12
+          ],
+          "dtype": "float32",
+          "min": -9.38759708404541,
+          "max": 14.065913200378418,
+          "mean": 0.4030955569607926,
+          "std": 4.117757926025694,
+          "unit": "network action (pre action_scale; ~[-1,1] typical)"
+        },
+        "action": {
+          "shape": [
+            1024,
+            12
+          ],
+          "dtype": "float32",
+          "min": -9.38759708404541,
+          "max": 14.065913200378418,
+          "mean": 0.40105316790980794,
+          "std": 4.116004688950739,
+          "unit": "network action (pre action_scale; ~[-1,1] typical)"
+        },
+        "prev_reward": {
+          "shape": [
+            1024,
+            1
+          ],
+          "dtype": "float32",
+          "min": -0.1343524008989334,
+          "max": -0.016350921243429184,
+          "mean": -0.05376236766278453,
+          "std": 0.019915480237282176,
+          "unit": "reward [dimensionless env units]"
+        },
+        "step_num": {
+          "shape": [
+            1024
+          ],
+          "dtype": "int64",
+          "min": 0.0,
+          "max": 17.0,
+          "mean": 4.693359375,
+          "std": 3.276591163404371,
+          "unit": "int steps within episode (0 = episode start)"
+        },
+        "episodes_in_window": {
+          "n_step0": 103,
+          "step0_indices_first8": [
+            9,
+            19,
+            28,
+            34,
+            44,
+            56,
+            64,
+            74
+          ],
+          "step_num_min": 0,
+          "step_num_max": 17,
+          "interpretation": "One sample is a contiguous window of context_len transitions (after the shift that drops the first obs). It may span multiple episodes when step_num resets to 0 inside the window."
+        }
+      },
+      "metadata_keys": [
+        "acs_mean",
+        "acs_std",
+        "action_dim",
+        "action_type",
+        "algorithm_distillation",
+        "env_idx",
+        "group_name",
+        "obs_mean",
+        "obs_std",
+        "observation_shape",
+        "reward_max",
+        "reward_mean",
+        "reward_min",
+        "reward_scale",
+        "reward_std",
+        "task_name",
+        "total_transitions"
+      ],
+      "obs_dim": 33,
+      "action_dim": 12,
+      "total_transitions": 1000837,
+      "reward_mean": 0.005055239424109459,
+      "reward_std": 0.02074342089445931
+    }
+  },
+  "go1_batch0": {
+    "batch_size": 4,
+    "context_len": 1024,
+    "trajectory_sparsity": 16,
+    "task_names": [
+      "go1_walking_ad",
+      "go1_walking_ad",
+      "go1_walking_ad",
+      "go1_walking_ad"
+    ],
+    "tensors": {
+      "observation": {
+        "shape": [
+          4,
+          1024,
+          33
+        ],
+        "dtype": "torch.float32",
+        "min": -1.904497742652893,
+        "max": 3.4632418155670166,
+        "mean": 0.05570793151855469,
+        "std": 0.4516608417034149
+      },
+      "prev_action": {
+        "shape": [
+          4,
+          1024,
+          12
+        ],
+        "dtype": "torch.float32",
+        "min": -6.66806697845459,
+        "max": 14.621099472045898,
+        "mean": 1.0007410049438477,
+        "std": 4.313310623168945
+      },
+      "prev_reward": {
+        "shape": [
+          4,
+          1024,
+          1
+        ],
+        "dtype": "torch.float32",
+        "min": -0.22228430211544037,
+        "max": 0.0014959346735849977,
+        "mean": -0.0638514906167984,
+        "std": 0.04022390767931938
+      },
+      "action": {
+        "shape": [
+          4,
+          1024,
+          12
+        ],
+        "dtype": "torch.float32",
+        "min": -6.66806697845459,
+        "max": 14.621099472045898,
+        "mean": 1.0001109838485718,
+        "std": 4.312631130218506
+      },
+      "step_num": {
+        "shape": [
+          4,
+          1024
+        ],
+        "dtype": "torch.int64",
+        "min": 0.0,
+        "max": 31.0,
+        "mean": 6.916748046875,
+        "std": 5.853285789489746
+      }
+    }
+  },
+  "token_alignment": {
+    "source": "vintix/nn/individual_task_encoder.py IndividualTaskEncoderNew",
+    "rule": "X: (prev_reward, prev_action, observation) -> y: (action)",
+    "meaning": "Each time step becomes ONE transformer token by concatenating reward/action/obs embeddings. Predict next/current action from that SAR-aligned token. Not separate tokens for S / A / R.",
+    "emb_dims_train_config": {
+      "observation_emb_dim": 127,
+      "action_emb_dim": 127,
+      "reward_emb_dim": 2,
+      "hidden_dim_token": 256
+    },
+    "seq_len": 1024
+  }
+}

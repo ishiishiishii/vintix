@@ -28,7 +28,7 @@ Notion: [現状理解解析（ロボット・エキスパート・AD）](https:/
 | B2 | PCA / UMAP・t-SNE | `figures/embedding_*.png`（**済**・PCA+t-SNE） |
 | B3 | 歩容比較 | `tables/gait_metrics.csv`（**済**・H5 オフライン） |
 | B4 | 中間表現 CKA（任意） | `tables/cka.csv` |
-| C1 | AD データセット構造 | `results/batch_sample.json` |
+| C1 | AD データセット構造 | `results/batch_sample.json`（**済**） |
 | C2 | 履歴の改善プロット | `figures/reward_over_history.png` |
 | C3 | 報酬スケール比較 | `tables/reward_scale.csv` |
 | D1 | 論文↔コード対応表 | `tables/ad_paper_code_map.md` |
@@ -46,11 +46,17 @@ cd /workspace/vintix_go2/understanding_analysis
 
 ## 実行ログ
 
+### 2026-11-29 19:06 UTC — C1 AD データセット構造
+- **分かったこと:** 学習設定どおり 1 サンプルは長さ **1024** の連続窓（`observation` `[1024,33]`、`action`/`prev_action` `[1024,12]`、`prev_reward` `[1024,1]`）。バッチは `[4, 1024, …]`。トークンは **1 ステップ＝1 トークン**で `(prev_reward, prev_action, observation) → action`（emb 127+127+2=256）。H5 は 4 機とも chunks 21・proprio 33 次元。Go1 sample0 では `step_num==0` が **82** 回（学習初期の短い転倒エピソードが連なる）。Go1 窓数 **624635**
+- **実行内容:** `scripts/c1_batch_sample.py`（CPU）。`FoundationMapDataset` / `MultiTaskMapDataset`。参照: `configs/train_config.yaml` + `all_onegroup_config.yaml`。学習コード未変更
+- **結果:** `tables/ad_batch_structure.md`、`results/batch_sample.json`
+- **次:** C2（履歴の改善プロット）
+
 ### 2026-11-29 18:35 UTC — B3 歩容比較（H5 オフライン）
 - **分かったこと:** Go1 / A1 はストライド周期 **0.30 s**・対角脚ほぼ同位相で **trot**（trot スコア 0.93 / 0.97）。Go2 は周期 **0.60 s**（倍周期の可能性）だが対角は同位相寄りで trot 扱い。MiniCheetah は自己相関ピークが弱く（0.10）周期 **1.0 s** は不確実、位相差は pace 寄り（スコア 0.70）。振幅では MiniCheetah の hip が他機より大きく、calf が小さい。真の接地デューティ・胴体高さ・速度追従誤差は H5 に無く未測
 - **実行内容:** `scripts/b3_gait_metrics.py`（CPU）。学習後半 H5 から thigh 自己相関・相互相関。dt=0.02 s。学習コード未変更。GPU 再 sim は未実施（#11 占有）
 - **結果:** `tables/gait_metrics.csv` / `.md`、`figures/gait_stride_period_by_robot.png` / `gait_leg_phase_distance_by_robot.png` / `gait_joint_amp_p05_p95_by_role.png`、`results/b3_gait_metrics.json`
-- **次:** B4 は任意スキップ可 → C1（AD データセット構造）
+- **次:** B4 は任意スキップ可 → C1（AD データセット構造）← 済
 
 ### 2026-11-29 18:00 UTC — B2 PCA / t-SNE 埋め込み
 - **分かったこと:** 学習後半の走行をロボット色で 2 次元化したところ、点単位の silhouette は全ビューで **≈0**（重なり大）。一方で観測の PCA では MiniCheetah が外側の環、Go2 が内側、Go1/A1 がその間、という歩行周期の入れ子構造が見える。行動のみでも MiniCheetah は上側ループに寄り、Unitree 3 機は中央帯で重なる。B1（同一入力で出力が違う）と併せると、「自然走行の点雲はかなり重なるが、同じ状態への写像は機体ごとに違う」という切り分けになる
