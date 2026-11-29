@@ -31,7 +31,7 @@ Notion: [現状理解解析（ロボット・エキスパート・AD）](https:/
 | C1 | AD データセット構造 | `results/batch_sample.json`（**済**） |
 | C2 | 履歴の改善プロット | `figures/reward_over_history_*.png`（**済**） |
 | C3 | 報酬スケール比較 | `tables/reward_scale.csv`（**済**） |
-| D1 | 論文↔コード対応表 | `tables/ad_paper_code_map.md` |
+| D1 | 論文↔コード対応表 | `tables/ad_paper_code_map.md`（**済**） |
 | D2 | 順伝播 shape 追跡 | `results/forward_shapes.json` |
 | D3 | Attention 可視化 | `figures/attention_*.png` |
 
@@ -45,6 +45,12 @@ cd /workspace/vintix_go2/understanding_analysis
 ```
 
 ## 実行ログ
+
+### 2026-11-29 20:52 UTC — D1 論文↔コード対応表
+- **分かったこと:** 本リポの歩行 AD は **Vintix 実装**（AD の連続行動版）。AD 原論文との主な差は **1 step=1 トークン（SAR スタック）**・損失 **MSE**・位置 **ALiBi**。本線は context_len=**1024** / depth=**3** / hidden=**256**（公式 Vintix は L=8192 / depth 20 / dim 1024）。データ収集は (A) ε ノイズ蒸留（`collect_ad_data_parallel.py`・既存 4 機）と (B) 真の PPO 学習履歴（#11 `dr_robots_multiseed_history`）の 2 系統。`body_conditioning` は論文外の拡張
+- **実行内容:** `scripts/d1_paper_code_map.py`（CPU）。参照: arXiv:2210.14215 / 2501.19400 と `vintix/vintix.py`・encoder/head/model・設定。学習コード未変更
+- **結果:** `tables/ad_paper_code_map.md`（12 行）、`results/d1_paper_code_map.json`
+- **次:** D2（順伝播 shape 追跡）
 
 ### 2026-11-29 20:17 UTC — C3 報酬スケール比較
 - **分かったこと:** 1 ステップ報酬の raw std は機体間で最大/最小 **1.50×**（Go1 0.0235 / A1 0.0156）。mean は A1 が Go1 の **1.70×**（負側テールが薄いため）。`reward_scale` は全機 **1.0**。エンコーダは観測・行動と違い報酬を mean/std 正規化せず `reward_scale * prev_reward` のみ（`individual_task_encoder.py`）。中央値は近い（p50 ≈0.014–0.018）ので、成功時の報酬天井は揃い、差は失敗ステップの量に出る
