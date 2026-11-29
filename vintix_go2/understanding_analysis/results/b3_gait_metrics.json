@@ -1,0 +1,232 @@
+{
+  "dt_s": 0.02,
+  "window_steps": 2500,
+  "n_windows_target": 24,
+  "robots": {
+    "go1": {
+      "meta": {
+        "path": "/workspace/vintix_go2/data/go1_trajectories/trajectories_env_0000.h5",
+        "chunks": [
+          "950000-999999",
+          "1000000-1000745"
+        ],
+        "n_steps": 50746,
+        "obs_dim": 33,
+        "action_dim": 12
+      },
+      "metrics": {
+        "n_steps": 50746,
+        "n_windows": 24,
+        "stride_period_s_mean": 0.3,
+        "stride_period_s_std": 0.0,
+        "stride_freq_hz_mean": 3.3333333333333335,
+        "autocorr_peak_mean": 0.7500928997611481,
+        "phase_cycles": {
+          "diag_FR_RL": 0.06666666666666667,
+          "diag_FL_RR": 0.0,
+          "lat_FR_FL": 0.5333333333333333,
+          "lat_RR_RL": 0.5333333333333332,
+          "ipsilat_FR_RR": 0.5333333333333333,
+          "ipsilat_FL_RL": 0.5333333333333332
+        },
+        "trot_score": 0.9333333333333333,
+        "pace_score": 0.5,
+        "bound_score": 0.06666666666666665,
+        "gait_family_guess": "trot",
+        "hip_amp_p05_p95_rad": 0.051102982950396836,
+        "hip_mean_rad": 0.021831444866048957,
+        "hip_std_rad": 0.04179960686777296,
+        "thigh_amp_p05_p95_rad": 0.22294782102108002,
+        "thigh_mean_rad": 0.015618530996341183,
+        "thigh_std_rad": 0.09204264802453449,
+        "calf_amp_p05_p95_rad": 0.0772592006251216,
+        "calf_mean_rad": 0.002511928274274743,
+        "calf_std_rad": 0.03394337206328038,
+        "calf_below_median_frac_mean": 0.4998719110865881,
+        "cmd_lin_x_mean": 0.5,
+        "cmd_lin_x_std": 0.0,
+        "ang_vel_norm_mean": 0.36873663750275143,
+        "ang_vel_norm_std": 0.247054430384034,
+        "grav_z_mean": -0.9997002450395512,
+        "pitch_proxy_std": 0.007190505321693073,
+        "roll_proxy_std": 0.014916437478031314,
+        "unavailable_from_h5": [
+          "true_foot_contact_duty",
+          "base_height_m",
+          "lin_vel_tracking_error_m_s"
+        ]
+      }
+    },
+    "go2": {
+      "meta": {
+        "path": "/workspace/vintix_go2/data/go2_trajectories/data_1M/trajectories_env_0000.h5",
+        "chunks": [
+          "950000-999999",
+          "1000000-1000921"
+        ],
+        "n_steps": 50922,
+        "obs_dim": 33,
+        "action_dim": 12
+      },
+      "metrics": {
+        "n_steps": 50922,
+        "n_windows": 24,
+        "stride_period_s_mean": 0.6,
+        "stride_period_s_std": 0.0,
+        "stride_freq_hz_mean": 1.6666666666666667,
+        "autocorr_peak_mean": 0.5678617018485497,
+        "phase_cycles": {
+          "diag_FR_RL": 0.018060619237100256,
+          "diag_FL_RR": 0.033333333333333326,
+          "lat_FR_FL": 0.7333333333333334,
+          "lat_RR_RL": 0.2666666666666666,
+          "ipsilat_FR_RR": 0.7666666666666666,
+          "ipsilat_FL_RL": 0.26666666666666666
+        },
+        "trot_score": 0.7409696903814498,
+        "pace_score": 0.5166666666666666,
+        "bound_score": 0.2590303096185502,
+        "gait_family_guess": "trot",
+        "hip_amp_p05_p95_rad": 0.03314467305317521,
+        "hip_mean_rad": -0.011425108618087102,
+        "hip_std_rad": 0.03951497980502543,
+        "thigh_amp_p05_p95_rad": 0.2065354767255485,
+        "thigh_mean_rad": 0.06450890429231533,
+        "thigh_std_rad": 0.08880187431833854,
+        "calf_amp_p05_p95_rad": 0.11059250868856907,
+        "calf_mean_rad": -0.12763354168117505,
+        "calf_std_rad": 0.12351820411978436,
+        "calf_below_median_frac_mean": 0.4998330780409253,
+        "cmd_lin_x_mean": 0.5,
+        "cmd_lin_x_std": 0.0,
+        "ang_vel_norm_mean": 0.3270788993474641,
+        "ang_vel_norm_std": 0.18067306888657803,
+        "grav_z_mean": -0.9977820475039387,
+        "pitch_proxy_std": 0.013217714269482374,
+        "roll_proxy_std": 0.0085041969896065,
+        "unavailable_from_h5": [
+          "true_foot_contact_duty",
+          "base_height_m",
+          "lin_vel_tracking_error_m_s"
+        ]
+      }
+    },
+    "a1": {
+      "meta": {
+        "path": "/workspace/vintix_go2/data/a1_trajectories/trajectories_env_0000.h5",
+        "chunks": [
+          "950000-999999",
+          "1000000-1000100"
+        ],
+        "n_steps": 50101,
+        "obs_dim": 33,
+        "action_dim": 12
+      },
+      "metrics": {
+        "n_steps": 50101,
+        "n_windows": 24,
+        "stride_period_s_mean": 0.3,
+        "stride_period_s_std": 0.0,
+        "stride_freq_hz_mean": 3.3333333333333335,
+        "autocorr_peak_mean": 0.9562091744811377,
+        "phase_cycles": {
+          "diag_FR_RL": 0.0,
+          "diag_FL_RR": 0.0,
+          "lat_FR_FL": 0.5333333333333332,
+          "lat_RR_RL": 0.4666666666666667,
+          "ipsilat_FR_RR": 0.5333333333333333,
+          "ipsilat_FL_RL": 0.4666666666666668
+        },
+        "trot_score": 0.9666666666666668,
+        "pace_score": 0.5,
+        "bound_score": 0.033333333333333215,
+        "gait_family_guess": "trot",
+        "hip_amp_p05_p95_rad": 0.020023214165121317,
+        "hip_mean_rad": 0.003280803373139837,
+        "hip_std_rad": 0.00991473794133641,
+        "thigh_amp_p05_p95_rad": 0.23282403405755758,
+        "thigh_mean_rad": 0.035891593628227546,
+        "thigh_std_rad": 0.08856204606708523,
+        "calf_amp_p05_p95_rad": 0.1519755907356739,
+        "calf_mean_rad": -0.24279941870428356,
+        "calf_std_rad": 0.1854579097307237,
+        "calf_below_median_frac_mean": 0.499650705574739,
+        "cmd_lin_x_mean": 0.5,
+        "cmd_lin_x_std": 0.0,
+        "ang_vel_norm_mean": 0.2669974163958063,
+        "ang_vel_norm_std": 0.24290423020632784,
+        "grav_z_mean": -0.9952688427761961,
+        "pitch_proxy_std": 0.011944189827014506,
+        "roll_proxy_std": 0.0046379422826781595,
+        "unavailable_from_h5": [
+          "true_foot_contact_duty",
+          "base_height_m",
+          "lin_vel_tracking_error_m_s"
+        ]
+      }
+    },
+    "minicheetah": {
+      "meta": {
+        "path": "/workspace/vintix_go2/data/minicheetah_trajectories/trajectories_env_0000.h5",
+        "chunks": [
+          "950000-999999",
+          "1000000-1000836"
+        ],
+        "n_steps": 50837,
+        "obs_dim": 33,
+        "action_dim": 12
+      },
+      "metrics": {
+        "n_steps": 50837,
+        "n_windows": 24,
+        "stride_period_s_mean": 1.0,
+        "stride_period_s_std": 0.0,
+        "stride_freq_hz_mean": 1.0,
+        "autocorr_peak_mean": 0.09688326091933297,
+        "phase_cycles": {
+          "diag_FR_RL": 0.56,
+          "diag_FL_RR": 0.3,
+          "lat_FR_FL": 0.37999999999999995,
+          "lat_RR_RL": 0.37999999999999995,
+          "ipsilat_FR_RR": 0.18,
+          "ipsilat_FL_RL": 0.18
+        },
+        "trot_score": 0.5099999999999999,
+        "pace_score": 0.7,
+        "bound_score": 0.49,
+        "gait_family_guess": "pace",
+        "hip_amp_p05_p95_rad": 0.16657554334960878,
+        "hip_mean_rad": -0.002871941530200586,
+        "hip_std_rad": 0.08057477191537872,
+        "thigh_amp_p05_p95_rad": 0.17928865514695647,
+        "thigh_mean_rad": 0.2004524926665903,
+        "thigh_std_rad": 0.20370060605383644,
+        "calf_amp_p05_p95_rad": 0.055671986378729346,
+        "calf_mean_rad": -0.002871110485340561,
+        "calf_std_rad": 0.027487322663295555,
+        "calf_below_median_frac_mean": 0.4999459055412397,
+        "cmd_lin_x_mean": 0.5,
+        "cmd_lin_x_std": 0.0,
+        "ang_vel_norm_mean": 1.5795172328072167,
+        "ang_vel_norm_std": 0.6532647950968281,
+        "grav_z_mean": -0.9978289544086414,
+        "pitch_proxy_std": 0.005719300310884531,
+        "roll_proxy_std": 0.06541945931880311,
+        "unavailable_from_h5": [
+          "true_foot_contact_duty",
+          "base_height_m",
+          "lin_vel_tracking_error_m_s"
+        ]
+      }
+    }
+  },
+  "figures": [
+    "figures/gait_stride_period_by_robot.png",
+    "figures/gait_leg_phase_distance_by_robot.png",
+    "figures/gait_joint_amp_p05_p95_by_role.png"
+  ],
+  "tables": [
+    "tables/gait_metrics.csv",
+    "tables/gait_metrics.md"
+  ]
+}

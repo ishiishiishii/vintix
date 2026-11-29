@@ -1,0 +1,5 @@
+robot,stride_period_s_mean,stride_period_s_std,stride_freq_hz_mean,autocorr_peak_mean,gait_family_guess,trot_score,pace_score,bound_score,phase_diag_FR_RL,phase_diag_FL_RR,phase_lat_FR_FL,phase_ipsilat_FR_RR,hip_amp_p05_p95_rad,thigh_amp_p05_p95_rad,calf_amp_p05_p95_rad,cmd_lin_x_mean,ang_vel_norm_mean,pitch_proxy_std,roll_proxy_std,n_steps,n_windows
+go1,0.3000,0.0000,3.3333,0.7501,trot,0.933,0.500,0.067,0.067,0.000,0.533,0.533,0.0511,0.2229,0.0773,0.5000,0.3687,0.0072,0.0149,50746,24
+go2,0.6000,0.0000,1.6667,0.5679,trot,0.741,0.517,0.259,0.018,0.033,0.733,0.767,0.0331,0.2065,0.1106,0.5000,0.3271,0.0132,0.0085,50922,24
+a1,0.3000,0.0000,3.3333,0.9562,trot,0.967,0.500,0.033,0.000,0.000,0.533,0.533,0.0200,0.2328,0.1520,0.5000,0.2670,0.0119,0.0046,50101,24
+minicheetah,1.0000,0.0000,1.0000,0.0969,pace,0.510,0.700,0.490,0.560,0.300,0.380,0.180,0.1666,0.1793,0.0557,0.5000,1.5795,0.0057,0.0654,50837,24
