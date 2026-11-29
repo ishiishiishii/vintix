@@ -30,7 +30,7 @@ Notion: [現状理解解析（ロボット・エキスパート・AD）](https:/
 | B4 | 中間表現 CKA（任意） | `tables/cka.csv` |
 | C1 | AD データセット構造 | `results/batch_sample.json`（**済**） |
 | C2 | 履歴の改善プロット | `figures/reward_over_history_*.png`（**済**） |
-| C3 | 報酬スケール比較 | `tables/reward_scale.csv` |
+| C3 | 報酬スケール比較 | `tables/reward_scale.csv`（**済**） |
 | D1 | 論文↔コード対応表 | `tables/ad_paper_code_map.md` |
 | D2 | 順伝播 shape 追跡 | `results/forward_shapes.json` |
 | D3 | Attention 可視化 | `figures/attention_*.png` |
@@ -45,6 +45,12 @@ cd /workspace/vintix_go2/understanding_analysis
 ```
 
 ## 実行ログ
+
+### 2026-11-29 20:17 UTC — C3 報酬スケール比較
+- **分かったこと:** 1 ステップ報酬の raw std は機体間で最大/最小 **1.50×**（Go1 0.0235 / A1 0.0156）。mean は A1 が Go1 の **1.70×**（負側テールが薄いため）。`reward_scale` は全機 **1.0**。エンコーダは観測・行動と違い報酬を mean/std 正規化せず `reward_scale * prev_reward` のみ（`individual_task_encoder.py`）。中央値は近い（p50 ≈0.014–0.018）ので、成功時の報酬天井は揃い、差は失敗ステップの量に出る
+- **実行内容:** `scripts/c3_reward_scale.py`（CPU）。H5 `env_0000` の全ステップ＋同名 JSON の meta。学習コード未変更
+- **結果:** `figures/reward_scale_per_step_hist_overlay.png` / `_zscored_hist_overlay.png` / `_mean_std_by_robot.png`、`tables/reward_scale.*`、`results/c3_reward_scale.json`
+- **次:** D1（論文↔コード対応表）
 
 ### 2026-11-29 19:42 UTC — C2 履歴の改善プロット
 - **分かったこと:** 4 機ともエピソード累積報酬は収集順で**明確に改善**する（early→late の Δ return: Go1 **+4.4** / Go2 **+8.1** / A1 **+6.2** / MiniCheetah **+7.8**）。初期は短い転倒（len≈11–12、return≈−0.5）が大半で、エピソード番号の後半 10% で return と完走寄り長さが跳ねる（frac≥900: 0→0.13〜0.46）。AD の「上達の履歴」前提はデータ上は満たされる。ただしエピソード数ベースでは改善が末尾に集中し、窓の一様サンプルでは成功区間の重みがステップ数に比例して増える

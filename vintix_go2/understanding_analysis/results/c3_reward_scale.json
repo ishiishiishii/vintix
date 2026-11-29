@@ -1,0 +1,164 @@
+{
+  "robots": {
+    "go1": {
+      "h5": "/workspace/vintix_go2/data/go1_trajectories/trajectories_env_0000.h5",
+      "meta": {
+        "reward_mean": 0.005658271256834269,
+        "reward_std": 0.02349165406975726,
+        "reward_scale": 1.0,
+        "task_name": "go1_walking_ad",
+        "path": "/workspace/vintix_go2/data/go1_trajectories/trajectories_env_0000.json"
+      },
+      "stats": {
+        "n_steps": 1000746,
+        "raw_min": -0.23199398815631866,
+        "raw_max": 0.023262994363904,
+        "raw_mean": 0.005658390798611693,
+        "raw_std": 0.023491885096942132,
+        "raw_p01": -0.08177844323217869,
+        "raw_p05": -0.04269475396722555,
+        "raw_p50": 0.016700114123523235,
+        "raw_p95": 0.022927911020815372,
+        "raw_p99": 0.023154160007834435,
+        "meta_reward_mean": 0.005658271256834269,
+        "meta_reward_std": 0.02349165406975726,
+        "meta_reward_scale": 1.0,
+        "meta_task_name": "go1_walking_ad",
+        "z_mean": 5.088691373851073e-06,
+        "z_std": 1.0000098344366974,
+        "z_p01": -3.722033119906079,
+        "z_p05": -2.058306540717737,
+        "z_p50": 0.4700325840786171,
+        "z_p95": 0.7351393696118543,
+        "z_p99": 0.7447704065046685,
+        "mean_vs_go1_ratio": null,
+        "std_vs_go1_ratio": null,
+        "h5": "/workspace/vintix_go2/data/go1_trajectories/trajectories_env_0000.h5"
+      }
+    },
+    "go2": {
+      "h5": "/workspace/vintix_go2/data/go2_trajectories/data_1M/trajectories_env_0000.h5",
+      "meta": {
+        "reward_mean": 0.006194532383233309,
+        "reward_std": 0.02248141920183403,
+        "reward_scale": 1.0,
+        "task_name": "go2_walking_ad",
+        "path": "/workspace/vintix_go2/data/go2_trajectories/data_1M/trajectories_env_0000.json"
+      },
+      "stats": {
+        "n_steps": 1000922,
+        "raw_min": -0.20099523663520813,
+        "raw_max": 0.022147448733448982,
+        "raw_mean": 0.006194662386456483,
+        "raw_std": 0.02248163746696827,
+        "raw_p01": -0.0724376816302538,
+        "raw_p05": -0.042131883837282655,
+        "raw_p50": 0.018019061535596848,
+        "raw_p95": 0.021777070965617894,
+        "raw_p99": 0.021881138905882835,
+        "meta_reward_mean": 0.006194532383233309,
+        "meta_reward_std": 0.02248141920183403,
+        "meta_reward_scale": 1.0,
+        "meta_task_name": "go2_walking_ad",
+        "z_mean": 5.782696457526782e-06,
+        "z_std": 1.0000097086901973,
+        "z_p01": -3.497653475856733,
+        "z_p05": -2.149615902210191,
+        "z_p50": 0.5259689811486143,
+        "z_p95": 0.6931296659916099,
+        "z_p99": 0.6977587305239972,
+        "mean_vs_go1_ratio": null,
+        "std_vs_go1_ratio": null,
+        "h5": "/workspace/vintix_go2/data/go2_trajectories/data_1M/trajectories_env_0000.h5"
+      }
+    },
+    "a1": {
+      "h5": "/workspace/vintix_go2/data/a1_trajectories/trajectories_env_0000.h5",
+      "meta": {
+        "reward_mean": 0.009593181312084198,
+        "reward_std": 0.015619243366046172,
+        "reward_scale": 1.0,
+        "task_name": "unitreea1_walking_ad",
+        "path": "/workspace/vintix_go2/data/a1_trajectories/trajectories_env_0000.json"
+      },
+      "stats": {
+        "n_steps": 1000101,
+        "raw_min": -0.16801106929779053,
+        "raw_max": 0.021351633593440056,
+        "raw_mean": 0.009593381854428503,
+        "raw_std": 0.015619345213649294,
+        "raw_p01": -0.047740936279296875,
+        "raw_p05": -0.022333044558763504,
+        "raw_p50": 0.01715770736336708,
+        "raw_p95": 0.021102601662278175,
+        "raw_p99": 0.021222850307822227,
+        "meta_reward_mean": 0.009593181312084198,
+        "meta_reward_std": 0.015619243366046172,
+        "meta_reward_scale": 1.0,
+        "meta_task_name": "unitreea1_walking_ad",
+        "z_mean": 1.283944040117293e-05,
+        "z_std": 1.0000065206489672,
+        "z_p01": -3.6707359151606926,
+        "z_p05": -2.0440315271769434,
+        "z_p50": 0.4843080982864379,
+        "z_p95": 0.7368743850431119,
+        "z_p99": 0.744573134766511,
+        "mean_vs_go1_ratio": null,
+        "std_vs_go1_ratio": null,
+        "h5": "/workspace/vintix_go2/data/a1_trajectories/trajectories_env_0000.h5"
+      }
+    },
+    "minicheetah": {
+      "h5": "/workspace/vintix_go2/data/minicheetah_trajectories/trajectories_env_0000.h5",
+      "meta": {
+        "reward_mean": 0.005055239424109459,
+        "reward_std": 0.02074342089445931,
+        "reward_scale": 1.0,
+        "task_name": "minicheetah_walking_ad",
+        "path": "/workspace/vintix_go2/data/minicheetah_trajectories/trajectories_env_0000.json"
+      },
+      "stats": {
+        "n_steps": 1000837,
+        "raw_min": -0.1348440945148468,
+        "raw_max": 0.021588347852230072,
+        "raw_mean": 0.005055345135688793,
+        "raw_std": 0.020743624063151334,
+        "raw_p01": -0.05999960497021675,
+        "raw_p05": -0.04011416807770729,
+        "raw_p50": 0.013898307457566261,
+        "raw_p95": 0.021093269810080528,
+        "raw_p99": 0.021263768896460533,
+        "meta_reward_mean": 0.005055239424109459,
+        "meta_reward_std": 0.02074342089445931,
+        "meta_reward_scale": 1.0,
+        "meta_task_name": "minicheetah_walking_ad",
+        "z_mean": 5.096149756361661e-06,
+        "z_std": 1.0000097943677209,
+        "z_p01": -3.1361675938274356,
+        "z_p05": -2.1775293348013665,
+        "z_p50": 0.4263071206263205,
+        "z_p95": 0.7731622699829092,
+        "z_p99": 0.7813816995190253,
+        "mean_vs_go1_ratio": null,
+        "std_vs_go1_ratio": null,
+        "h5": "/workspace/vintix_go2/data/minicheetah_trajectories/trajectories_env_0000.h5"
+      }
+    }
+  },
+  "cross_robot": {
+    "raw_std_max_over_min": 1.5040249623533035,
+    "raw_mean_max_over_min": 1.897670999098146,
+    "meta_std_max_over_min": 1.5040199783828514,
+    "all_reward_scale_1": true,
+    "note": "AD configs set reward_scale=1.0 per task; dataloaders store per-file reward_mean/std. Cross-robot raw std ratio near 1 \u21d2 scale mismatch is mild for multi-task mixing; z-scored distributions check residual skew."
+  },
+  "figures": [
+    "/workspace/vintix_go2/understanding_analysis/figures/reward_scale_per_step_hist_overlay.png",
+    "/workspace/vintix_go2/understanding_analysis/figures/reward_scale_zscored_hist_overlay.png",
+    "/workspace/vintix_go2/understanding_analysis/figures/reward_scale_mean_std_by_robot.png"
+  ],
+  "tables": [
+    "/workspace/vintix_go2/understanding_analysis/tables/reward_scale.csv",
+    "/workspace/vintix_go2/understanding_analysis/tables/reward_scale.md"
+  ]
+}
