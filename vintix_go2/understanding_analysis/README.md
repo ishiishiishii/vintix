@@ -33,7 +33,8 @@ Notion: [現状理解解析（ロボット・エキスパート・AD）](https:/
 | C3 | 報酬スケール比較 | `tables/reward_scale.csv`（**済**） |
 | D1 | 論文↔コード対応表 | `tables/ad_paper_code_map.md`（**済**） |
 | D2 | 順伝播 shape 追跡 | `results/forward_shapes.json`（**済**） |
-| D3 | Attention 可視化 | `figures/attention_*.png` |
+| D3 | Attention 可視化 | `figures/attention_*.png`（**済**） |
+| — | まとめレポート | `report.md`（**済**・B4 スキップ） |
 
 ## 実行方法
 
@@ -42,9 +43,16 @@ Notion: [現状理解解析（ロボット・エキスパート・AD）](https:/
 ```bash
 cd /workspace/vintix_go2/understanding_analysis
 # 例: python scripts/a1_robot_specs.py
+# D3: python scripts/d3_attention_viz.py
 ```
 
 ## 実行ログ
+
+### 2026-11-29 22:00 UTC — D3 Attention 可視化 + report.md
+- **分かったこと:** All_onegroup 0015_epoch の last-query Attention は直近寄り（last 16 ≈**48%**）だが **>64 にも ≈26%**。エントロピー ≈**4.62–4.66** nats（均一 5.55）。Go1/Go2（ID）と DR narrow seed007/086（OOD・`add_task`）で質量配分はほぼ同じ → OOD 失敗の主因は「注意の崩壊」ではなさそう。頭 0 は尖り（熵≈2.5）、頭 2–3 は広い
+- **実行内容:** `scripts/d3_attention_viz.py`（CPU）。学習済み ckpt をロード。Attention はプロセス内 monkey-patch で捕捉（ディスク上の学習コード未変更）。窓 L=256・後期 H5。`report.md` に A1〜D3 を要約（B4 スキップ）
+- **結果:** `figures/attention_*.png`（5 枚）、`tables/attention_summary.md`、`results/d3_attention.json`、`report.md`
+- **次:** #28 完了条件を満たしたため close。本線は #11 seed4 完了待ち → seed5
 
 ### 2026-11-29 21:25 UTC — D2 順伝播 shape 追跡
 - **分かったこと:** 本線 1 回の順伝播は obs/acs/rew 埋め込み（127+127+2）→ SAR トークン **`[1,1024,256]`** → Transformer 3 層（各段同 shape）→ 頭で **`[1024,12]`**。`inner_ep_pos_enc=False` のためエピソード PE は無く、位置は ALiBi のみ。All_onegroup はグループ **1** なのでエンコーダもデコーダも **1 組**（4 機共有）。総パラメータ **1,231,706**（うち Transformer **991,616**）。「デコーダがロボット差を担う」はグループ分割時にのみ構造上分離される
