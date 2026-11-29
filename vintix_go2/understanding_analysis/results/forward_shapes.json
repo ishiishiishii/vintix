@@ -1,0 +1,244 @@
+{
+  "created_utc": "2026-11-29T21:25:21Z",
+  "config_path": "vintix_go2/configs/train_config.yaml",
+  "metadata_path": "vintix_go2/all_robots_onegroup_20260601/checkpoints/0015_epoch/metadata.json",
+  "device": "cpu",
+  "task": "go1_walking_ad",
+  "batch_size": 1,
+  "seq_len": 1024,
+  "hyperparams": {
+    "context_len": 1024,
+    "hidden_dim": 256,
+    "transformer_depth": 3,
+    "transformer_heads": 4,
+    "action_emb_dim": 127,
+    "observation_emb_dim": 127,
+    "reward_emb_dim": 2,
+    "inner_ep_pos_enc": false,
+    "norm_acs": false,
+    "norm_obs": true,
+    "body_conditioning": false
+  },
+  "manual_vs_model_forward_max_abs_diff": 0.0,
+  "stages": [
+    {
+      "stage": "input_observation",
+      "module": "batch",
+      "shape": [
+        1024,
+        33
+      ],
+      "dtype": "float32",
+      "min": -4.34328031539917,
+      "max": 4.1014933586120605,
+      "mean": -0.013076281175017357,
+      "std": 1.0006402730941772,
+      "unit": "proprio (scaled as in H5)",
+      "note": "33-d proprio; env obs is 45-d with last action (not used here)"
+    },
+    {
+      "stage": "input_prev_action",
+      "module": "batch",
+      "shape": [
+        1024,
+        12
+      ],
+      "dtype": "float32",
+      "min": -3.56941294670105,
+      "max": 4.562695503234863,
+      "mean": -0.00012034550309181213,
+      "std": 0.998984694480896,
+      "unit": "action (pre-scale, env units)"
+    },
+    {
+      "stage": "input_prev_reward",
+      "module": "batch",
+      "shape": [
+        1024,
+        1
+      ],
+      "dtype": "float32",
+      "min": -0.06843574345111847,
+      "max": 0.06465309113264084,
+      "mean": -5.398993380367756e-05,
+      "std": 0.020040102303028107,
+      "unit": "reward"
+    },
+    {
+      "stage": "obs_embedding",
+      "module": "encoder.obs_encoders[quadruped_locomotion]",
+      "shape": [
+        1024,
+        127
+      ],
+      "dtype": "float32",
+      "min": -0.7993000149726868,
+      "max": 5.191901683807373,
+      "mean": -1.2585688047295207e-09,
+      "std": 0.9999498724937439,
+      "unit": "emb",
+      "note": "LinearObsEncoder \u2192 dim 127"
+    },
+    {
+      "stage": "action_embedding",
+      "module": "encoder.acs_encoders[quadruped_locomotion]",
+      "shape": [
+        1024,
+        127
+      ],
+      "dtype": "float32",
+      "min": -0.9334490895271301,
+      "max": 5.582200527191162,
+      "mean": 3.409960647182686e-10,
+      "std": 0.9999565482139587,
+      "unit": "emb",
+      "note": "AcsEncoder \u2192 dim 127"
+    },
+    {
+      "stage": "reward_embedding",
+      "module": "encoder.rews_encoders[quadruped_locomotion]",
+      "shape": [
+        1024,
+        2
+      ],
+      "dtype": "float32",
+      "min": 0.20998035371303558,
+      "max": 0.42341122031211853,
+      "mean": 0.30844980478286743,
+      "std": 0.05649175867438316,
+      "unit": "emb",
+      "note": "RewEncoder \u2192 dim 2; scale=1.0"
+    },
+    {
+      "stage": "sar_tokens_after_encoder",
+      "module": "IndividualTaskEncoderNew",
+      "shape": [
+        1,
+        1024,
+        256
+      ],
+      "dtype": "float32",
+      "min": -3.3231499195098877,
+      "max": 5.582200527191162,
+      "mean": 0.002599691040813923,
+      "std": 0.9963741898536682,
+      "unit": "emb",
+      "note": "cat([acs_emb, rews_emb, obs_emb]) \u2192 127+2+127=256; inner_ep_pos_enc=False (False \u2192 no additive episode PE; ALiBi lives in attention)"
+    },
+    {
+      "stage": "transformer_block_0",
+      "module": "Transformer.blocks[0]",
+      "shape": [
+        1,
+        1024,
+        256
+      ],
+      "dtype": "float32",
+      "min": -3.4659628868103027,
+      "max": 5.644511699676514,
+      "mean": 0.0012473133392632008,
+      "std": 1.0058690309524536,
+      "unit": "hidden",
+      "note": "ALiBi causal self-attn + MLP; heads=4, hidden=256"
+    },
+    {
+      "stage": "transformer_block_1",
+      "module": "Transformer.blocks[1]",
+      "shape": [
+        1,
+        1024,
+        256
+      ],
+      "dtype": "float32",
+      "min": -3.7301220893859863,
+      "max": 5.807657718658447,
+      "mean": 0.0014905642019584775,
+      "std": 1.014777421951294,
+      "unit": "hidden",
+      "note": "ALiBi causal self-attn + MLP; heads=4, hidden=256"
+    },
+    {
+      "stage": "transformer_block_2",
+      "module": "Transformer.blocks[2]",
+      "shape": [
+        1,
+        1024,
+        256
+      ],
+      "dtype": "float32",
+      "min": -4.060678958892822,
+      "max": 5.898709297180176,
+      "mean": 0.0032591447234153748,
+      "std": 1.0237411260604858,
+      "unit": "hidden",
+      "note": "ALiBi causal self-attn + MLP; heads=4, hidden=256"
+    },
+    {
+      "stage": "transformer_ln_f",
+      "module": "Transformer.ln_f",
+      "shape": [
+        1,
+        1024,
+        256
+      ],
+      "dtype": "float32",
+      "min": -4.002416133880615,
+      "max": 5.659201145172119,
+      "mean": -1.1334577720845118e-10,
+      "std": 0.999995231628418,
+      "unit": "hidden"
+    },
+    {
+      "stage": "head_predicted_action",
+      "module": "IndividualTaskHeadNew.acs_decoders[quadruped_locomotion]",
+      "shape": [
+        1024,
+        12
+      ],
+      "dtype": "float32",
+      "min": -0.1660863161087036,
+      "max": 0.17183955013751984,
+      "mean": -0.01296768244355917,
+      "std": 0.058219071477651596,
+      "unit": "action",
+      "note": "AcsDecoder MLP: hidden\u2192\u2026\u2192action_dim=12; per-group head (All_onegroup \u2192 1 shared decoder for 4 robots)"
+    }
+  ],
+  "structure": {
+    "n_tasks": 4,
+    "tasks": [
+      "a1_walking_ad",
+      "go1_walking_ad",
+      "go2_walking_ad",
+      "minicheetah_walking_ad"
+    ],
+    "n_groups": 1,
+    "groups": [
+      "quadruped_locomotion"
+    ],
+    "task2group": {
+      "a1_walking_ad": "quadruped_locomotion",
+      "go1_walking_ad": "quadruped_locomotion",
+      "go2_walking_ad": "quadruped_locomotion",
+      "minicheetah_walking_ad": "quadruped_locomotion"
+    },
+    "shared_transformer": true,
+    "encoder_is_per_group": true,
+    "head_is_per_group": true,
+    "with_all_onegroup_n_decoders": 1,
+    "encoder_params_by_group": {
+      "quadruped_locomotion": {
+        "obs": 21082,
+        "acs": 18415,
+        "rew": 4
+      }
+    },
+    "head_params_by_group": {
+      "quadruped_locomotion": 200460
+    },
+    "transformer_params": 991616,
+    "total_params": 1231706,
+    "hypothesis_note": "All_onegroup \u3067\u306f 4 \u6a5f\u304c\u540c\u4e00 group \u306e\u305f\u3081\u30a8\u30f3\u30b3\u30fc\u30c0\u3082\u30c7\u30b3\u30fc\u30c0\u3082 1 \u7d44\u3060\u3051\u3002\u300c\u30c7\u30b3\u30fc\u30c0\u304c\u30ed\u30dc\u30c3\u30c8\u5dee\u3092\u62c5\u3046\u300d\u306f\u69cb\u9020\u4e0a\u306f\u30b0\u30eb\u30fc\u30d7\u5206\u5272\u6642\u306b\u306e\u307f\u5206\u96e2\u3055\u308c\u308b\u3002\u540c\u4e00\u30b0\u30eb\u30fc\u30d7\u5185\u306e\u6a5f\u4f53\u5dee\u306f\u5171\u6709\u30a8\u30f3\u30b3\u30fc\u30c0\uff0b\u5171\u6709 Transformer\uff0b\u5171\u6709\u30c7\u30b3\u30fc\u30c0\u304c\u62c5\u3046\u3002"
+  },
+  "input_note": "\u5165\u529b\u306f shape \u78ba\u8a8d\u7528\u306e\u5408\u6210 SAR\uff08seed=0\uff09\u3002\u6570\u5024\u306e mean/std \u306f\u610f\u5473\u3092\u6301\u305f\u306a\u3044\u3002\u5b66\u7fd2\u6e08\u307f\u91cd\u307f\u306f\u672a\u30ed\u30fc\u30c9\uff08shape \u306f\u91cd\u307f\u975e\u4f9d\u5b58\uff09\u3002"
+}

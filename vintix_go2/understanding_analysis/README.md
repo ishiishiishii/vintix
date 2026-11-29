@@ -32,7 +32,7 @@ Notion: [現状理解解析（ロボット・エキスパート・AD）](https:/
 | C2 | 履歴の改善プロット | `figures/reward_over_history_*.png`（**済**） |
 | C3 | 報酬スケール比較 | `tables/reward_scale.csv`（**済**） |
 | D1 | 論文↔コード対応表 | `tables/ad_paper_code_map.md`（**済**） |
-| D2 | 順伝播 shape 追跡 | `results/forward_shapes.json` |
+| D2 | 順伝播 shape 追跡 | `results/forward_shapes.json`（**済**） |
 | D3 | Attention 可視化 | `figures/attention_*.png` |
 
 ## 実行方法
@@ -45,6 +45,12 @@ cd /workspace/vintix_go2/understanding_analysis
 ```
 
 ## 実行ログ
+
+### 2026-11-29 21:25 UTC — D2 順伝播 shape 追跡
+- **分かったこと:** 本線 1 回の順伝播は obs/acs/rew 埋め込み（127+127+2）→ SAR トークン **`[1,1024,256]`** → Transformer 3 層（各段同 shape）→ 頭で **`[1024,12]`**。`inner_ep_pos_enc=False` のためエピソード PE は無く、位置は ALiBi のみ。All_onegroup はグループ **1** なのでエンコーダもデコーダも **1 組**（4 機共有）。総パラメータ **1,231,706**（うち Transformer **991,616**）。「デコーダがロボット差を担う」はグループ分割時にのみ構造上分離される
+- **実行内容:** `scripts/d2_forward_shapes.py`（CPU）。`train_config.yaml` で `Vintix.init_model`（重み未ロード・shape のみ）。メタデータは All_onegroup 0015_epoch。学習コード未変更
+- **結果:** `tables/forward_shapes.md`、`results/forward_shapes.json`
+- **次:** D3（Attention 可視化）
 
 ### 2026-11-29 20:52 UTC — D1 論文↔コード対応表
 - **分かったこと:** 本リポの歩行 AD は **Vintix 実装**（AD の連続行動版）。AD 原論文との主な差は **1 step=1 トークン（SAR スタック）**・損失 **MSE**・位置 **ALiBi**。本線は context_len=**1024** / depth=**3** / hidden=**256**（公式 Vintix は L=8192 / depth 20 / dim 1024）。データ収集は (A) ε ノイズ蒸留（`collect_ad_data_parallel.py`・既存 4 機）と (B) 真の PPO 学習履歴（#11 `dr_robots_multiseed_history`）の 2 系統。`body_conditioning` は論文外の拡張
