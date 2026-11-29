@@ -21,7 +21,7 @@ Notion: [現状理解解析（ロボット・エキスパート・AD）](https:/
 |----|------|------------|
 | A1 | ロボット仕様一覧表 | `tables/robot_specs.csv`（**済**） |
 | A2 | 観測ベクトル内訳 | `tables/obs_layout.md`（**済**） |
-| A3 | 行動の意味・範囲・統計 | `tables/action_stats.csv` |
+| A3 | 行動の意味・範囲・統計 | `tables/action_stats.csv`（**済**） |
 | A4 | 関節分布ヒストグラム | `figures/joint_*_hist.png` |
 | A5 | 無次元化後の比較 | `figures/joint_*_nondim_hist.png` |
 | B1 | 同一入力でのエキスパート出力差 | `tables/expert_same_input.csv` |
@@ -45,6 +45,12 @@ cd /workspace/vintix_go2/understanding_analysis
 ```
 
 ## 実行ログ
+
+### 2026-11-29 15:35 UTC — A3 行動パイプライン + 走行統計
+- **分かったこと:** 行動はトルクではなく `target_dof_pos = clip(action) * 0.25 + default_dof_pos`。学習後半のオフセット平均 [rad] は Go1 **+0.082** / Go2 **+0.041** / A1 **≈0** / MiniCheetah **-0.121**（機体間差 ≈0.20 rad）。前脚 calf の平均は Go1 正・A1 負。MiniCheetah は関節名が異なり横断比較には役割対応が必要
+- **実行内容:** `scripts/a3_action_stats.py` を追加・実行。各機 `data/*_trajectories` の env_0000・学習後半 2 チャンク（各 ≈5×10⁴ step、報酬 mean ≈0.020–0.022）を集計。学習コードは未変更
+- **結果:** `tables/action_pipeline.md` / `tables/action_stats.csv` / `results/a3_action_stats.json`
+- **次:** A4（関節ごとのヒストグラム）
 
 ### 2026-11-29 15:00 UTC — A1 仕様表 + A2 観測レイアウト
 - **分かったこと:** Go1/Go2/A1/MiniCheetah の質量は **13.1 / 15.0 / 13.7 / 8.3 kg**、脚長は **0.426 / 0.426 / 0.400 / 0.485 m**。制御は 4 機とも **kp=20, kd=0.5, action_scale=0.25**。DR narrow 100 体の質量は **10.6–19.5 kg**（mean 14.9）、脚長 **0.21–0.76 m**（mean 0.44）。観測は 4 機とも **同一 45 次元**（角速度3・重力3・指令3・関節角12・関節速度12・前回行動12）。線形速度は観測に入っていない

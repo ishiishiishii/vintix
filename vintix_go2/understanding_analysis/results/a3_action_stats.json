@@ -1,0 +1,813 @@
+{
+  "robots": {
+    "go1": {
+      "cfg": {
+        "action_scale": 0.25,
+        "clip_actions": 100.0,
+        "source": "Genesis/examples/locomotion/train.py::get_go1_cfgs",
+        "joint_names": [
+          "FR_hip_joint",
+          "FR_thigh_joint",
+          "FR_calf_joint",
+          "FL_hip_joint",
+          "FL_thigh_joint",
+          "FL_calf_joint",
+          "RR_hip_joint",
+          "RR_thigh_joint",
+          "RR_calf_joint",
+          "RL_hip_joint",
+          "RL_thigh_joint",
+          "RL_calf_joint"
+        ]
+      },
+      "data": {
+        "path": "/workspace/vintix_go2/data/go1_trajectories/trajectories_env_0000.h5",
+        "chunks": [
+          "950000-999999",
+          "1000000-1000745"
+        ],
+        "n_steps": 50746,
+        "reward_mean": 0.022458893515282526,
+        "reward_std": 0.002137442292865665,
+        "obs_dim_sample": 33
+      },
+      "overall": {
+        "action_raw": {
+          "min": -1.9725826978683472,
+          "max": 2.8480000495910645,
+          "mean": 0.32863276821048215,
+          "std": 0.8782670733837594,
+          "p05": -0.9911251068115234,
+          "p95": 2.0168814659118652,
+          "abs_mean": 0.7101958204091439
+        },
+        "offset_rad": {
+          "min": -0.4931456744670868,
+          "max": 0.7120000123977661,
+          "mean": 0.08215819205262054,
+          "std": 0.21956676834593986,
+          "p05": -0.24778127670288086,
+          "p95": 0.5042203664779663,
+          "abs_mean": 0.17754895510228597
+        },
+        "target_rad": {
+          "min": -2.0690240621566773,
+          "max": 1.3562006652355194,
+          "mean": -0.1511751412807128,
+          "std": 0.9620165323076709,
+          "p05": -1.6539078004658223,
+          "p95": 1.1586870104074478,
+          "abs_mean": 0.7929863795135761
+        },
+        "default_rad": {
+          "min": -1.6,
+          "max": 1.0,
+          "mean": -0.23333333333333336,
+          "values": {
+            "FR_hip_joint": 0.0,
+            "FR_thigh_joint": 0.8,
+            "FR_calf_joint": -1.6,
+            "FL_hip_joint": 0.0,
+            "FL_thigh_joint": 0.8,
+            "FL_calf_joint": -1.6,
+            "RR_hip_joint": 0.0,
+            "RR_thigh_joint": 1.0,
+            "RR_calf_joint": -1.6,
+            "RL_hip_joint": 0.0,
+            "RL_thigh_joint": 1.0,
+            "RL_calf_joint": -1.6
+          }
+        }
+      },
+      "per_joint": [
+        {
+          "joint": "FR_hip_joint",
+          "default_rad": 0.0,
+          "action_mean": 0.2809307672099363,
+          "action_std": 0.46039648586157944,
+          "offset_mean_rad": 0.07023269180248408,
+          "offset_std_rad": 0.11509912146539486,
+          "target_mean_rad": 0.07023269180248408,
+          "target_std_rad": 0.11509912146539486
+        },
+        {
+          "joint": "FR_thigh_joint",
+          "default_rad": 0.8,
+          "action_mean": 0.13384495239608094,
+          "action_std": 1.064367316181326,
+          "offset_mean_rad": 0.033461238099020234,
+          "offset_std_rad": 0.2660918290453315,
+          "target_mean_rad": 0.8334612380990206,
+          "target_std_rad": 0.2660918290453315
+        },
+        {
+          "joint": "FR_calf_joint",
+          "default_rad": -1.6,
+          "action_mean": 0.9600854934369673,
+          "action_std": 1.0354920560062775,
+          "offset_mean_rad": 0.2400213733592418,
+          "offset_std_rad": 0.25887301400156937,
+          "target_mean_rad": -1.359978626640758,
+          "target_std_rad": 0.25887301400156937
+        },
+        {
+          "joint": "FL_hip_joint",
+          "default_rad": 0.0,
+          "action_mean": -0.16331171853023638,
+          "action_std": 0.2548885086301814,
+          "offset_mean_rad": -0.040827929632559094,
+          "offset_std_rad": 0.06372212715754536,
+          "target_mean_rad": -0.040827929632559094,
+          "target_std_rad": 0.06372212715754536
+        },
+        {
+          "joint": "FL_thigh_joint",
+          "default_rad": 0.8,
+          "action_mean": -0.05602149042123644,
+          "action_std": 0.6707100814796649,
+          "offset_mean_rad": -0.01400537260530911,
+          "offset_std_rad": 0.16767752036991623,
+          "target_mean_rad": 0.7859946273946911,
+          "target_std_rad": 0.16767752036991623
+        },
+        {
+          "joint": "FL_calf_joint",
+          "default_rad": -1.6,
+          "action_mean": 0.8212276504574846,
+          "action_std": 0.800778038340276,
+          "offset_mean_rad": 0.20530691261437115,
+          "offset_std_rad": 0.200194509585069,
+          "target_mean_rad": -1.394693087385629,
+          "target_std_rad": 0.200194509585069
+        },
+        {
+          "joint": "RR_hip_joint",
+          "default_rad": 0.0,
+          "action_mean": 0.2282267009534427,
+          "action_std": 0.30869290283247713,
+          "offset_mean_rad": 0.05705667523836067,
+          "offset_std_rad": 0.07717322570811928,
+          "target_mean_rad": 0.05705667523836067,
+          "target_std_rad": 0.07717322570811928
+        },
+        {
+          "joint": "RR_thigh_joint",
+          "default_rad": 1.0,
+          "action_mean": 0.17695916785779528,
+          "action_std": 0.7013084883218066,
+          "offset_mean_rad": 0.04423979196444882,
+          "offset_std_rad": 0.17532712208045165,
+          "target_mean_rad": 1.0442397919644488,
+          "target_std_rad": 0.17532712208045165
+        },
+        {
+          "joint": "RR_calf_joint",
+          "default_rad": -1.6,
+          "action_mean": 0.8242118981677617,
+          "action_std": 1.1378891426129742,
+          "offset_mean_rad": 0.20605297454194044,
+          "offset_std_rad": 0.28447228565324356,
+          "target_mean_rad": -1.3939470254580595,
+          "target_std_rad": 0.28447228565324356
+        },
+        {
+          "joint": "RL_hip_joint",
+          "default_rad": 0.0,
+          "action_mean": -0.03969282347986354,
+          "action_std": 0.6031097244292385,
+          "offset_mean_rad": -0.009923205869965885,
+          "offset_std_rad": 0.15077743110730962,
+          "target_mean_rad": -0.009923205869965885,
+          "target_std_rad": 0.15077743110730962
+        },
+        {
+          "joint": "RL_thigh_joint",
+          "default_rad": 1.0,
+          "action_mean": -0.16387728368578997,
+          "action_std": 0.5912011357729616,
+          "offset_mean_rad": -0.04096932092144749,
+          "offset_std_rad": 0.1478002839432404,
+          "target_mean_rad": 0.9590306790785526,
+          "target_std_rad": 0.1478002839432404
+        },
+        {
+          "joint": "RL_calf_joint",
+          "default_rad": -1.6,
+          "action_mean": 0.9410099041634434,
+          "action_std": 0.9921788472792182,
+          "offset_mean_rad": 0.23525247604086086,
+          "offset_std_rad": 0.24804471181980456,
+          "target_mean_rad": -1.364747523959139,
+          "target_std_rad": 0.24804471181980456
+        }
+      ]
+    },
+    "go2": {
+      "cfg": {
+        "action_scale": 0.25,
+        "clip_actions": 100.0,
+        "source": "Genesis/examples/locomotion/train.py::get_go2_cfgs",
+        "joint_names": [
+          "FR_hip_joint",
+          "FR_thigh_joint",
+          "FR_calf_joint",
+          "FL_hip_joint",
+          "FL_thigh_joint",
+          "FL_calf_joint",
+          "RR_hip_joint",
+          "RR_thigh_joint",
+          "RR_calf_joint",
+          "RL_hip_joint",
+          "RL_thigh_joint",
+          "RL_calf_joint"
+        ]
+      },
+      "data": {
+        "path": "/workspace/vintix_go2/data/go2_trajectories/data_1M/trajectories_env_0000.h5",
+        "chunks": [
+          "950000-999999",
+          "1000000-1000921"
+        ],
+        "n_steps": 50922,
+        "reward_mean": 0.0213373881477853,
+        "reward_std": 0.0026027695759347443,
+        "obs_dim_sample": 33
+      },
+      "overall": {
+        "action_raw": {
+          "min": -2.9208595752716064,
+          "max": 2.6489601135253906,
+          "mean": 0.16553671263197534,
+          "std": 0.8455863974874864,
+          "p05": -1.047150731086731,
+          "p95": 1.8376939296722412,
+          "abs_mean": 0.6746891781643312
+        },
+        "offset_rad": {
+          "min": -0.7302148938179016,
+          "max": 0.6622400283813477,
+          "mean": 0.041384178157993834,
+          "std": 0.2113965993718716,
+          "p05": -0.26178768277168274,
+          "p95": 0.4594234824180603,
+          "abs_mean": 0.1686722945410828
+        },
+        "target_rad": {
+          "min": -2.2302148938179016,
+          "max": 1.4852561950683594,
+          "mean": -0.15861582184200612,
+          "std": 0.9699053366345767,
+          "p05": -1.7380730956792831,
+          "p95": 1.088904458284378,
+          "abs_mean": 0.8025633758177657
+        },
+        "default_rad": {
+          "min": -1.5,
+          "max": 1.0,
+          "mean": -0.19999999999999998,
+          "values": {
+            "FR_hip_joint": 0.0,
+            "FR_thigh_joint": 0.8,
+            "FR_calf_joint": -1.5,
+            "FL_hip_joint": 0.0,
+            "FL_thigh_joint": 0.8,
+            "FL_calf_joint": -1.5,
+            "RR_hip_joint": 0.0,
+            "RR_thigh_joint": 1.0,
+            "RR_calf_joint": -1.5,
+            "RL_hip_joint": 0.0,
+            "RL_thigh_joint": 1.0,
+            "RL_calf_joint": -1.5
+          }
+        }
+      },
+      "per_joint": [
+        {
+          "joint": "FR_hip_joint",
+          "default_rad": 0.0,
+          "action_mean": 0.06715878610983304,
+          "action_std": 0.48838546493490387,
+          "offset_mean_rad": 0.01678969652745826,
+          "offset_std_rad": 0.12209636623372597,
+          "target_mean_rad": 0.01678969652745826,
+          "target_std_rad": 0.12209636623372597
+        },
+        {
+          "joint": "FR_thigh_joint",
+          "default_rad": 0.8,
+          "action_mean": 0.0636700956100964,
+          "action_std": 0.583581742284636,
+          "offset_mean_rad": 0.0159175239025241,
+          "offset_std_rad": 0.145895435571159,
+          "target_mean_rad": 0.8159175239025244,
+          "target_std_rad": 0.14589543557115903
+        },
+        {
+          "joint": "FR_calf_joint",
+          "default_rad": -1.5,
+          "action_mean": 0.21606524130075086,
+          "action_std": 0.990880041252025,
+          "offset_mean_rad": 0.054016310325187715,
+          "offset_std_rad": 0.24772001031300625,
+          "target_mean_rad": -1.4459836896748124,
+          "target_std_rad": 0.24772001031300625
+        },
+        {
+          "joint": "FL_hip_joint",
+          "default_rad": 0.0,
+          "action_mean": -0.26103892256197414,
+          "action_std": 0.39966057421578083,
+          "offset_mean_rad": -0.06525973064049354,
+          "offset_std_rad": 0.09991514355394521,
+          "target_mean_rad": -0.06525973064049354,
+          "target_std_rad": 0.09991514355394521
+        },
+        {
+          "joint": "FL_thigh_joint",
+          "default_rad": 0.8,
+          "action_mean": -0.04958312822560719,
+          "action_std": 0.7027618104954203,
+          "offset_mean_rad": -0.012395782056401797,
+          "offset_std_rad": 0.17569045262385508,
+          "target_mean_rad": 0.7876042179435986,
+          "target_std_rad": 0.17569045262385508
+        },
+        {
+          "joint": "FL_calf_joint",
+          "default_rad": -1.5,
+          "action_mean": 0.07418154858644094,
+          "action_std": 1.309313921526258,
+          "offset_mean_rad": 0.018545387146610234,
+          "offset_std_rad": 0.3273284803815645,
+          "target_mean_rad": -1.4814546128533899,
+          "target_std_rad": 0.3273284803815645
+        },
+        {
+          "joint": "RR_hip_joint",
+          "default_rad": 0.0,
+          "action_mean": 0.24725886408351117,
+          "action_std": 0.45500149895501957,
+          "offset_mean_rad": 0.06181471602087779,
+          "offset_std_rad": 0.11375037473875489,
+          "target_mean_rad": 0.06181471602087779,
+          "target_std_rad": 0.11375037473875489
+        },
+        {
+          "joint": "RR_thigh_joint",
+          "default_rad": 1.0,
+          "action_mean": 0.05855500867281805,
+          "action_std": 0.516388364923661,
+          "offset_mean_rad": 0.014638752168204512,
+          "offset_std_rad": 0.12909709123091526,
+          "target_mean_rad": 1.0146387521682045,
+          "target_std_rad": 0.12909709123091526
+        },
+        {
+          "joint": "RR_calf_joint",
+          "default_rad": -1.5,
+          "action_mean": 0.8255729222535626,
+          "action_std": 1.0140590194758379,
+          "offset_mean_rad": 0.20639323056339065,
+          "offset_std_rad": 0.25351475486895947,
+          "target_mean_rad": -1.2936067694366093,
+          "target_std_rad": 0.25351475486895947
+        },
+        {
+          "joint": "RL_hip_joint",
+          "default_rad": 0.0,
+          "action_mean": -0.132701549301585,
+          "action_std": 0.4400068801552388,
+          "offset_mean_rad": -0.03317538732539625,
+          "offset_std_rad": 0.1100017200388097,
+          "target_mean_rad": -0.03317538732539625,
+          "target_std_rad": 0.1100017200388097
+        },
+        {
+          "joint": "RL_thigh_joint",
+          "default_rad": 1.0,
+          "action_mean": 0.17089502329900785,
+          "action_std": 0.4912151279926444,
+          "offset_mean_rad": 0.04272375582475196,
+          "offset_std_rad": 0.1228037819981611,
+          "target_mean_rad": 1.042723755824752,
+          "target_std_rad": 0.1228037819981611
+        },
+        {
+          "joint": "RL_calf_joint",
+          "default_rad": -1.5,
+          "action_mean": 0.70640666175685,
+          "action_std": 1.2727836618691433,
+          "offset_mean_rad": 0.1766016654392125,
+          "offset_std_rad": 0.3181959154672858,
+          "target_mean_rad": -1.3233983345607876,
+          "target_std_rad": 0.3181959154672858
+        }
+      ]
+    },
+    "a1": {
+      "cfg": {
+        "action_scale": 0.25,
+        "clip_actions": 100.0,
+        "source": "Genesis/examples/locomotion/train.py::get_unitreea1_cfgs",
+        "joint_names": [
+          "FR_hip_joint",
+          "FR_thigh_joint",
+          "FR_calf_joint",
+          "FL_hip_joint",
+          "FL_thigh_joint",
+          "FL_calf_joint",
+          "RR_hip_joint",
+          "RR_thigh_joint",
+          "RR_calf_joint",
+          "RL_hip_joint",
+          "RL_thigh_joint",
+          "RL_calf_joint"
+        ]
+      },
+      "data": {
+        "path": "/workspace/vintix_go2/data/a1_trajectories/trajectories_env_0000.h5",
+        "chunks": [
+          "950000-999999",
+          "1000000-1000100"
+        ],
+        "n_steps": 50101,
+        "reward_mean": 0.020827680363797493,
+        "reward_std": 0.0008339499186882081,
+        "obs_dim_sample": 33
+      },
+      "overall": {
+        "action_raw": {
+          "min": -2.5275416374206543,
+          "max": 2.334808588027954,
+          "mean": -0.0018430548404525127,
+          "std": 0.8895903841541215,
+          "p05": -1.6170148849487305,
+          "p95": 1.680088996887207,
+          "abs_mean": 0.6743962226722666
+        },
+        "offset_rad": {
+          "min": -0.6318854093551636,
+          "max": 0.5837021470069885,
+          "mean": -0.0004607637101131282,
+          "std": 0.22239759603853038,
+          "p05": -0.4042537212371826,
+          "p95": 0.42002224922180176,
+          "abs_mean": 0.16859905566806666
+        },
+        "target_rad": {
+          "min": -2.1318854093551636,
+          "max": 1.35768883228302,
+          "mean": -0.20046076371011307,
+          "std": 1.0281527656897809,
+          "p05": -1.860554963350296,
+          "p95": 1.1212020441889763,
+          "abs_mean": 0.8394003987677912
+        },
+        "default_rad": {
+          "min": -1.5,
+          "max": 1.0,
+          "mean": -0.19999999999999998,
+          "values": {
+            "FR_hip_joint": 0.0,
+            "FR_thigh_joint": 0.8,
+            "FR_calf_joint": -1.5,
+            "FL_hip_joint": 0.0,
+            "FL_thigh_joint": 0.8,
+            "FL_calf_joint": -1.5,
+            "RR_hip_joint": 0.0,
+            "RR_thigh_joint": 1.0,
+            "RR_calf_joint": -1.5,
+            "RL_hip_joint": 0.0,
+            "RL_thigh_joint": 1.0,
+            "RL_calf_joint": -1.5
+          }
+        }
+      },
+      "per_joint": [
+        {
+          "joint": "FR_hip_joint",
+          "default_rad": 0.0,
+          "action_mean": 0.25267262113470035,
+          "action_std": 0.4510945231112726,
+          "offset_mean_rad": 0.06316815528367509,
+          "offset_std_rad": 0.11277363077781816,
+          "target_mean_rad": 0.06316815528367509,
+          "target_std_rad": 0.11277363077781816
+        },
+        {
+          "joint": "FR_thigh_joint",
+          "default_rad": 0.8,
+          "action_mean": 0.2761509954226208,
+          "action_std": 0.960260846247152,
+          "offset_mean_rad": 0.0690377488556552,
+          "offset_std_rad": 0.240065211561788,
+          "target_mean_rad": 0.8690377488556555,
+          "target_std_rad": 0.240065211561788
+        },
+        {
+          "joint": "FR_calf_joint",
+          "default_rad": -1.5,
+          "action_mean": -0.6016017969890518,
+          "action_std": 1.0597701413511564,
+          "offset_mean_rad": -0.15040044924726295,
+          "offset_std_rad": 0.2649425353377891,
+          "target_mean_rad": -1.650400449247263,
+          "target_std_rad": 0.2649425353377891
+        },
+        {
+          "joint": "FL_hip_joint",
+          "default_rad": 0.0,
+          "action_mean": -0.09306872199903288,
+          "action_std": 0.3113325030064656,
+          "offset_mean_rad": -0.02326718049975822,
+          "offset_std_rad": 0.0778331257516164,
+          "target_mean_rad": -0.02326718049975822,
+          "target_std_rad": 0.0778331257516164
+        },
+        {
+          "joint": "FL_thigh_joint",
+          "default_rad": 0.8,
+          "action_mean": -0.12075764668158641,
+          "action_std": 0.8811558197719859,
+          "offset_mean_rad": -0.030189411670396602,
+          "offset_std_rad": 0.22028895494299647,
+          "target_mean_rad": 0.7698105883296036,
+          "target_std_rad": 0.2202889549429965
+        },
+        {
+          "joint": "FL_calf_joint",
+          "default_rad": -1.5,
+          "action_mean": -0.701550401794424,
+          "action_std": 1.0926086486213182,
+          "offset_mean_rad": -0.175387600448606,
+          "offset_std_rad": 0.27315216215532956,
+          "target_mean_rad": -1.675387600448606,
+          "target_std_rad": 0.27315216215532956
+        },
+        {
+          "joint": "RR_hip_joint",
+          "default_rad": 0.0,
+          "action_mean": 0.17748474251512306,
+          "action_std": 0.3168179559298068,
+          "offset_mean_rad": 0.044371185628780764,
+          "offset_std_rad": 0.0792044889824517,
+          "target_mean_rad": 0.044371185628780764,
+          "target_std_rad": 0.0792044889824517
+        },
+        {
+          "joint": "RR_thigh_joint",
+          "default_rad": 1.0,
+          "action_mean": 0.14978314752639318,
+          "action_std": 0.6074746889262794,
+          "offset_mean_rad": 0.037445786881598296,
+          "offset_std_rad": 0.15186867223156986,
+          "target_mean_rad": 1.0374457868815983,
+          "target_std_rad": 0.15186867223156986
+        },
+        {
+          "joint": "RR_calf_joint",
+          "default_rad": -1.5,
+          "action_mean": 0.6315175038078279,
+          "action_std": 1.1187476969465564,
+          "offset_mean_rad": 0.15787937595195697,
+          "offset_std_rad": 0.2796869242366391,
+          "target_mean_rad": -1.342120624048043,
+          "target_std_rad": 0.27968692423663916
+        },
+        {
+          "joint": "RL_hip_joint",
+          "default_rad": 0.0,
+          "action_mean": -0.28685691816355785,
+          "action_std": 0.4098274841231762,
+          "offset_mean_rad": -0.07171422954088946,
+          "offset_std_rad": 0.10245687103079405,
+          "target_mean_rad": -0.07171422954088946,
+          "target_std_rad": 0.10245687103079405
+        },
+        {
+          "joint": "RL_thigh_joint",
+          "default_rad": 1.0,
+          "action_mean": -0.10106550349535932,
+          "action_std": 0.37815755057219064,
+          "offset_mean_rad": -0.02526637587383983,
+          "offset_std_rad": 0.09453938764304766,
+          "target_mean_rad": 0.9747336241261602,
+          "target_std_rad": 0.09453938764304766
+        },
+        {
+          "joint": "RL_calf_joint",
+          "default_rad": -1.5,
+          "action_mean": 0.3951753206309168,
+          "action_std": 1.1957506107516582,
+          "offset_mean_rad": 0.0987938301577292,
+          "offset_std_rad": 0.29893765268791456,
+          "target_mean_rad": -1.4012061698422709,
+          "target_std_rad": 0.29893765268791456
+        }
+      ]
+    },
+    "minicheetah": {
+      "cfg": {
+        "action_scale": 0.25,
+        "clip_actions": 100.0,
+        "source": "Genesis/examples/locomotion/train.py::get_minicheetah_cfgs",
+        "joint_names": [
+          "torso_to_abduct_fr_j",
+          "abduct_fr_to_thigh_fr_j",
+          "thigh_fr_to_knee_fr_j",
+          "torso_to_abduct_fl_j",
+          "abduct_fl_to_thigh_fl_j",
+          "thigh_fl_to_knee_fl_j",
+          "torso_to_abduct_hr_j",
+          "abduct_hr_to_thigh_hr_j",
+          "thigh_hr_to_knee_hr_j",
+          "torso_to_abduct_hl_j",
+          "abduct_hl_to_thigh_hl_j",
+          "thigh_hl_to_knee_hl_j"
+        ]
+      },
+      "data": {
+        "path": "/workspace/vintix_go2/data/minicheetah_trajectories/trajectories_env_0000.h5",
+        "chunks": [
+          "950000-999999",
+          "1000000-1000836"
+        ],
+        "n_steps": 50837,
+        "reward_mean": 0.020426022961621704,
+        "reward_std": 0.003802098264275291,
+        "obs_dim_sample": 33
+      },
+      "overall": {
+        "action_raw": {
+          "min": -4.672029495239258,
+          "max": 2.896920919418335,
+          "mean": -0.48489918998686915,
+          "std": 1.1904610169946663,
+          "p05": -2.996152698993683,
+          "p95": 1.1980598926544186,
+          "abs_mean": 0.9448561848576689
+        },
+        "offset_rad": {
+          "min": -1.1680073738098145,
+          "max": 0.7242302298545837,
+          "mean": -0.12122479749671729,
+          "std": 0.2976152542486666,
+          "p05": -0.7490381747484207,
+          "p95": 0.29951497316360465,
+          "abs_mean": 0.23621404621441722
+        },
+        "target_rad": {
+          "min": -1.9680073738098145,
+          "max": 1.9132859110832214,
+          "mean": 0.112108535836616,
+          "std": 1.0187515774082723,
+          "p05": -1.5489477396011353,
+          "p95": 1.5900281060487031,
+          "abs_mean": 0.8438073639915061
+        },
+        "default_rad": {
+          "min": -0.8,
+          "max": 1.5,
+          "mean": 0.2333333333333333,
+          "values": {
+            "torso_to_abduct_fr_j": 0.0,
+            "abduct_fr_to_thigh_fr_j": -0.8,
+            "thigh_fr_to_knee_fr_j": 1.5,
+            "torso_to_abduct_fl_j": 0.0,
+            "abduct_fl_to_thigh_fl_j": -0.8,
+            "thigh_fl_to_knee_fl_j": 1.5,
+            "torso_to_abduct_hr_j": 0.0,
+            "abduct_hr_to_thigh_hr_j": -0.8,
+            "thigh_hr_to_knee_hr_j": 1.5,
+            "torso_to_abduct_hl_j": 0.0,
+            "abduct_hl_to_thigh_hl_j": -0.8,
+            "thigh_hl_to_knee_hl_j": 1.5
+          }
+        }
+      },
+      "per_joint": [
+        {
+          "joint": "torso_to_abduct_fr_j",
+          "default_rad": 0.0,
+          "action_mean": 0.15124367329373412,
+          "action_std": 0.6686270894387488,
+          "offset_mean_rad": 0.03781091832343353,
+          "offset_std_rad": 0.1671567723596872,
+          "target_mean_rad": 0.03781091832343353,
+          "target_std_rad": 0.1671567723596872
+        },
+        {
+          "joint": "abduct_fr_to_thigh_fr_j",
+          "default_rad": -0.8,
+          "action_mean": -1.2115694037201368,
+          "action_std": 1.8855581526084504,
+          "offset_mean_rad": -0.3028923509300342,
+          "offset_std_rad": 0.4713895381521126,
+          "target_mean_rad": -1.1028923509300346,
+          "target_std_rad": 0.4713895381521126
+        },
+        {
+          "joint": "thigh_fr_to_knee_fr_j",
+          "default_rad": 1.5,
+          "action_mean": -0.4566433219752358,
+          "action_std": 0.6327207346592241,
+          "offset_mean_rad": -0.11416083049380896,
+          "offset_std_rad": 0.15818018366480602,
+          "target_mean_rad": 1.3858391695061911,
+          "target_std_rad": 0.15818018366480602
+        },
+        {
+          "joint": "torso_to_abduct_fl_j",
+          "default_rad": 0.0,
+          "action_mean": 0.18618808281704585,
+          "action_std": 0.7541006019859534,
+          "offset_mean_rad": 0.04654702070426146,
+          "offset_std_rad": 0.18852515049648835,
+          "target_mean_rad": 0.04654702070426146,
+          "target_std_rad": 0.18852515049648835
+        },
+        {
+          "joint": "abduct_fl_to_thigh_fl_j",
+          "default_rad": -0.8,
+          "action_mean": -1.9520345308545344,
+          "action_std": 1.5984784748920515,
+          "offset_mean_rad": -0.4880086327136336,
+          "offset_std_rad": 0.3996196187230129,
+          "target_mean_rad": -1.288008632713634,
+          "target_std_rad": 0.3996196187230129
+        },
+        {
+          "joint": "thigh_fl_to_knee_fl_j",
+          "default_rad": 1.5,
+          "action_mean": -0.3992185911140549,
+          "action_std": 0.5561728326815487,
+          "offset_mean_rad": -0.09980464777851372,
+          "offset_std_rad": 0.13904320817038718,
+          "target_mean_rad": 1.400195352221486,
+          "target_std_rad": 0.13904320817038715
+        },
+        {
+          "joint": "torso_to_abduct_hr_j",
+          "default_rad": 0.0,
+          "action_mean": -0.09710711694978942,
+          "action_std": 0.559150766284668,
+          "offset_mean_rad": -0.024276779237447355,
+          "offset_std_rad": 0.139787691571167,
+          "target_mean_rad": -0.024276779237447355,
+          "target_std_rad": 0.139787691571167
+        },
+        {
+          "joint": "abduct_hr_to_thigh_hr_j",
+          "default_rad": -0.8,
+          "action_mean": -0.27060143970233297,
+          "action_std": 1.1880514231720043,
+          "offset_mean_rad": -0.06765035992558324,
+          "offset_std_rad": 0.2970128557930011,
+          "target_mean_rad": -0.8676503599255836,
+          "target_std_rad": 0.2970128557930011
+        },
+        {
+          "joint": "thigh_hr_to_knee_hr_j",
+          "default_rad": 1.5,
+          "action_mean": -0.6991740587216754,
+          "action_std": 0.8898695084710427,
+          "offset_mean_rad": -0.17479351468041884,
+          "offset_std_rad": 0.22246737711776068,
+          "target_mean_rad": 1.325206485319581,
+          "target_std_rad": 0.22246737711776068
+        },
+        {
+          "joint": "torso_to_abduct_hl_j",
+          "default_rad": 0.0,
+          "action_mean": -0.04578901258808987,
+          "action_std": 0.5735332414224404,
+          "offset_mean_rad": -0.011447253147022468,
+          "offset_std_rad": 0.1433833103556101,
+          "target_mean_rad": -0.011447253147022468,
+          "target_std_rad": 0.1433833103556101
+        },
+        {
+          "joint": "abduct_hl_to_thigh_hl_j",
+          "default_rad": -0.8,
+          "action_mean": -0.3186886605815598,
+          "action_std": 1.2415121776070994,
+          "offset_mean_rad": -0.07967216514538995,
+          "offset_std_rad": 0.31037804440177486,
+          "target_mean_rad": -0.8796721651453904,
+          "target_std_rad": 0.31037804440177486
+        },
+        {
+          "joint": "thigh_hl_to_knee_hl_j",
+          "default_rad": 1.5,
+          "action_mean": -0.7053958997457997,
+          "action_std": 0.8539570425876013,
+          "offset_mean_rad": -0.17634897493644994,
+          "offset_std_rad": 0.21348926064690033,
+          "target_mean_rad": 1.32365102506355,
+          "target_std_rad": 0.21348926064690033
+        }
+      ]
+    }
+  },
+  "pipeline": "target = action * scale + default"
+}
