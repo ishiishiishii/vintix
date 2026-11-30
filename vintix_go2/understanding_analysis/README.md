@@ -1,8 +1,9 @@
 # 現状理解解析（ロボット・エキスパート・AD）
 
-Issue: [#28](https://github.com/ishiishiishii/vintix/issues/28)  
-ブランチ: `exp/understanding-analysis`  
-Notion: [現状理解解析（ロボット・エキスパート・AD）](https://app.notion.com/p/AD-427d65e6123f81fba42fe48264faf374)（page_id `427d65e6-123f-81fb-a42f-e48264faf374`）
+Issue: [#28](https://github.com/ishiishiishii/vintix/issues/28)（完了・closed）  
+ブランチ: [`exp/understanding-analysis`](https://github.com/ishiishiishii/vintix/tree/exp/understanding-analysis)（tip `aa457b5f`）  
+Notion: [現状理解解析（ロボット・エキスパート・AD）](https://app.notion.com/p/AD-427d65e6123f81fba42fe48264faf374)（page_id `427d65e6-123f-81fb-a42f-e48264faf374`）  
+まとめ: [`report.md`](report.md)
 
 ## 目的
 

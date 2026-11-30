@@ -29,4 +29,7 @@
 
 ## 体スケール評価時
 
-倍率付き Go1 は、評価パイプライン側でスケール後 URDF／質量から同 8 次元を作り、同じ `body_stats` で正規化する（学習開始前に eval 側へ接続）。
+倍率付き Go1 は `scripts/scaled_go1_body_params.py` で、基準 Go1 の raw 8 次元に
+`robot_body_scale_zeroshot.robots.body_scales` と同じ倍率（mass: 質量のみ / size: 寸法のみ・質量一定 /
+size_density: 寸法×s・質量×s³）を掛け、学習時の `body_stats` で z-score する。
+`eval_go1_worker.py` が点ごとに `body_params_eval.json` を書き `save_vintix --body_params_path` へ渡す。

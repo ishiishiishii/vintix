@@ -39,22 +39,33 @@ Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/
 | 形態ベクトル | `scripts/embodiment_schema.py`（URDF SI）± GenLoco morphology 係数（要検討） |
 | 学習 | `train_vintix.py --body_conditioning true` |
 | 評価 | #21 と同じ `eval_go1` 格子 |
-| 起動 | **#11 シード5完了後**（収集を止めない） |
+| 起動 | ユーザー合意: #11 の**現ジョブ区切り**で STOP → 学習（シード5の 100 待ちではない） |
+| 評価 | `eval_go1_pipeline.py`（#21 と同格子・early-stop）。倍率付き Go1 の body token は `scripts/scaled_go1_body_params.py` |
 
 ## 状態
 
 - [x] Issue #29・本 README・Notion ページ作成
 - [x] 形態ベクトル定義と `configs/body_params.json` 固定（成功 65 + Go1 holdout、z-score）
-- [ ] #11 シード5完了を待って学習開始（`logs/wait_seed5_then_ready.sh` 待機中）
-- [ ] 評価・#21 比較レポート
+- [x] 学習開始（`train.sh`・epochs=5・`body_conditioning=true`）
+- [x] 評価パイプライン用意（`eval_go1_pipeline.py` / `run_eval_and_report.sh` / `wait_train_then_eval_resume.sh`）
+- [ ] 学習 5/5 epoch 完了 → Go1 3 軸評価 → #21 比較
+- [ ] 評価後に #11 collect 再開（シード5の 24/100 から）
 
 ## 形態ベクトル（第1波）
 
 - 定義: `configs/BODY_VECTOR.md`
 - データ: `configs/body_params.json`（再生成: `python dr_narrow_morph_conditioned/scripts/build_body_params.py`）
-- 学習起動: `train.sh`（READY マーカー必須。#11 seed5 完了後）
+- 学習起動: `train.sh`（READY マーカー必須）
+- 評価時スケール: `scripts/scaled_go1_body_params.py`（mass / size / size_density）
 
 ## 実行ログ
+
+### 2026-11-30 14:51 UTC: 学習が epoch 2/5、評価パイプラインを先行実装
+
+- **分かったこと:** #11 を seed5 **23/100**（`dr_narrow_seed023` 完了後）で区切り、形態あり学習が進行中。1 epoch ≈**3.35 h**（85280 steps）。ckpt `0000_epoch`（11:21 UTC）・`0001_epoch`（14:43 UTC）済み。いま 3 周目（≈3%）。完了見込み ≈**2026-12-01 00:46 UTC**
+- **実行内容:** 学習プロセスには未接触（親 PID **2375928** / `train_vintix.py`）。CPU 側で `eval_go1_worker.py`・`eval_go1_pipeline.py`・`run_eval_and_report.sh`・`logs/wait_train_then_eval_resume.sh` を追加し、waiter PID **2389729** を起動（0004 待ち → 評価 → #11 再開）
+- **結果:** `body_conditioning=true`・`body_dim=8` を ckpt config で確認。スケール後 Go1 ベクトルは mass 1.3× で総質量 13.1→**17.0 kg**、size_density 1.2× で質量×1.2³・脚長×1.2
+- **次:** 学習完了を待つ。評価後に #21 と比較表を更新。#11 は STOP のまま
 
 ### 2026-11-30 06:45 UTC: 形態ベクトルを実験ディレクトリに固定
 
