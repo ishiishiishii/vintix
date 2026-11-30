@@ -1,0 +1,69 @@
+# 形態情報付き AD（DR narrow 履歴 → Go1 体スケール評価）
+
+Issue: [#29](https://github.com/ishiishiishii/vintix/issues/29)  
+ブランチ: `exp/dr-narrow-morph-conditioned`  
+比較相手: [#21](https://github.com/ishiishiishii/vintix/issues/21) / `dr_narrow_vintix_bodyscale/`（形態なし）  
+Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/p/AD-DR-Go1-428d65e6123f816993faec2cc9b65518)（`428d65e6-123f-8169-93fa-ec2cc9b65518`）
+
+## 目的・問い
+
+多様な体（DR）の成功履歴で Vintix を学習するとき、**コンテキスト先頭に形態ベクトルを明示**すると、形態なし（#21）より Go1 の質量／大きさ／密度一定評価で適応が良くなるか。
+
+## 仮説
+
+履歴だけから体差を読むより、質量・脚長などの要約を明示した方が崖が外側へずれる、または学習分布内の急落が緩和される。
+
+## 文献調査（実装前・5本以上）
+
+| 論文 | 変える量 / 入れ方 | 指標 | 正規化 | 採否 |
+|------|-------------------|------|--------|------|
+| MorFiC (arXiv:2603.14554) | 質量・関節可動域など要約 → FiLM | 速度・走行 | [-1,1] | 情報の選び方を**採用**。入れ方はまず prepend |
+| QWM (arXiv:2604.08780) | 静的形態塔＋毎ステップ再注入 | ゼロショット | スケール不変特徴 | **採用**: 静的信号を埋もれさせない |
+| Rapid Embodiment (arXiv:2608.01506) | 関節限界・トルク・質量（oracle／推定） | 横断適応 | 明示／潜在 | **参考** |
+| Morphology-Aware Transfer (arXiv:2508.03660) | Transformer **prefix token** | 新形態転送 | PEFT | **採用**: 先頭固定 |
+| PolyMorph (arXiv:2610.19615) | 関節–リンク単位トークン＋URDF mask | 多形態歩行 | pad | **参考**（同テンプレでは過剰） |
+| ModuMorph (arXiv:2302.11070) | hypernetwork／形態固定 attention | ゼロショット | ノード文脈 | **参考**（次段） |
+| Vintix / AD | 履歴蒸留（形態なし） | in-context | グループ | **採用**: #21 と同枠 |
+
+設計決定:
+
+1. **URDF 全文は入れない** — 質量・寸法・脚長などの要約ベクトル（既存 `embodiment_schema` 8 次元を第一候補）。
+2. **先頭 body token で開始** — 本リポの `body_conditioning`（系列先頭 prepend）。効きが弱い場合に FiLM／静的塔を検討。
+3. **比較は #21 と同条件** — データ（narrow 成功 65 体）、epochs=5、context=2048、sparsity=128、Go1 3 軸・シード 10。
+
+## 方法・設定
+
+| 項目 | 値 |
+|------|-----|
+| データ | `dr_robots_ppo_history` narrow、reward_last ≥ 15 |
+| 形態ベクトル | `scripts/embodiment_schema.py`（URDF SI）± GenLoco morphology 係数（要検討） |
+| 学習 | `train_vintix.py --body_conditioning true` |
+| 評価 | #21 と同じ `eval_go1` 格子 |
+| 起動 | **#11 シード5完了後**（収集を止めない） |
+
+## 状態
+
+- [x] Issue #29・本 README・Notion ページ作成
+- [x] 形態ベクトル定義と `configs/body_params.json` 固定（成功 65 + Go1 holdout、z-score）
+- [ ] #11 シード5完了を待って学習開始（`logs/wait_seed5_then_ready.sh` 待機中）
+- [ ] 評価・#21 比較レポート
+
+## 形態ベクトル（第1波）
+
+- 定義: `configs/BODY_VECTOR.md`
+- データ: `configs/body_params.json`（再生成: `python dr_narrow_morph_conditioned/scripts/build_body_params.py`）
+- 学習起動: `train.sh`（READY マーカー必須。#11 seed5 完了後）
+
+## 実行ログ
+
+### 2026-11-30 06:45 UTC: 形態ベクトルを実験ディレクトリに固定
+
+- **分かったこと:** 第1波は URDF SI 8 次元（質量・胴寸法・脚長）。学習は narrow 成功 65 体の z-score。Go1 は同じ統計の holdout
+- **実行内容:** `scripts/build_body_params.py` で `configs/body_params.json` を生成。`train.sh` を用意（GPU 起動はしていない）
+- **結果:** 成功 65 タスク + `go1_walking_ad`。総質量レンジ ≈10.6–19.5 kg、脚長 ≈0.21–0.59 m
+- **次:** #11 シード5完了 → READY 後に `train.sh`
+
+### 2026-11-30: 設計・記録のみ（学習は待機）
+
+- 文献調査と設計決定を Issue / README / Notion に記録
+- #11 はシード5 収集中のため GPU 学習は開始しない
