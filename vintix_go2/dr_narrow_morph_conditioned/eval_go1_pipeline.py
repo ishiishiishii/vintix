@@ -110,8 +110,22 @@ def _completion_rates(axis: str, scale: float) -> List[float]:
 
 
 def cliff_bounds() -> Dict[str, Dict[str, Optional[float]]]:
+    """Farthest-from-1.0 scale still allowed on each side (inclusive).
+
+    If mass@1.0 itself is already dead (≥min_seeds, mean completion ≤ threshold),
+    treat both sides of every axis as cliffed at 1.0 so the far grid is skipped
+    (user early-stop: cannot walk near 1× → do not probe farther).
+    """
     out: Dict[str, Dict[str, Optional[float]]] = {}
+    mass_1_rates = _completion_rates("mass", 1.0)
+    baseline_dead = (
+        len(mass_1_rates) >= MIN_SEEDS_FOR_CLIFF
+        and (sum(mass_1_rates) / len(mass_1_rates)) <= DEAD_COMPLETION
+    )
     for axis, scales in AXIS_GRIDS.items():
+        if baseline_dead:
+            out[axis] = {"lo": 1.0, "hi": 1.0}
+            continue
         lo_cliff: Optional[float] = None
         hi_cliff: Optional[float] = None
         for s in sorted(scales):

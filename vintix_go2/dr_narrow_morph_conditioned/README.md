@@ -48,8 +48,10 @@ Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/
 - [x] 形態ベクトル定義と `configs/body_params.json` 固定（成功 65 + Go1 holdout、z-score）
 - [x] 学習開始（`train.sh`・epochs=5・`body_conditioning=true`）
 - [x] 評価パイプライン用意（`eval_go1_pipeline.py` / `run_eval_and_report.sh` / `wait_train_then_eval_resume.sh`）
-- [ ] 学習 5/5 epoch 完了 → Go1 3 軸評価 → #21 比較
-- [ ] 評価後に #11 collect 再開（シード5の 24/100 から）
+- [x] 学習 5/5 epoch 完了（`0004_epoch`、2026-12-01 00:40 UTC）
+- [x] Go1 評価（mass 1.0× 10 seed + 1.1× 6 seed）→ **基準 1.0×で全滅**のため early-stop で打ち切り
+- [x] #11 collect 再開（シード5の 24/100・`dr_narrow_seed024` から、PID 要確認）
+- [ ] 形態条件付けの失敗原因切り分け（学習側／推論アライメント）→ 再学習判断
 
 ## 形態ベクトル（第1波）
 
@@ -59,6 +61,13 @@ Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/
 - 評価時スケール: `scripts/scaled_go1_body_params.py`（mass / size / size_density）
 
 ## 実行ログ
+
+### 2026-12-01 00:56 UTC: 学習完了したが Go1 1.0×で完走率 0%（#21 は 100%）
+
+- **分かったこと:** 形態あり Vintix（5 epoch）は Go1 質量 **1.0×** で完走率 **0%**（シード 10/10、平均エピソード長 ≈**16.5** step）。#21 形態なし同条件は完走率 **100%**・長さ 1000。質量 1.1× も 0%（6 seed）。仮説「形態明示で崖が外へ」は**この第1波では検証不能**（基準体で立てない）
+- **実行内容:** 学習は 00:40 UTC に `0004_epoch` 到達。waiter が評価開始。基準全滅を確認後、実験ディレクトリの early-stop を「mass@1.0 が死んでいれば全軸 cliff=1.0」に修正し、残り 454 ジョブをスキップして評価終了。#11 STOP を外し `collect.py` を再開（seed5 **23→24** へ）
+- **結果:** `eval_go1_status.json`: done=16 / skipped=454 / cliffs 全軸 lo=hi=1.0。CPU 診断では body encoder・順伝播は有限でグループも `quadruped_locomotion` 共有（単純な load 破綻ではなさそう）
+- **次:** 失敗が「学習が歩行を獲得していない」のか「body token 推論の系列ずれ」なのかを切り分け。共通コード改修が必要なら `needs-decision`。Issue #29
 
 ### 2026-11-30 14:51 UTC: 学習が epoch 2/5、評価パイプラインを先行実装
 
