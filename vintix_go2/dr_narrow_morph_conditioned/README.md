@@ -37,7 +37,7 @@ Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/
 |------|-----|
 | データ | `dr_robots_ppo_history` narrow、reward_last ≥ 15 |
 | 形態ベクトル | `scripts/embodiment_schema.py`（URDF SI）± GenLoco morphology 係数（要検討） |
-| 学習 | `train_vintix.py --body_conditioning true` |
+| 学習 | `train_vintix.py --body_conditioning true`（`body_dropout` デフォルトは 0。付けない） |
 | 評価 | #21 と同じ `eval_go1` 格子 |
 | 起動 | ユーザー合意: #11 の**現ジョブ区切り**で STOP → 学習（シード5の 100 待ちではない） |
 | 評価 | `eval_go1_pipeline.py`（#21 と同格子・early-stop）。倍率付き Go1 の body token は `scripts/scaled_go1_body_params.py` |
@@ -61,6 +61,27 @@ Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/
 - 評価時スケール: `scripts/scaled_go1_body_params.py`（mass / size / size_density）
 
 ## 実行ログ
+
+### 2026-12-01 11:40 UTC: body_dropout をデフォルトオフへ
+
+- **分かったこと:** 第1波は旧デフォルト 0.2 で学習していた。以降は dropout を付けない
+- **実行内容:** `train_vintix.py` の `body_dropout` デフォルトを **0.0** に変更（`--body_dropout 0` をわざわざ渡さない）
+- **結果:** 予約中の ID 評価には影響なし
+- **次:** ID 評価結果待ち
+
+### 2026-12-01 11:25 UTC: 訓練整合 ID 評価を収集1ジョブ区切り後に予約
+
+- **分かったこと:** Go1 評価は未知タスク経路。次の切り分けは学習体内＋既知タスク＋学習時 body（T=1 の未学習スロット行動はスキップ）
+- **実行内容:** `scripts/eval_id_train_matched.py` を追加。`STOP` 配置＋ waiter（`logs/wait_collect_job_then_id_eval.sh`）起動。現ジョブ `dr_narrow_seed051` seed5 完了後に morph/base を seed0-2・5envs・5ep で評価し、#11 を再開
+- **結果:** 評価は未実施（待機中）。稼働中 collect には kill せず区切り待ち
+- **次:** 評価完了後に completion を Issue #29 / 本 README に追記
+
+### 2026-12-01 11:05 UTC: データ／結果の深掘り — 運用ミス否定、未知タスク×body 置換が本体
+
+- **分かったこと:** stats は #21 と完全一致。Go1 body は学習分布の内側寄り。ID タスクでは教師強制・自己フィードとも #21 に近い。一方 **Go1 未知タスク**では morph と #21 の行動が逆相関（cos≈−0.3）。実評価は中央値 15 step で転倒（n=1600）。T=1 で未学習 body スロットを使う非対称はあるが、初手ゼロでも逆相関は残る
+- **実行内容:** CPU `analyze_collapse_deep.py` / body ablation。#11 collect には未接触
+- **結果:** `DIAGNOSIS.md` 更新。次は GPU 空き時の ID 閉ループ短評価が最優先の切り分け
+- **次:** Issue #29 に調査コメント。再学習／共通コードは ID 結果待ち
 
 ### 2026-12-01 01:35 UTC: CPU 切り分け — ID 教師強制は #21 と同程度、閉ループ差は未解消
 

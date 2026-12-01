@@ -125,6 +125,14 @@ class TrainConfig:
     norm_acs: bool = False
     norm_obs: bool = True
 
+    # embodiment conditioning (MetaMorph / RMA style body token)
+    body_conditioning: bool = False
+    body_dropout: float = 0.0
+    body_params_path: Optional[str] = None
+    body_dim: int = 0
+    # Append normalized body vector to every proprio observation (no body token).
+    obs_body_concat: bool = False
+
     # optimizer config
     optimizer: str = "Adam"
     lr: float = 0.0003
@@ -214,12 +222,9 @@ class TrainConfig:
         stats_dir = os.path.dirname(self.stats_path)
         os.makedirs(stats_dir, exist_ok=True)
         
-        # チェックポイント親: save_dir のみ、または save_dir/name（既定）
+        # 保存ディレクトリにモデル名を含める（save_use_name_subdir=false なら name は W&B 用のみ）
         if self.save_use_name_subdir:
-            _sd = os.path.normpath(self.save_dir)
-            _nm = (self.name or "").strip().rstrip(os.sep)
-            if _nm and os.path.basename(_sd) != _nm:
-                self.save_dir = os.path.join(self.save_dir, self.name)
+            self.save_dir = os.path.join(self.save_dir, self.name)
         
         self.dataset_config = {}
         for dcp in self.dataset_config_paths:
@@ -320,21 +325,6 @@ def _is_vintix_dataset_spec_yaml(path: str) -> bool:
     return True
 
 
-def _dataset_yaml_path_values(path: str) -> list[str]:
-    try:
-        oc = OmegaConf.load(path)
-        d = OmegaConf.to_container(oc, resolve=True)
-        if not isinstance(d, dict):
-            return []
-        out: list[str] = []
-        for v in d.values():
-            if isinstance(v, dict) and "path" in v:
-                out.append(str(v["path"]))
-        return out
-    except Exception:
-        return []
-
-
 def _default_data_dir_for_dataset_yaml(path: str) -> Optional[str]:
     try:
         oc = OmegaConf.load(path)
@@ -376,15 +366,6 @@ def _apply_argv_if_config_path_is_dataset_spec_only() -> None:
         dd = _default_data_dir_for_dataset_yaml(abs_path)
         if dd:
             extra.extend(["--data_dir", dd])
-    has_save_dir = any(x == "--save_dir" or x.startswith("--save_dir=") for x in stripped)
-    has_save_sub = any(
-        x == "--save_use_name_subdir" or x.startswith("--save_use_name_subdir=") for x in stripped
-    )
-    if not has_save_dir and not has_save_sub and any(
-        p.startswith("finerandom/") for p in _dataset_yaml_path_values(abs_path)
-    ):
-        # models/finerandom/finrandom のような無駄な一段を避け、エポックは models/finerandom/ 直下へ
-        extra.extend(["--save_dir", "models/finerandom", "--save_use_name_subdir", "false"])
     sys.argv = [sys.argv[0]] + extra + stripped
 
 
@@ -393,6 +374,7 @@ _ROBOT_TASK_DEFAULT = {
     "go2": "go2_walking_ad",
     "minicheetah": "minicheetah_walking_ad",
     "a1": "a1_walking_ad",
+    "anymalc": "anymalc_walking_ad",
 }
 
 
@@ -559,6 +541,49 @@ def train(config: TrainConfig):
                 stats = json.load(f)
 
     print("PREPARING DATASET")
+    body_params_map = None
+    if config.body_conditioning and config.obs_body_concat:
+        raise ValueError("Use only one of body_conditioning or obs_body_concat")
+    if config.body_conditioning or config.obs_body_concat:
+        if not config.body_params_path:
+            raise ValueError("body_params_path is required for body_conditioning/obs_body_concat")
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        vintix_root = os.path.dirname(script_dir)
+        bp_path = config.body_params_path
+        if not os.path.isabs(bp_path):
+            bp_path = os.path.join(vintix_root, bp_path)
+        with open(bp_path, "r", encoding="utf-8") as f:
+            body_payload = json.load(f)
+        sys.path.insert(0, script_dir)
+        from embodiment_schema import body_params_for_dataloader
+
+        body_params_map = body_params_for_dataloader(body_payload)
+        config.body_dim = int(body_payload.get("body_dim", len(body_payload["body_param_names"])))
+        if config.local_rank == 0:
+            mode = "token" if config.body_conditioning else "obs_concat"
+            print(
+                f"  Body ({mode}): dim={config.body_dim}, "
+                f"tasks={list(body_params_map.keys())}"
+            )
+        # Body vectors are already z-scored; keep them unchanged under obs norm.
+        if config.obs_body_concat and stats:
+            body_dim = int(config.body_dim)
+            for task_name in body_params_map:
+                if task_name not in stats:
+                    continue
+                st = stats[task_name]
+                if "obs_mean" not in st or "obs_std" not in st:
+                    continue
+                if len(st["obs_mean"]) != len(st["obs_std"]):
+                    continue
+                if len(st["obs_mean"]) >= 33 + body_dim:
+                    continue  # already extended
+                st["obs_mean"] = list(st["obs_mean"]) + [0.0] * body_dim
+                st["obs_std"] = list(st["obs_std"]) + [1.0] * body_dim
+            if config.local_rank == 0:
+                with open(config.stats_path, "w") as f:
+                    json.dump(stats, f)
+
     # MultiTaskMapDataset in vintix/vintix does not accept episode_range; config.episode_range is unused here.
     dataset = MultiTaskMapDataset(
         data_dir=config.data_dir,
@@ -567,6 +592,8 @@ def train(config: TrainConfig):
         trajectory_sparsity=config.trajectory_sparsity,
         ep_sparsity=config.episode_sparsity,
         preload=config.preload,
+        body_params=body_params_map,
+        obs_body_concat=config.obs_body_concat,
     )
     
     # Apply random sampling if specified - sample the dataset itself before creating DataLoader

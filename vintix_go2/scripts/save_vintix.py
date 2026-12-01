@@ -236,12 +236,18 @@ def _get_task_name_for_robot(robot_type: str, model_metadata: dict):
 
 
 def _resolve_eval_body_param(args, task_name: str, model: Vintix) -> Optional[np.ndarray]:
-    """Load normalized body vector for eval when model uses body conditioning."""
-    if not model.conf.get("body_conditioning"):
+    """Load normalized body vector for body-token or obs-concat models."""
+    needs_body = bool(model.conf.get("body_conditioning")) or bool(
+        model.conf.get("obs_body_concat")
+    )
+    if not needs_body:
         return None
     bp_path = getattr(args, "body_params_path", None)
     if not bp_path:
-        print("Warning: body-conditioned model but --body_params_path not set; skipping body token")
+        print(
+            "Warning: morph model expects body_params_path but it was not set; "
+            "skipping body vector"
+        )
         return None
     bp_path = Path(bp_path)
     if not bp_path.is_file():
@@ -254,6 +260,13 @@ def _resolve_eval_body_param(args, task_name: str, model: Vintix) -> Optional[np
     vec = np.asarray(task_body_vector(payload, task_name), dtype=np.float32)
     print(f"✓ Body param for {task_name}: dim={vec.shape[0]}")
     return vec
+
+
+def _obs_for_model(obs_np: np.ndarray, body: Optional[np.ndarray], model: Vintix) -> np.ndarray:
+    """Append body to proprio when the checkpoint was trained with obs_body_concat."""
+    if body is None or not model.conf.get("obs_body_concat"):
+        return obs_np
+    return np.concatenate([np.asarray(obs_np, dtype=np.float32), body], axis=-1)
 
 
 def _run_parallel_evaluation(args, env_cfg, obs_cfg, reward_cfg, command_cfg):
@@ -338,12 +351,14 @@ def _run_parallel_evaluation(args, env_cfg, obs_cfg, reward_cfg, command_cfg):
     print(f"Using task_name: {task_name} for robot_type: {args.robot_type}")
 
     eval_body = _resolve_eval_body_param(args, task_name, vintix_model)
-    if eval_body is not None:
+    if eval_body is not None and vintix_model.conf.get("body_conditioning"):
         vintix_model.set_body_param(eval_body)
+    # obs_body_concat: body is appended to observations, not passed as a prefix token.
+    hist_body = eval_body if vintix_model.conf.get("body_conditioning") else None
     
     CONTEXT_LEN = 2048
     history_buffers = [
-        VintixHistoryBuffer(max_len=CONTEXT_LEN, task_name=task_name, body_param=eval_body)
+        VintixHistoryBuffer(max_len=CONTEXT_LEN, task_name=task_name, body_param=hist_body)
         for _ in range(NUM_ENVS)
     ]
     
@@ -382,7 +397,8 @@ def _run_parallel_evaluation(args, env_cfg, obs_cfg, reward_cfg, command_cfg):
     initial_action = np.zeros(env.num_actions)
     initial_reward = 0.0
     for env_idx in range(NUM_ENVS):
-        history_buffers[env_idx].add(obs[env_idx].cpu().numpy(), initial_action, initial_reward)
+        o0 = _obs_for_model(obs[env_idx].cpu().numpy(), eval_body, vintix_model)
+        history_buffers[env_idx].add(o0, initial_action, initial_reward)
     
     output_path = Path(args.output)
     graph_path = output_path.parent / f"{output_path.stem}.png"
@@ -464,7 +480,11 @@ def _run_parallel_evaluation(args, env_cfg, obs_cfg, reward_cfg, command_cfg):
                         continue
                     
                     step_rewards.append(reward_value)
-                    history_buffers[env_idx].add(obs_cpu[env_idx], actions_cpu[env_idx], reward_value)
+                    history_buffers[env_idx].add(
+                        _obs_for_model(obs_cpu[env_idx], eval_body, vintix_model),
+                        actions_cpu[env_idx],
+                        reward_value,
+                    )
                     env_episode_steps[env_idx] += 1
                     env_current_episode_rewards[env_idx] += reward_value
                     env_total_steps[env_idx] += 1
@@ -472,7 +492,11 @@ def _run_parallel_evaluation(args, env_cfg, obs_cfg, reward_cfg, command_cfg):
                     continue
                 
                 step_rewards.append(reward_value)
-                history_buffers[env_idx].add(obs_cpu[env_idx], actions_cpu[env_idx], reward_value)
+                history_buffers[env_idx].add(
+                    _obs_for_model(obs_cpu[env_idx], eval_body, vintix_model),
+                    actions_cpu[env_idx],
+                    reward_value,
+                )
                 env_episode_steps[env_idx] += 1
                 env_current_episode_rewards[env_idx] += reward_value
                 env_total_steps[env_idx] += 1

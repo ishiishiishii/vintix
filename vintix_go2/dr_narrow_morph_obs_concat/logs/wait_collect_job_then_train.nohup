@@ -1,0 +1,2 @@
+[2026-12-01T13:25:25+00:00] arm STOP after current collect job (was: dr_narrow_seed055 seed 5) for #30 train
+[2026-12-01T13:25:25+00:00] waiting for collect.py to exit

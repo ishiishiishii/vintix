@@ -637,7 +637,9 @@ class MultiTaskMapDataset(Dataset):
         last_frac: Optional[float] = None,
         episode_range: Optional[Union[List[Tuple[float, float]], Tuple[float, float]]] = None,
         preload: Tuple[List[bool], bool] = False,
-        randomized: bool = False):
+        randomized: bool = False,
+        body_params: Optional[Dict[str, List[float]]] = None,
+        obs_body_concat: bool = False):
         self.data_dir = data_dir
         self.datasets_info = datasets_info
         self.dataset_paths = list(self.datasets_info.keys())
@@ -645,6 +647,8 @@ class MultiTaskMapDataset(Dataset):
         self.trajectory_sparsity = trajectory_sparsity
         self.last_frac = last_frac
         self.randomized = randomized
+        self.body_params = body_params or {}
+        self.obs_body_concat = bool(obs_body_concat)
         if isinstance(ep_sparsity, int):
             self.ep_sparsity = [ep_sparsity] * len(self.dataset_paths)
         else:
@@ -697,6 +701,17 @@ class MultiTaskMapDataset(Dataset):
             self.metadata[task_name] = copy(ds.metadata)
             self.metadata[task_name]["group_name"] = self.task2group[task_name]
             self.metadata[task_name].pop('task_name')
+            if self.obs_body_concat and self.body_params:
+                # Expand proprio dim by body vector length (same for all tasks).
+                body_dim = len(next(iter(self.body_params.values())))
+                shape = self.metadata[task_name].get('observation_shape', {})
+                if isinstance(shape, dict) and 'proprio' in shape:
+                    proprio = list(shape['proprio'])
+                    if len(proprio) == 1:
+                        proprio = [int(proprio[0]) + body_dim]
+                    self.metadata[task_name]['observation_shape'] = {
+                        **shape, 'proprio': proprio
+                    }
 
     def __find_dataset_num(self, idx: int) -> int:
         """Find dataset number for index"""
@@ -716,6 +731,19 @@ class MultiTaskMapDataset(Dataset):
         ds_idx = idx - self.cumsum_lens[ds_num]
         sample = self.datasets[ds_num][ds_idx]
         sample['task_name'] = self.datasets[ds_num].metadata['task_name']
+        if self.body_params:
+            tn = sample['task_name']
+            if tn in self.body_params:
+                body = np.asarray(self.body_params[tn], dtype=np.float32)
+                if self.obs_body_concat:
+                    obs = np.asarray(sample['observation'], dtype=np.float32)
+                    if obs.ndim == 1:
+                        sample['observation'] = np.concatenate([obs, body], axis=0)
+                    else:
+                        tiled = np.broadcast_to(body, (obs.shape[0], body.shape[0])).copy()
+                        sample['observation'] = np.concatenate([obs, tiled], axis=-1)
+                else:
+                    sample['body_param'] = body
         return sample
 
     def __len__(self) -> int:

@@ -54,14 +54,38 @@ Transformer（Vintix）にロボットの「上達の履歴」を学習させ、
 ## 7. コミュニケーション規約
 - ユーザーには**日本語**で対応する。
 - 破壊的操作・スコープ変更は事前に合意してから進める。
+- **進捗・Notion・Issue・レポートは、会話を共有していない読み手が中身を復元できる文で書く**
+  （詳細は `.cursor/skills/plain-japanese-updates/SKILL.md`）。最低限:
+  - **表の 1 行 = あとから別々に追える対象が 1 つ**（機体・条件・試行など）。
+    いま状態が同じでも、後で結果が分かれうる対象は最初から行を分ける。対象の連結禁止。
+  - **表のセルは短く**（長い説明・パラメータ列挙はセルに入れない。折り返しで行が見づらくなるため）。
+    詳細は表の直下・トグル・別節へ。復元に必要な出典と具体値は、表の外に残す。
+  - 「できた／できていない」は、判定条件の全文と実測数値をセットで書く（詳細側で可）。
+    自分付けの進行ラベルだけで締めない。
+- ユーザー指摘を Skills / `AGENTS.md` に残すときは、その場の語句の禁止リストにせず、
+  **新しい場面にも使える判定基準**へ一般化する（同スキル「ルールをスキルへ書くときの原則」）。
+- Notion ページの構成は `.cursor/skills/research-experiment-workflow/notion-page-format.md`、
+  実験レポートの体裁は `REPORT_FORMAT.md` に従う。
+  Notion は上部要約に加え、**目的・設定・結果・考察を詳細トグルで厚く**書き、
+  実測数値・比較表・グラフ／図／動画・生データパスを残す（同ファイル「詳細記録の必須チェック」）。
 
 ## 8. 参照ドキュメント（補助）
 - `README.md` … 研究背景・実験フローの詳細（人間向け）
+- `RESEARCH_GOAL.md` … 研究の北極星と、autopilot が手が空いたときに次の実験を選ぶ基準
+- `RESEARCH_OBJECTIVES.md` … 目的ごとの Notion ページ・実験ディレクトリ・Issue の台帳
+- `autopilot/README.md` … 定期自律実行（Issue 消化＋待機時の自律探索）。
+  **実験ジョブ実行中でも、調査・小さな実装など非実験／低 GPU タスクは並行して進める**
+  （詳細は `autopilot/PROMPT.md`「実験中でも進める非実験タスク」）
 - `CONTAINER.md` … コンテナの手動起動・接続・TensorBoard 等
 - `Genesis/README.md` / `README_JA.md` … シミュレータ Genesis 本体の説明
-- **`REPORT_FORMAT.md` … 実験レポート作成フォーマット（ゼミ用＋詳細トグル）。
-  レポートを書く／更新するときは必ずこれに従う。**
+- **`REPORT_FORMAT.md` … 実験レポート作成フォーマット（冒頭の簡潔部＋詳細トグル）。
+  レポートを書く／更新するときは必ずこれに従う。
+  md に加え Notion「研究進捗」配下へも同期し、図・グラフ・動画は冒頭の結果に埋め込む。**
   実例: `vintix_go2/online_decoder_ft/REPORT.md`
+- **`.cursor/skills/plain-japanese-updates/SKILL.md`** … 日本語の進捗・Notion・Issue の書き方
+  （復元可能性・表の単位・Skills への一般化のしかた）
+- **`.cursor/skills/research-experiment-workflow/`** … 実験ブランチ／Issue／Notion 連携。
+  ページ体裁は同ディレクトリの `notion-page-format.md`
 
 ## 9. 研究知識集（そもそもの疑問の記録）
 - ユーザーから研究全体に関わる「そもそもの疑問」（例: ロボットのセンサで何が取れるか、
