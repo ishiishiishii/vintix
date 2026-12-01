@@ -51,7 +51,7 @@ Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/
 - [x] 学習 5/5 epoch 完了（`0004_epoch`、2026-12-01 00:40 UTC）
 - [x] Go1 評価（mass 1.0× 10 seed + 1.1× 6 seed）→ **基準 1.0×で全滅**のため early-stop で打ち切り
 - [x] #11 collect 再開（シード5の 24/100・`dr_narrow_seed024` から、PID 要確認）
-- [ ] 形態条件付けの失敗原因切り分け（学習側／推論アライメント）→ 再学習判断
+- [x] 形態条件付けの失敗原因の一次切り分け（CPU・`DIAGNOSIS.md`）→ 再学習／共通コードは判断待ち
 
 ## 形態ベクトル（第1波）
 
@@ -61,6 +61,13 @@ Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/
 - 評価時スケール: `scripts/scaled_go1_body_params.py`（mass / size / size_density）
 
 ## 実行ログ
+
+### 2026-12-01 01:35 UTC: CPU 切り分け — ID 教師強制は #21 と同程度、閉ループ差は未解消
+
+- **分かったこと:** 学習軌跡（`dr_narrow_seed001` 256 step）上の教師強制 MSE は形態あり **0.946** / #21 **0.946** でほぼ同じ。body を正規化・生値・Go1・ゼロに差し替えても MSE はほとんど動かない。一方 body token の L2（≈19）は SAR（≈12）より大きい。先頭は「prepend」ではなく**最初の SAR を捨てて置換**。Go1 未知タスク経路でも行動は有限だが、#21 との行動相関は中程度（≈0.44）で、閉ループの 0% vs 100% は説明しきれない
+- **実行内容:** `scripts/diagnose_baseline_collapse.py`（CPU）→ `results/diagnose_baseline_collapse.json` + `DIAGNOSIS.md`。稼働中の #11 collect には未接触
+- **結果:** 「ロード破綻」「完全未学習」は否定寄り。次は (1) 学習体内の短評価（GPU 空き時）(2) 実験ディレクトリ再学習（dropout=0 等）(3) 共通コードの真 prepend／スケール揃え、の順で判断が必要
+- **次:** Issue #29 の `needs-decision` を具体化して待機。#11 seed5 は **24/100**（`dr_narrow_seed025` 学習中）
 
 ### 2026-12-01 00:56 UTC: 学習完了したが Go1 1.0×で完走率 0%（#21 は 100%）
 
