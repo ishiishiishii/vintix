@@ -1,0 +1,48 @@
+{
+  "n_per_robot": 3000,
+  "robots": [
+    "go1",
+    "go2",
+    "a1",
+    "minicheetah",
+    "anymalc",
+    "aliengo",
+    "b1"
+  ],
+  "task_map_for_obs_stats": {
+    "go1": "go1_walking_ad",
+    "go2": "go2_walking_ad",
+    "a1": "a1_walking_ad",
+    "minicheetah": "minicheetah_walking_ad",
+    "anymalc": "anymalc_walking_ad"
+  },
+  "observation": {
+    "PC1 (H5 + pooled StandardScaler)": {
+      "explained_var": [
+        0.2267142603659211,
+        0.11046875494037219
+      ]
+    },
+    "PC1 (per-robot z-score, then PCA)": {
+      "explained_var": [
+        0.17450595257598853,
+        0.13263930153262382
+      ]
+    }
+  },
+  "action": {
+    "PC1 (action + pooled StandardScaler)": {
+      "explained_var": [
+        0.38709800725093174,
+        0.2358135508677098
+      ]
+    },
+    "PC1 (action per-robot z-score, then PCA)": {
+      "explained_var": [
+        0.5137597133701587,
+        0.10102894143103326
+      ]
+    }
+  },
+  "note": "Left matches current Notion PCA preprocessing (H5 values; env obs_scales already applied; one StandardScaler over all robots). Right: each robot z-scored with its own mean/std (AD-style for obs) before a shared PCA."
+}
