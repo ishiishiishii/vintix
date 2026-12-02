@@ -22,11 +22,18 @@ Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/
 ## 状態
 
 - [x] Issue #30・本 README・共通フラグ `obs_body_concat`
-- [ ] 学習（waiter 予約）
-- [ ] Go1 / ID 評価と #21/#29 比較
-- [ ] Notion 詳細更新
+- [x] 学習開始（#11 seed5 を 55/100 で区切り）
+- [ ] 学習完了（0004_epoch）→ Go1 評価（early-stop）
+- [ ] #21/#29 比較と Notion 詳細更新
 
 ## 実行ログ
+
+### 2026-12-02 01:40 UTC: 学習が epoch≈3/5、評価 waiter を追加
+
+- **分かったこと:** #11 を seed5 **55/100** で区切ったあと、観測連結の学習が走っている。ckpt は `0000`–`0002` 済み。いま 4 本目の epoch が約 **82%**（1 epoch ≈3.19 h）
+- **実行内容:** `eval_go1_pipeline.py` / `eval_go1_worker.py` / `run_eval_and_report.sh` を実験ディレクトリに用意。`wait_train_then_eval_resume.sh` を起動（PID **2459158**）。学習プロセスには未接触
+- **結果:** 学習 ETA ≈**2026-12-02 05:25 UTC**。学習後の train waiter が #11 を一度再開 → 次ジョブ区切りで本評価 → 再再開
+- **次:** 学習完了・Go1 1.0× の完走率を #21/#29 と比較
 
 ### 2026-12-01 22:30 JST: 実験ディレクトリと学習予約
 
