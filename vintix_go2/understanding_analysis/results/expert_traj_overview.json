@@ -1,0 +1,65 @@
+{
+  "n_sample_per_robot": 3000,
+  "robots": {
+    "go1": {
+      "n_late_total": 50746,
+      "n_plotted": 3000
+    },
+    "go2": {
+      "n_late_total": 50922,
+      "n_plotted": 3000
+    },
+    "a1": {
+      "n_late_total": 50101,
+      "n_plotted": 3000
+    },
+    "minicheetah": {
+      "n_late_total": 50837,
+      "n_plotted": 3000
+    },
+    "anymalc": {
+      "n_late_total": 50845,
+      "n_plotted": 3000
+    },
+    "aliengo": {
+      "n_late_total": 50653,
+      "n_plotted": 3000
+    },
+    "b1": {
+      "n_late_total": 50555,
+      "n_plotted": 3000
+    }
+  },
+  "pca": {
+    "action": {
+      "explained_var": [
+        0.38709800725093174,
+        0.2358135508677098
+      ],
+      "n": 21000,
+      "dim": 12
+    },
+    "observation": {
+      "explained_var": [
+        0.22655857250139008,
+        0.11017818052364879
+      ],
+      "n": 21000,
+      "dim": 33
+    },
+    "obs+action": {
+      "explained_var": [
+        0.1818291607145817,
+        0.14453813472761765
+      ],
+      "n": 21000,
+      "dim": 45
+    }
+  },
+  "figures": [
+    "/workspace/vintix_go2/understanding_analysis/figures/expert_traj_distributions_overview.png",
+    "/workspace/vintix_go2/understanding_analysis/figures/expert_traj_pca_overview.png",
+    "/workspace/vintix_go2/understanding_analysis/figures/expert_traj_action_offset_by_role.png"
+  ],
+  "note": "Late-training H5 chunks. Missing: anymalb/spot/laikago."
+}
