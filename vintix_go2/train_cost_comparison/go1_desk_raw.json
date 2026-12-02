@@ -27,12 +27,30 @@
     "grad_accum_steps": 8,
     "config_keys_sample": [],
     "metadata_keys_sample": [],
-    "note": "\u5c02\u9580\u5bb6PPO\u5b66\u7fd2\u30b3\u30b9\u30c8\u306f\u5225\u5217\u3002\u84b8\u7559\u30c7\u30fc\u30bf\u306f model_300 \u7531\u6765\u304c\u30c7\u30d5\u30a9\u30eb\u30c8\u3002"
+    "note": "専門家PPO学習コストは別列。蒸留データは model_300 由来がデフォルト。",
+    "params": 1231706,
+    "steps_per_epoch": 9750,
+    "wall_hours_5epochs_est": 1.83,
+    "wall_hours_source": "model.pth mtime 0000..0004 intervals ~22min; est start=0000-mean_interval",
+    "ckpt_mtime_utc": {
+      "0000": "2026-11-17T23:56:34Z",
+      "0001": "2026-11-18T00:18:32Z",
+      "0002": "2026-11-18T00:40:30Z",
+      "0003": "2026-11-18T01:02:29Z",
+      "0004": "2026-11-18T01:24:25Z"
+    }
   },
   "caveats": [
     "PPO env_steps uses num_envs from train.py default; confirm against actual go1-walking run if logged.",
     "Optimizer updates approximate (epochs * mini_batches per iter).",
     "Vintix parameter count / wall time to be filled from checkpoint and train log.",
     "Fairness: Vintix pipeline presupposes expert PPO + offline data collection."
-  ]
+  ],
+  "vintix_narrow_compare": {
+    "30_obs_concat_params": 1232722,
+    "30_wall_hours": 16.0,
+    "29_params": 1301082,
+    "29_wall_hours": 16.7,
+    "21_params": 1231706
+  }
 }
