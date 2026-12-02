@@ -1,10 +1,10 @@
-# Go1 three-policy summary (Expert PPO / Same-body Vintix / LOO Vintix)
+# Go1 three-policy summary (Expert PPO / Go1-only Vintix / LOO Vintix)
 
-Success rate [%] = mean±std over seeds. Same-body from `same_body_scale_zeroshot`; Expert & LOO from `robot_body_scale_zeroshot/results.csv`.
+Success rate [%] = mean±std over seeds. Go1-only from `same_body_scale_zeroshot`; Expert & LOO from `robot_body_scale_zeroshot/results.csv`.
 
 ## mass
 
-| Scale | Expert PPO | Same-body Vintix | LOO Vintix |
+| Scale | Expert PPO | Go1-only Vintix | LOO Vintix |
 | --- | --- | --- | --- |
 | 0.5 | 0.0±0.0 | 0.0±0.0 | 95.5±2.3 |
 | 0.55 | 39.2±4.7 | 17.3±5.0 | 95.3±1.5 |
@@ -21,7 +21,7 @@ Success rate [%] = mean±std over seeds. Same-body from `same_body_scale_zerosho
 
 ## size
 
-| Scale | Expert PPO | Same-body Vintix | LOO Vintix |
+| Scale | Expert PPO | Go1-only Vintix | LOO Vintix |
 | --- | --- | --- | --- |
 | 0.5 | 0.0±0.0 | 0.0±0.0 | 74.5±4.2 |
 | 0.55 | 0.1±0.3 | 0.0±0.0 | 98.0±1.4 |
@@ -39,7 +39,7 @@ Success rate [%] = mean±std over seeds. Same-body from `same_body_scale_zerosho
 
 ## size_density
 
-| Scale | Expert PPO | Same-body Vintix | LOO Vintix |
+| Scale | Expert PPO | Go1-only Vintix | LOO Vintix |
 | --- | --- | --- | --- |
 | 0.5 | 0.0±0.0 | 0.0±0.0 | 0.0±0.0 |
 | 0.6 | 0.0±0.0 | 0.0±0.0 | 0.0±0.0 |
