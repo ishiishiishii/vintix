@@ -249,16 +249,16 @@ def write_tables(
 ) -> Path:
     path = FIG_DIR / "go1_three_policy_summary_tables.md"
     lines = [
-        "# Go1 three-policy summary (Expert PPO / Same-body Vintix / LOO Vintix)",
+        "# Go1 three-policy summary (Expert PPO / Go1-only Vintix / LOO Vintix)",
         "",
-        "Success rate [%] = mean±std over seeds. Same-body from `same_body_scale_zeroshot`; "
+        "Success rate [%] = mean±std over seeds. Go1-only from `same_body_scale_zeroshot`; "
         "Expert & LOO from `robot_body_scale_zeroshot/results.csv`.",
         "",
     ]
     for axis in AXES:
         lines.append(f"## {axis}")
         lines.append("")
-        lines.append("| Scale | Expert PPO | Same-body Vintix | LOO Vintix |")
+        lines.append("| Scale | Expert PPO | Go1-only Vintix | LOO Vintix |")
         lines.append("| --- | --- | --- | --- |")
         for r in all_rows[axis]:
             bold = abs(r["scale"] - 1.0) < 1e-12
