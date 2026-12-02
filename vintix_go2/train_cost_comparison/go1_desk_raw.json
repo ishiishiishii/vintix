@@ -1,0 +1,38 @@
+{
+  "ppo_go1": {
+    "name": "Go1 PPO expert (go1-walking)",
+    "ckpt_300": "Genesis/logs/go1-walking/model_300.pt",
+    "ckpt_2000": "Genesis/logs/go1-walking/model_2000.pt",
+    "max_iterations_run": 2001,
+    "num_envs": 4096,
+    "num_steps_per_env": 24,
+    "env_steps_to_300": 29491200,
+    "env_steps_to_2000": 196608000,
+    "approx_optimizer_updates_to_300": 6000,
+    "approx_optimizer_updates_to_2000": 40000,
+    "approx_params": 377241,
+    "wall_hours_to_300": 0.87,
+    "wall_hours_to_2000": 4.24,
+    "obs_dim": 45,
+    "action_dim": 12
+  },
+  "vintix_go1": {
+    "name": "Go1-only Vintix (go1_data1M_5epochs)",
+    "model": "models/go1_data1M_5epochs/.../0004_epoch",
+    "offline_transition_steps": 10000000,
+    "epochs": 5,
+    "context_len": 2048,
+    "trajectory_sparsity": 128,
+    "batch_size": 8,
+    "grad_accum_steps": 8,
+    "config_keys_sample": [],
+    "metadata_keys_sample": [],
+    "note": "\u5c02\u9580\u5bb6PPO\u5b66\u7fd2\u30b3\u30b9\u30c8\u306f\u5225\u5217\u3002\u84b8\u7559\u30c7\u30fc\u30bf\u306f model_300 \u7531\u6765\u304c\u30c7\u30d5\u30a9\u30eb\u30c8\u3002"
+  },
+  "caveats": [
+    "PPO env_steps uses num_envs from train.py default; confirm against actual go1-walking run if logged.",
+    "Optimizer updates approximate (epochs * mini_batches per iter).",
+    "Vintix parameter count / wall time to be filled from checkpoint and train log.",
+    "Fairness: Vintix pipeline presupposes expert PPO + offline data collection."
+  ]
+}
