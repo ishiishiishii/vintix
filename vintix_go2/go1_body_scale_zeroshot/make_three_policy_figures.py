@@ -353,19 +353,28 @@ def plot_main(
 
 def plot_late_overlay(
     axis: str,
+    all_expert: Dict[float, Tuple[float, float, float, float, int]],
+    late_expert: Dict[float, Tuple[float, float, float, float, int]],
     all_same: Dict[float, Tuple[float, float, float, float, int]],
     late_same: Dict[float, Tuple[float, float, float, float, int]],
     all_loo: Dict[float, Tuple[float, float, float, float, int]],
     late_loo: Dict[float, Tuple[float, float, float, float, int]],
     out: Path,
 ) -> Path:
-    """Vintix only: all episodes vs late episodes (success + return)."""
+    """All episodes vs late episodes for Expert PPO / Go1-only / LOO."""
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    scales = sorted(set(all_same) | set(late_same) | set(all_loo) | set(late_loo))
+    scales = sorted(
+        set(all_expert)
+        | set(late_expert)
+        | set(all_same)
+        | set(late_same)
+        | set(all_loo)
+        | set(late_loo)
+    )
     if axis == "mass":
         scales = [s for s in scales if s <= 2.0 + 1e-12]
     elif axis == "size":
@@ -374,17 +383,29 @@ def plot_late_overlay(
     base = next((i for i, s in enumerate(scales) if abs(s - 1.0) < 1e-12), 0)
 
     styles = {
-        ("same", "all"): ("#1f77b4", "-", "Go1-only, all ep."),
-        ("same", "late"): ("#1f77b4", "--", f"Go1-only, ep≥{LATE_START + 1}"),
-        ("loo", "all"): ("#7f7f7f", "-", "LOO, all ep."),
-        ("loo", "late"): ("#7f7f7f", "--", f"LOO, ep≥{LATE_START + 1}"),
+        ("expert", "all"): (COLORS["expert"], "-", "Expert, all ep."),
+        ("expert", "late"): (COLORS["expert"], "--", f"Expert, ep≥{LATE_START + 1}"),
+        ("same", "all"): (COLORS["same"], "-", "Go1-only, all ep."),
+        ("same", "late"): (COLORS["same"], "--", f"Go1-only, ep≥{LATE_START + 1}"),
+        ("loo", "all"): (COLORS["loo"], "-", "LOO, all ep."),
+        ("loo", "late"): (COLORS["loo"], "--", f"LOO, ep≥{LATE_START + 1}"),
     }
     sources = {
+        ("expert", "all"): all_expert,
+        ("expert", "late"): late_expert,
         ("same", "all"): all_same,
         ("same", "late"): late_same,
         ("loo", "all"): all_loo,
         ("loo", "late"): late_loo,
     }
+    draw_order = (
+        ("expert", "all"),
+        ("expert", "late"),
+        ("same", "all"),
+        ("same", "late"),
+        ("loo", "all"),
+        ("loo", "late"),
+    )
 
     with plt.rc_context(
         {
@@ -392,12 +413,12 @@ def plot_late_overlay(
             "axes.labelsize": 17,
             "xtick.labelsize": 14,
             "ytick.labelsize": 14,
-            "legend.fontsize": 11,
+            "legend.fontsize": 10,
             "axes.linewidth": 1.3,
         }
     ):
-        fig, (ax_c, ax_r) = plt.subplots(2, 1, figsize=(10.5, 8.4), sharex=True)
-        for key in (("same", "all"), ("same", "late"), ("loo", "all"), ("loo", "late")):
+        fig, (ax_c, ax_r) = plt.subplots(2, 1, figsize=(10.5, 8.8), sharex=True)
+        for key in draw_order:
             src = sources[key]
             color, ls, label = styles[key]
             xs = [s for s in scales if s in src]
@@ -411,9 +432,9 @@ def plot_late_overlay(
             ns = [src[s][4] for s in xs]
             full = f"{label} ({seed_label(ns)})"
             ax_c.plot(xp, c_m, "o", ls=ls, color=color, label=full, lw=2.4, ms=5, zorder=3)
-            ax_c.fill_between(xp, c_m - c_s, c_m + c_s, color=color, alpha=0.12, lw=0)
+            ax_c.fill_between(xp, c_m - c_s, c_m + c_s, color=color, alpha=0.10, lw=0)
             ax_r.plot(xp, r_m, "o", ls=ls, color=color, label=full, lw=2.4, ms=5, zorder=3)
-            ax_r.fill_between(xp, r_m - r_s, r_m + r_s, color=color, alpha=0.12, lw=0)
+            ax_r.fill_between(xp, r_m - r_s, r_m + r_s, color=color, alpha=0.10, lw=0)
 
         for ax in (ax_c, ax_r):
             if 1.0 in pos:
@@ -427,19 +448,19 @@ def plot_late_overlay(
         ax_r.set_xticks(range(len(scales)))
         ax_r.set_xticklabels([f"{scales[i]:g}" if i in tick_idx else "" for i in range(len(scales))])
         ax_r.set_xlabel(AXIS_XLABEL[axis])
-        fig.subplots_adjust(left=0.14, right=0.99, top=0.99, bottom=0.16, hspace=0.12)
+        fig.subplots_adjust(left=0.14, right=0.99, top=0.99, bottom=0.18, hspace=0.12)
         handles, labels = ax_c.get_legend_handles_labels()
         axes_mid = 0.5 * (0.14 + 0.99)
         fig.legend(
             handles,
             labels,
             loc="upper center",
-            ncol=2,
+            ncol=3,
             frameon=False,
-            bbox_to_anchor=(axes_mid, 0.07),
+            bbox_to_anchor=(axes_mid, 0.08),
             handlelength=2.2,
-            columnspacing=1.2,
-            handletextpad=0.5,
+            columnspacing=1.0,
+            handletextpad=0.4,
         )
         FIG_DIR.mkdir(parents=True, exist_ok=True)
         fig.savefig(out, dpi=160)
@@ -448,7 +469,7 @@ def plot_late_overlay(
 
 
 def plot_episode_curves(axis: str, out: Path) -> Path:
-    """Per episode index: Vintix success + return at selected scales."""
+    """Per episode index: Expert / Go1-only / LOO at selected scales."""
     import matplotlib
 
     matplotlib.use("Agg")
@@ -466,17 +487,17 @@ def plot_episode_curves(axis: str, out: Path) -> Path:
             "axes.linewidth": 1.2,
         }
     ):
-        fig, axes = plt.subplots(2, n, figsize=(2.55 * n + 1.2, 6.2), sharex=True, sharey="row")
+        fig, axes = plt.subplots(2, n, figsize=(2.55 * n + 1.2, 6.4), sharex=True, sharey="row")
         if n == 1:
             axes = np.asarray(axes).reshape(2, 1)
         for j, scale in enumerate(scales):
             ax_c = axes[0, j]
             ax_r = axes[1, j]
-            for policy, color in (("same", COLORS["same"]), ("loo", COLORS["loo"])):
+            for policy in ("expert", "same", "loo"):
                 got = completion_by_episode_index(policy, axis, scale)
                 if got is None:
                     continue
-                comp, rew, n_traj = got
+                comp, rew, _n_traj = got
                 root = resolve_policy_root(policy, axis)
                 n_seeds = len(point_dirs(root, scale)) or len(
                     point_dirs(nominal_fallback_root(policy), 1.0)
@@ -485,8 +506,8 @@ def plot_episode_curves(axis: str, out: Path) -> Path:
                 )
                 xs = np.arange(1, MAX_EPISODES + 1)
                 label = f"{LABELS[policy]} ({n_seeds} Seeds)"
-                ax_c.plot(xs, comp, "o-", color=color, lw=2.0, ms=4, label=label)
-                ax_r.plot(xs, rew, "o-", color=color, lw=2.0, ms=4, label=label)
+                ax_c.plot(xs, comp, "o-", color=COLORS[policy], lw=2.0, ms=4, label=label)
+                ax_r.plot(xs, rew, "o-", color=COLORS[policy], lw=2.0, ms=4, label=label)
             ax_c.axvline(LATE_START + 0.5, color="0.5", ls=":", lw=1.0, alpha=0.7)
             ax_r.axvline(LATE_START + 0.5, color="0.5", ls=":", lw=1.0, alpha=0.7)
             ax_c.set_title(f"×{scale:g}", fontsize=13)
@@ -505,11 +526,10 @@ def plot_episode_curves(axis: str, out: Path) -> Path:
             handles,
             labels,
             loc="upper center",
-            ncol=2,
+            ncol=3,
             frameon=False,
             bbox_to_anchor=(0.5, 0.06),
         )
-        # Note: dotted line marks start of late window (ep >= LATE_START+1)
         FIG_DIR.mkdir(parents=True, exist_ok=True)
         fig.savefig(out, dpi=160)
         plt.close(fig)
@@ -542,15 +562,19 @@ def write_tables(
                 f"{r['expert_r']} | {r['same_r']} | {r['loo_r']} |"
             )
         lines.append("")
-        lines.append(f"## {axis} (Vintix late episodes only)")
+        lines.append(f"## {axis} (late episodes only; all / late)")
         lines.append("")
-        lines.append("| Scale | Go1-only all / late success | LOO all / late success | Go1-only all / late return | LOO all / late return |")
-        lines.append("| --- | --- | --- | --- | --- |")
+        lines.append(
+            "| Scale | Expert success | Go1-only success | LOO success | "
+            "Expert return | Go1-only return | LOO return |"
+        )
+        lines.append("| --- | --- | --- | --- | --- | --- | --- |")
         for r in late_notes[axis]:
             bold = abs(r["scale"] - 1.0) < 1e-12
             sc = f"**{r['scale']:g}**" if bold else f"{r['scale']:g}"
             lines.append(
-                f"| {sc} | {r['same_c']} | {r['loo_c']} | {r['same_r']} | {r['loo_r']} |"
+                f"| {sc} | {r['expert_c']} | {r['same_c']} | {r['loo_c']} | "
+                f"{r['expert_r']} | {r['same_r']} | {r['loo_r']} |"
             )
         lines.append("")
     path.write_text("\n".join(lines) + "\n")
@@ -599,20 +623,31 @@ def summary_rows_axis(
 
 
 def late_rows_axis(
+    all_expert: Dict[float, Tuple[float, float, float, float, int]],
+    late_expert: Dict[float, Tuple[float, float, float, float, int]],
     all_same: Dict[float, Tuple[float, float, float, float, int]],
     late_same: Dict[float, Tuple[float, float, float, float, int]],
     all_loo: Dict[float, Tuple[float, float, float, float, int]],
     late_loo: Dict[float, Tuple[float, float, float, float, int]],
 ) -> List[dict]:
-    scales = sorted(set(all_same) | set(late_same) | set(all_loo) | set(late_loo))
+    scales = sorted(
+        set(all_expert)
+        | set(late_expert)
+        | set(all_same)
+        | set(late_same)
+        | set(all_loo)
+        | set(late_loo)
+    )
     keep = [s for s in scales if 0.5 - 1e-9 <= s <= 1.3 + 1e-9]
     rows = []
     for s in keep:
         rows.append(
             {
                 "scale": s,
+                "expert_c": fmt_pair(all_expert.get(s), late_expert.get(s), "c"),
                 "same_c": fmt_pair(all_same.get(s), late_same.get(s), "c"),
                 "loo_c": fmt_pair(all_loo.get(s), late_loo.get(s), "c"),
+                "expert_r": fmt_pair(all_expert.get(s), late_expert.get(s), "r"),
                 "same_r": fmt_pair(all_same.get(s), late_same.get(s), "r"),
                 "loo_r": fmt_pair(all_loo.get(s), late_loo.get(s), "r"),
             }
@@ -631,20 +666,27 @@ def main() -> None:
         same_late = aggregate(collect_seed_series("same", axis, LATE_START, MAX_EPISODES))
         loo_all_ep = aggregate(collect_seed_series("loo", axis, 0, MAX_EPISODES))
         loo_late = aggregate(collect_seed_series("loo", axis, LATE_START, MAX_EPISODES))
-        expert_ep = aggregate(collect_seed_series("expert", axis, 0, MAX_EPISODES))
+        expert_all = aggregate(collect_seed_series("expert", axis, 0, MAX_EPISODES))
+        expert_late = aggregate(collect_seed_series("expert", axis, LATE_START, MAX_EPISODES))
 
         loo_all = merge_prefers_episodes(loo_all_ep, dict(csv_bundle["loo"].get(axis, {})))
-        expert = merge_prefers_episodes(expert_ep, dict(csv_bundle["expert"].get(axis, {})))
+        expert = merge_prefers_episodes(expert_all, dict(csv_bundle["expert"].get(axis, {})))
 
         main_out = FIG_DIR / f"go1_{axis}_expert_same_loo_completion_return_mean_std.png"
         plot_main(axis, same_all, loo_all, expert, main_out)
         print("wrote", main_out)
 
-        # Keep old filename as a copy alias? User may have Notion on old name — we'll update Notion.
-        # Remove stale single-panel names by rewriting link targets.
-
         late_out = FIG_DIR / f"go1_{axis}_vintix_all_vs_late_completion_return_mean_std.png"
-        plot_late_overlay(axis, same_all, same_late, loo_all_ep or loo_all, loo_late, late_out)
+        plot_late_overlay(
+            axis,
+            expert_all,
+            expert_late,
+            same_all,
+            same_late,
+            loo_all_ep or loo_all,
+            loo_late,
+            late_out,
+        )
         print("wrote", late_out)
 
         ep_out = FIG_DIR / f"go1_{axis}_vintix_completion_return_by_episode.png"
@@ -652,7 +694,9 @@ def main() -> None:
         print("wrote", ep_out)
 
         all_rows[axis] = summary_rows_axis(same_all, loo_all, expert)
-        late_notes[axis] = late_rows_axis(same_all, same_late, loo_all_ep, loo_late)
+        late_notes[axis] = late_rows_axis(
+            expert_all, expert_late, same_all, same_late, loo_all_ep, loo_late
+        )
 
     table = write_tables(all_rows, late_notes)
     print("wrote", table)
