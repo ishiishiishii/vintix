@@ -14,7 +14,9 @@
     "wall_hours_to_300": 0.87,
     "wall_hours_to_2000": 4.24,
     "obs_dim": 45,
-    "action_dim": 12
+    "action_dim": 12,
+    "updates_per_iteration": 20,
+    "update_definition": "optimizer_steps = max_iterations * num_learning_epochs * num_mini_batches (5*4=20 per iter)"
   },
   "vintix_go1": {
     "name": "Go1-only Vintix (go1_data1M_5epochs)",
@@ -38,7 +40,9 @@
       "0002": "2026-11-18T00:40:30Z",
       "0003": "2026-11-18T01:02:29Z",
       "0004": "2026-11-18T01:24:25Z"
-    }
+    },
+    "optimizer_updates_5epochs": 48750,
+    "update_definition": "steps_per_epoch * epochs (treat steps as post-grad-accum optimizer steps)"
   },
   "caveats": [
     "PPO env_steps uses num_envs from train.py default; confirm against actual go1-walking run if logged.",
@@ -52,5 +56,11 @@
     "29_params": 1301082,
     "29_wall_hours": 16.7,
     "21_params": 1231706
-  }
+  },
+  "fairness_notes": [
+    "PPO row = online interaction only; Vintix distill-only column = offline updates only",
+    "Vintix pipeline also needs expert PPO + data collection; keep separate columns",
+    "Do not add env-steps and offline transitions in the same cell",
+    "Wall-clock is indicative only (same GPU/load not guaranteed)"
+  ]
 }
