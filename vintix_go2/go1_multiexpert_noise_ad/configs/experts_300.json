@@ -1,0 +1,78 @@
+{
+  "issue": 31,
+  "checkpoint": "model_300.pt",
+  "max_iterations": 301,
+  "note": "seed01 reuses existing go1-walking; seeds 02-10 are newly trained. Later: 2000-iter variant (same layout, separate run).",
+  "experts": [
+    {
+      "seed": 1,
+      "exp_name": "go1-walking",
+      "log_dir": "/workspace/Genesis/logs/go1-walking",
+      "ckpt": "/workspace/Genesis/logs/go1-walking/model_300.pt",
+      "source": "existing"
+    },
+    {
+      "seed": 2,
+      "exp_name": "go1-walking-seed02",
+      "log_dir": "/workspace/Genesis/logs/go1-walking-seed02",
+      "ckpt": "/workspace/Genesis/logs/go1-walking-seed02/model_300.pt",
+      "source": "train"
+    },
+    {
+      "seed": 3,
+      "exp_name": "go1-walking-seed03",
+      "log_dir": "/workspace/Genesis/logs/go1-walking-seed03",
+      "ckpt": "/workspace/Genesis/logs/go1-walking-seed03/model_300.pt",
+      "source": "train"
+    },
+    {
+      "seed": 4,
+      "exp_name": "go1-walking-seed04",
+      "log_dir": "/workspace/Genesis/logs/go1-walking-seed04",
+      "ckpt": "/workspace/Genesis/logs/go1-walking-seed04/model_300.pt",
+      "source": "train"
+    },
+    {
+      "seed": 5,
+      "exp_name": "go1-walking-seed05",
+      "log_dir": "/workspace/Genesis/logs/go1-walking-seed05",
+      "ckpt": "/workspace/Genesis/logs/go1-walking-seed05/model_300.pt",
+      "source": "train"
+    },
+    {
+      "seed": 6,
+      "exp_name": "go1-walking-seed06",
+      "log_dir": "/workspace/Genesis/logs/go1-walking-seed06",
+      "ckpt": "/workspace/Genesis/logs/go1-walking-seed06/model_300.pt",
+      "source": "train"
+    },
+    {
+      "seed": 7,
+      "exp_name": "go1-walking-seed07",
+      "log_dir": "/workspace/Genesis/logs/go1-walking-seed07",
+      "ckpt": "/workspace/Genesis/logs/go1-walking-seed07/model_300.pt",
+      "source": "train"
+    },
+    {
+      "seed": 8,
+      "exp_name": "go1-walking-seed08",
+      "log_dir": "/workspace/Genesis/logs/go1-walking-seed08",
+      "ckpt": "/workspace/Genesis/logs/go1-walking-seed08/model_300.pt",
+      "source": "train"
+    },
+    {
+      "seed": 9,
+      "exp_name": "go1-walking-seed09",
+      "log_dir": "/workspace/Genesis/logs/go1-walking-seed09",
+      "ckpt": "/workspace/Genesis/logs/go1-walking-seed09/model_300.pt",
+      "source": "train"
+    },
+    {
+      "seed": 10,
+      "exp_name": "go1-walking-seed10",
+      "log_dir": "/workspace/Genesis/logs/go1-walking-seed10",
+      "ckpt": "/workspace/Genesis/logs/go1-walking-seed10/model_300.pt",
+      "source": "train"
+    }
+  ]
+}

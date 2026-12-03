@@ -1,0 +1,8 @@
+# #31 multi-expert noise distillation dataset (10 experts × 1M steps).
+# Matches go1_data1M_5epochs group naming for fair comparison.
+go1_walking_ad:
+  type: "default"
+  path: "go1_multiexpert_300"
+  group: "go1_locomotion"
+  reward_scale: 1.0
+  episode_sparsity: 1

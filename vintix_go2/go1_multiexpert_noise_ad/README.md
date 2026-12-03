@@ -1,0 +1,56 @@
+# Go1 multi-expert noise distillation (#31)
+
+Issue: [#31](https://github.com/ishiishiishii/vintix/issues/31)  
+Branch: `exp/go1-multiexpert-noise-ad`  
+Notion: [体スケールのゼロショット限界（3方策比較）](https://app.notion.com/p/41ad65e6123f816093d0ebc4bb281f25)
+
+## 目的
+
+ノイズ蒸留の履歴が単一 PPO からしか取れていないことが、Go1-only Vintix の体スケール限界の一因かを調べる。学習シード違いの Go1 専門家 10 本から履歴を集め、同量で Vintix を学習して比較する。
+
+## 今回（300 版）
+
+| 項目 | 値 |
+|------|-----|
+| 専門家 | 既存 `go1-walking/model_300.pt` + 新規 seed02–10（`--max_iterations 301`） |
+| 保存 | `Genesis/logs/go1-walking-seed02` … `seed10` |
+| 蒸留 | 1 専門家 = 1 軌跡 × 100 万ステップ（並列 10 env） |
+| 比較 PPO | 上記 10 本の `model_300.pt`（`model_2000` は使わない） |
+| 起動 | `#30` mass×0.25 完了後に一時停止してから（案B）。`#11` より優先。`#30` の size は後回し、size_density はやらない |
+
+## 文献調査（実装前・要約）
+
+| 論文 | 変える量 / 手法 | 指標 | 本実験への採否 |
+|------|-----------------|------|----------------|
+| Vintix (Polubarov et al., 2025) | 連続ノイズ蒸留・多タスク履歴 | return / in-context | **採用**: 収集プロトコル（ε スケジュール・1M×10）の正本 |
+| AD^ε (Zisman et al., 2024) | ノイズ注入で学習履歴を近似 | in-context RL | **採用**: 単一方策ノイズだけでは多様性が限られる、という対比の根拠 |
+| Algorithm Distillation (Laskin et al., 2023) | 真の学習履歴の蒸留 | 新タスク汎化 | **参考**: 本実験は近似履歴（ノイズ）だが「履歴の多様性」仮説と整合 |
+| Parkour multi-expert distillation (2025) | 地形別専門家→DAgger 蒸留 | success rate | **参考**: 多専門家蒸留は一般化に効くが、本実験は同一形態・シード差 |
+| Multi-Morphology KD (2024) | 形態別教師→単一制御器 | zero-shot 形態 | **参考**: 多様性蒸留の方向。本実験は形態ではなく方策シードの多様性 |
+| COMPASS (2025) | 専門家→embodiment 条件付き一般化 | 未見ロボット成功率 | **不採用（条件付け）**: 本実験は体ベクトル無しのノイズ蒸留比較に限定 |
+
+## 状態
+
+- [x] 専門家 10 本（`model_300.pt`）用意（2026-12-03 14:44 UTC）
+- [x] 文献調査を Issue / README に記載
+- [ ] ノイズ蒸留収集（並列・進行中。smoke 20k≈8.4 min → 1M 見積もり ≈**7 h**）
+- [ ] Vintix 学習（`train_vintix_300.sh`、go1_data1M と同条件）
+- [ ] Go1 体スケール評価（mass/size。size_density は #30 方針に合わせ省略可）
+
+## 一覧
+
+`configs/experts_300.json`
+
+## 実行ログ
+
+### 2026-12-03 15:53 UTC: 専門家完了 → 並列蒸留を起動
+
+- **分かったこと:** 案Bどおり #30 質量完了後に専門家 seed02–10 の 300 iter 学習が完了。smoke（20k×10）で 10 専門家それぞれに軌跡が付き、壁時計 **504.8 s** → 1M 換算 ≈**7.0 h**（12 h ガード内）
+- **実行内容:** `collect_multiexpert_parallel.py`（env i ← 専門家 i）を `setsid nohup` で起動（親 PID **2557213**）。`#11` STOP 維持
+- **結果:** 収集開始。出力先 `data/go1_multiexpert_300/`。ETA 目安 **2026-12-03 23:08 UTC**
+- **次:** 収集完了 → `train_vintix_300.sh` → 体スケール評価。その後 #30 size 再開 / #11 再開判断
+
+### 2026-12-02 予約
+
+- `#30` 評価完了待ちの waiter を武装
+- 机上調査 `#32` `#33` を並行開始
