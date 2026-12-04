@@ -34,14 +34,21 @@ Notion: [体スケールのゼロショット限界（3方策比較）](https://
 - [x] 専門家 10 本（`model_300.pt`）用意（2026-12-03 14:44 UTC）
 - [x] 文献調査を Issue / README に記載
 - [x] ノイズ蒸留収集（10/10 軌跡・遷移 **10,004,565**・壁時計 **21394 s ≈5.9 h**。2026-12-03 21:49 UTC 完了）
-- [ ] Vintix 学習（`train_vintix_300.sh`、go1_data1M と同条件・進行中）
-- [ ] Go1 体スケール評価（mass/size。size_density は #30 方針に合わせ省略可）
+- [x] Vintix 学習（`train_vintix_300.sh`、5/5 epoch・`0004_epoch`。壁時計 ≈**1.83 h**。2026-12-04 08:59 UTC 完了）
+- [ ] Go1 体スケール評価（mass/size・early-stop。進行中）
 
 ## 一覧
 
 `configs/experts_300.json`
 
 ## 実行ログ
+
+### 2026-12-04 09:04 UTC: 学習完了 → Go1 体スケール評価起動
+
+- **分かったこと:** Vintix 5 epoch 完了（`TRAIN_300_DONE` **2026-12-04T08:59:16Z**）。チェックポイント `models/go1_multiexpert_300_5epochs/.../0004_epoch`（group `go1_locomotion`、params 同型）。学習壁時計 ≈**1.83 h**（見積もり 1.8 h どおり）
+- **実行内容:** `eval_go1_pipeline.py` / `eval_go1_worker.py` を追加（#30 と同格子・early-stop・mass+size のみ）。`setsid nohup` で評価起動（pipeline PID **2587004**、並列 4）
+- **結果:** 380 jobs 予定。いま mass 1.0× seed0–3 実行中。ETA 目安 ≈**10–12 h**（崖が go1_data1M と同程度なら **2026-12-04 21:00 UTC** 前後）。`#11` STOP・`#30` size 後回しは維持
+- **次:** 崖が出たら途中集計 → go1_data1M（#18）と比較図
 
 ### 2026-12-04 07:09 UTC: 収集完了確認 → Vintix 学習起動
 
