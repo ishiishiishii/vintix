@@ -7,7 +7,8 @@ description: >-
   when making or updating experiment summary figures / Notion reports, or when the autopilot
   (autopilot/) runs a scheduled tick. Before implementing experiment design, survey 5+ related
   papers (literature-design.md). Figure style: figure-style.md (includes mandatory visual QA of
-  every plot until layout issues are gone). Notion writing: notion-page-format.md.
+  every plot until layout issues are gone; body-scale plots must pair success rate with return).
+  Notion writing: notion-page-format.md (one results page per Issue; never completion-only).
 ---
 
 # Research experiment workflow
@@ -56,6 +57,8 @@ Fine-grained token（`gh` にログイン済み。同じ値が `/workspace/.env`
 - 本文は [issue-templates.md](issue-templates.md) の型に従う。リポジトリの Web 用テンプレートは `.github/ISSUE_TEMPLATE/`。
 - 1 実験 = 1 Issue を基本にし、Issue 本文に「実験ディレクトリ」「ブランチ」「Notion レポート」のリンクを書く。
   逆に `README.md` / `REPORT.md` と Notion レポートには Issue 番号（`#12`）を書く。
+- **Notion の結果ページも 1 Issue = 1 ページ。** 複数 Issue の数値・図を 1 ページに混在させない（横断比較は各ページからリンク）。
+- **体スケール等の定量結果は完走率だけでは不十分。** 同じ条件の報酬（return）を表・図・結論に必ず併記する（`figure-style.md` / `notion-page-format.md`）。
 - 進捗・結果・考察・壁打ちの結論は Issue コメントに残す（数値と図のパス付き）。完了したら close する。
 - 既存 Issue と重複する場合は新設せずコメントで追記する。
 - ラベルが無ければ作る:
@@ -90,6 +93,14 @@ Fine-grained token（`gh` にログイン済み。同じ値が `/workspace/.env`
   上部は箇条書き・短文で直感的に。**詳細トグルでは目的・設定・結果・考察を厚く書く**
   （実測数値・比較表・グラフ／図／動画・生データパス必須。同ファイルの「詳細記録の必須チェック」）。
   上部を短くするために詳細を削らない。表では強調したい数値を太字。図は GitHub の SHA 固定 URL）。
+- **内容理解の対話（観測・行動・正規化などの「中身」）** は実験レポートと分け、
+  Notion「研究進捗」の M1 直下・見出し3「内容理解」ハブ
+  （page_id `42ad65e6-123f-8187-a099-de0dc1690b2b`）配下に
+  **カテゴリ → トピック子ページ**で記録する（同ファイル「内容理解ノート」）。
+  短い「そもそもの疑問」は M1 直下・見出し3「研究知識集」
+  （page_id `42ad65e6-123f-814d-92c3-f57213303f25`）。
+  回答・記録は図・表・実測値を交えて詳しく。カテゴリ目次はチャット流れのまとめ＋最下の対話ログトグル。
+  **絵文字は使わない**（同ファイル「絵文字を使わない」）。
 - **文言は [plain-japanese-updates](../plain-japanese-updates/SKILL.md) に従う**
   （表は比較の単位を 1 行に 1 つ。設定・結果は会話なしでも復元できる具体値で書く。
   Notion は要約だけで終わらせず根拠の図とデータを残す。`AGENTS.md` §7 にも同趣旨）。

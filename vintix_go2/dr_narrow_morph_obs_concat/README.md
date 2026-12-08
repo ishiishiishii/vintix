@@ -3,7 +3,7 @@
 Issue: [#30](https://github.com/ishiishiishii/vintix/issues/30)  
 ブランチ: `exp/dr-narrow-morph-obs-concat`  
 比較: [#21](https://github.com/ishiishiishii/vintix/issues/21) 形態なし / [#29](https://github.com/ishiishiishii/vintix/issues/29) 専用エンコーダ＋先頭  
-Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/p/AD-DR-Go1-428d65e6123f816993faec2cc9b65518)
+Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/p/AD-DR-Go1-428d65e6123f816993faec2cc9b65518) ／ 質量まとめ: [Go1質量スケール評価（#30/#31）](https://app.notion.com/p/430d65e6123f81298057d4dd98eb0bbb)
 
 ## 目的・問い
 

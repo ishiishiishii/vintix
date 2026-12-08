@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Go1 mass completion: obs-concat (#30) vs no-morph (#21).
+"""Go1 mass: obs-concat (#30) vs no-morph (#21).
+
+Dual panel (success rate + mean episode return). Never plot completion alone.
 
   cd /workspace/vintix_go2
   python dr_narrow_morph_obs_concat/make_mass_figure.py
@@ -14,14 +16,18 @@ import numpy as np
 
 EXP_DIR = Path(__file__).resolve().parent
 OBS_ROOT = EXP_DIR / "results" / "go1" / "vintix" / "mass"
-BASE_ROOT = EXP_DIR.parent / "dr_narrow_vintix_bodyscale" / "results" / "go1" / "vintix" / "mass"
+BASE_ROOT = (
+    EXP_DIR.parent / "dr_narrow_vintix_bodyscale" / "results" / "go1" / "vintix" / "mass"
+)
 FIG_DIR = EXP_DIR / "figures"
 OUTPUT_STEM = "go1_10envs_10episodes"
-OUT_NAME = "go1_mass_obs_concat_vs_no_morph_completion_mean_std.png"
+OUT_NAME = "go1_mass_obs_concat_vs_no_morph_completion_return_mean_std.png"
 
 
-def collect_axis(root: Path) -> dict[float, list[float]]:
-    by_scale: dict[float, list[float]] = defaultdict(list)
+def collect_axis(root: Path) -> dict[float, dict[str, list[float]]]:
+    by_scale: dict[float, dict[str, list[float]]] = defaultdict(
+        lambda: {"completion": [], "reward": []}
+    )
     if not root.is_dir():
         return {}
     for meta in root.glob("*_seed*/point.json"):
@@ -31,8 +37,9 @@ def collect_axis(root: Path) -> dict[float, list[float]]:
         metrics = meta.parent / f"{OUTPUT_STEM}_metrics.json"
         if not metrics.exists():
             continue
-        cr = float(json.load(open(metrics))["completion_rate"]) * 100.0
-        by_scale[scale].append(cr)
+        m = json.load(open(metrics))
+        by_scale[scale]["completion"].append(float(m["completion_rate"]) * 100.0)
+        by_scale[scale]["reward"].append(float(m["mean_reward_per_episode"]))
     return dict(by_scale)
 
 
@@ -45,9 +52,11 @@ def tick_label_indices(n: int, base: int, step: int = 3) -> list[int]:
     return sorted(labeled)
 
 
-def _series_stats(by_scale: dict[float, list[float]], scales: list[float]):
-    xs = [x for x in scales if x in by_scale and by_scale[x]]
-    vals = [np.array(by_scale[x]) for x in xs]
+def _series_stats(
+    by_scale: dict[float, dict[str, list[float]]], scales: list[float], key: str
+):
+    xs = [x for x in scales if x in by_scale and by_scale[x][key]]
+    vals = [np.array(by_scale[x][key]) for x in xs]
     mean = np.array([v.mean() for v in vals])
     std = np.array([v.std(ddof=0) for v in vals])
     n0, n1 = min(len(v) for v in vals), max(len(v) for v in vals)
@@ -63,12 +72,17 @@ def main() -> Path:
 
     obs = collect_axis(OBS_ROOT)
     base = collect_axis(BASE_ROOT)
-    # Align x-range to the shorter evaluated span on the heavy side (obs cliff 1.25).
+    # Align x-range to the shorter heavy-side span (obs cliff 1.25).
     scales = sorted(set(obs) | {x for x in base if x <= max(obs)})
     pos = {x: i for i, x in enumerate(scales)}
     base_i = scales.index(1.0) if 1.0 in scales else 0
     out = FIG_DIR / OUT_NAME
     FIG_DIR.mkdir(parents=True, exist_ok=True)
+
+    series = (
+        (base, "No morph (#21)", "#1f77b4"),
+        (obs, "Obs-concat (#30)", "#d62728"),
+    )
 
     with plt.rc_context(
         {
@@ -80,29 +94,39 @@ def main() -> Path:
             "axes.linewidth": 1.2,
         }
     ):
-        fig, ax = plt.subplots(figsize=(8.2, 5.0), dpi=160)
-        colors = {"base": "#1f77b4", "obs": "#d62728"}
+        fig, (ax_c, ax_r) = plt.subplots(
+            2, 1, figsize=(10.5, 8.6), sharex=True, dpi=160
+        )
+        for data, label, color in series:
+            for ax, key, ylabel in (
+                (ax_c, "completion", "Success rate [%]\n(no fall in 1000 steps)"),
+                (ax_r, "reward", "Mean episode return"),
+            ):
+                xs, mean, std, seeds = _series_stats(data, scales, key)
+                xi = [pos[x] for x in xs]
+                ax.plot(xi, mean, color=color, lw=2.4, label=f"{label} ({seeds})")
+                ax.fill_between(
+                    xi, mean - std, mean + std, color=color, alpha=0.22, lw=0
+                )
+                ax.set_ylabel(ylabel)
 
-        for key, data, label, color in (
-            ("base", base, "No morph (#21)", colors["base"]),
-            ("obs", obs, "Obs-concat (#30)", colors["obs"]),
-        ):
-            xs, mean, std, seeds = _series_stats(data, scales)
-            xi = [pos[x] for x in xs]
-            ax.plot(xi, mean, color=color, lw=2.4, label=f"{label} ({seeds})")
-            ax.fill_between(xi, mean - std, mean + std, color=color, alpha=0.22, lw=0)
+        for ax in (ax_c, ax_r):
+            ax.axvline(base_i, color="#444444", lw=1.0, ls="--", alpha=0.7)
+            ax.grid(True, axis="y", alpha=0.25)
+            ax.set_xlim(-0.4, len(scales) - 0.6)
 
-        ax.axvline(base_i, color="#444444", lw=1.0, ls="--", alpha=0.7)
-        ax.set_ylim(-3, 105)
-        ax.set_ylabel("Success rate [%]\n(no fall in 1000 steps)")
-        ax.set_xlabel("Mass scale (×), equally spaced (not to scale)")
+        ax_c.set_ylim(-3, 105)
         ticks = tick_label_indices(len(scales), base_i, step=3)
-        ax.set_xticks(ticks)
-        ax.set_xticklabels([f"{scales[i]:g}" for i in ticks])
-        ax.set_xlim(-0.4, len(scales) - 0.6)
-        ax.grid(True, axis="y", alpha=0.25)
-        ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.28), ncol=2, frameon=False)
-        fig.subplots_adjust(left=0.14, right=0.98, top=0.96, bottom=0.22)
+        ax_r.set_xticks(ticks)
+        ax_r.set_xticklabels([f"{scales[i]:g}" for i in ticks])
+        ax_r.set_xlabel("Mass scale (×), equally spaced (not to scale)")
+        ax_c.legend(
+            loc="lower center",
+            bbox_to_anchor=(0.5, 1.02),
+            ncol=2,
+            frameon=False,
+        )
+        fig.subplots_adjust(left=0.14, right=0.98, top=0.90, bottom=0.10, hspace=0.12)
         fig.savefig(out)
         plt.close(fig)
     print(f"wrote {out}")

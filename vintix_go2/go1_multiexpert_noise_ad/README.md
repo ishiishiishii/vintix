@@ -2,7 +2,7 @@
 
 Issue: [#31](https://github.com/ishiishiishii/vintix/issues/31)  
 Branch: `exp/go1-multiexpert-noise-ad`  
-Notion: [体スケールのゼロショット限界（3方策比較）](https://app.notion.com/p/41ad65e6123f816093d0ebc4bb281f25)
+Notion: [体スケールのゼロショット限界（3方策比較）](https://app.notion.com/p/41ad65e6123f816093d0ebc4bb281f25) ／ 質量まとめ: [Go1質量スケール評価（#30/#31）](https://app.notion.com/p/430d65e6123f81298057d4dd98eb0bbb)
 
 ## 目的
 
