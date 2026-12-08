@@ -68,6 +68,24 @@ Notion: [体スケールのゼロショット限界（3方策比較）](https://
 - 再現: `python go1_multiexpert_noise_ad/analyze_expert_action_conflict.py`
 - Notion: Issue #31 結果ページに同内容を記載
 
+## 再学習（偶然の不安定性チェック・2026-12-08）
+
+同じ AD データで Vintix を **seed=17**（元は seed=5）で 5 epoch 再学習し、基準質量 1.0× だけ再評価する。
+
+| 項目 | 値 |
+|------|-----|
+| データ | 同じ `data/go1_multiexpert_300/` |
+| 学習 | `train_vintix_300_retrain_seed17.sh` → `models/go1_multiexpert_300_5epochs_seed17/` |
+| 評価 | `eval_retrain_seed17_mass1.py` → `results_retrain_seed17/`（元結果は上書きしない） |
+| 起動 | `#30` size 評価の GPU 解放待ち: `logs/wait_gpu_then_retrain_seed17.sh` |
+
+### 再学習の進捗（2026-12-08 22:22 UTC）
+
+- **状態:** `wait_gpu_then_retrain_seed17` が GPU 解放を検知し、`train_vintix_300_retrain_seed17.sh` を起動（学習 PID **136909**、≈7.4 it/s）
+- **W&B:** `WANDB_MODE=offline` → `vintix_go2/wandb/offline-run-20261208_222237-2pd37v9k`
+- **見積もり:** 学習 ≈**1.8 h** ＋ mass 1.0× 評価 ≈**0.5–1 h** → ETA ≈**2026-12-09 01:00 UTC**
+- **次:** 学習完了 → `eval_retrain_seed17_mass1.py`（基準 1.0× 完走が元の **14.2%** 近いかを見る）→ その後 #30 size 残り再開
+
 ## 大きさ・最終集計（2026-12-05 15:32 UTC・10 seeds）
 
 size 1.0× は質量 1.0× と同じ体なので格子から省略（表では質量 1.0× を流用）。高側崖 **1.1×**。低側は 0.5× でも平均 **24.7%**（崖未達・`cliffs.size.lo=null`）。
