@@ -79,12 +79,20 @@ Notion: [体スケールのゼロショット限界（3方策比較）](https://
 | 評価 | `eval_retrain_seed17_mass1.py` → `results_retrain_seed17/`（元結果は上書きしない） |
 | 起動 | `#30` size 評価の GPU 解放待ち: `logs/wait_gpu_then_retrain_seed17.sh` |
 
-### 再学習の進捗（2026-12-08 22:22 UTC）
+### 再学習の結果（2026-12-09 01:11 UTC・完了）
 
-- **状態:** `wait_gpu_then_retrain_seed17` が GPU 解放を検知し、`train_vintix_300_retrain_seed17.sh` を起動（学習 PID **136909**、≈7.4 it/s）
-- **W&B:** `WANDB_MODE=offline` → `vintix_go2/wandb/offline-run-20261208_222237-2pd37v9k`
-- **見積もり:** 学習 ≈**1.8 h** ＋ mass 1.0× 評価 ≈**0.5–1 h** → ETA ≈**2026-12-09 01:00 UTC**
-- **次:** 学習完了 → `eval_retrain_seed17_mass1.py`（基準 1.0× 完走が元の **14.2%** 近いかを見る）→ その後 #30 size 残り再開
+同じ AD データ・5 epoch・`0004_epoch`。学習 seed だけ **5 → 17**。基準質量 1.0× を 10 eval seed で再評価。
+
+| 学習 seed | 完走（mass 1.0×） | return | 備考 |
+|-----------|-------------------|--------|------|
+| **5（本実験）** | **14.2±4.1%** | **4.08±0.79** | 元結果 |
+| **17（再学習）** | **28.3±13.0%** | **6.68±2.71** | 11–52%（seed 依存大） |
+| 参考 #18 | **91.2±0.7%** | **20.50** | 単一専門家 |
+
+- 学習: `TRAIN_300_RETRAIN_SEED17_DONE`（**2026-12-09 00:13 UTC**）。W&B offline `vintix_go2/wandb/offline-run-20261208_222237-2pd37v9k`
+- 評価: `eval_retrain_seed17_mass1.py` 完了（**01:11 UTC**）。要約 `results_retrain_seed17/mass1_summary.json`
+- **言えること:** 基準体崩壊は seed=5 の偶然ではない。seed=17 は平均がやや高いが、#18（91%）には遠く及ばない
+- **次:** #30 size 残り再開（本 tick で起動済み）
 
 ## 大きさ・最終集計（2026-12-05 15:32 UTC・10 seeds）
 
@@ -110,6 +118,14 @@ size 1.0× は質量 1.0× と同じ体なので格子から省略（表では�
 `configs/experts_300.json`
 
 ## 実行ログ
+
+### 2026-12-09 01:20 UTC: seed17 再学習完了・基準体崩壊は再現
+
+- **分かったこと:** 同データ・seed=17 再学習の mass 1.0× 完走 **28.3±13.0%**・return **6.68±2.71**（元 seed=5 は 14.2%・4.08）。#18 は 91.2%・20.5。崩壊は学習 seed 単独では説明できない
+- **実行内容:** 学習＋評価パイプライン完了を確認。#30 size を STOP 解除して再開（pipeline PID **154917**、size 0.55 seed6–9）
+- **考察:** 専門家行動衝突（複数歩き方の無条件混合）仮説と整合。seed17 の分散が大きいが、最良でも 52% で #18 に届かない
+- **成果物:** `models/go1_multiexpert_300_5epochs_seed17/`、`results_retrain_seed17/`、`mass1_summary.json`、`logs/RETRAIN_SEED17_PIPELINE_DONE`
+- **次:** #30 size 0.55 残り＋0.5× → #21 最終比較 → #11 再開判断
 
 ### 2026-12-05 22:15 UTC: 評価完了・質量／大きさ最終比較
 

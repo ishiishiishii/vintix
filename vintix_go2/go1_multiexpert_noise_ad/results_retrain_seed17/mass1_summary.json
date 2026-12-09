@@ -1,0 +1,46 @@
+{
+  "model": "/workspace/vintix_go2/go1_multiexpert_noise_ad/models/go1_multiexpert_300_5epochs_seed17/go1_multiexpert_300_5epochs_seed17/0004_epoch",
+  "train_seed": 17,
+  "n_seeds": 10,
+  "axis": "mass",
+  "scale": 1.0,
+  "completion_mean": 0.283,
+  "completion_std": 0.13,
+  "completion_per_seed": [
+    0.11,
+    0.21,
+    0.32,
+    0.16,
+    0.26,
+    0.31,
+    0.52,
+    0.17,
+    0.32,
+    0.45
+  ],
+  "return_mean": 6.681,
+  "return_std": 2.71,
+  "return_per_seed": [
+    3.049,
+    5.107,
+    7.467,
+    4.104,
+    6.191,
+    7.185,
+    11.516,
+    4.378,
+    7.475,
+    10.34
+  ],
+  "baseline_original_seed5": {
+    "completion": 0.142,
+    "completion_std": 0.041,
+    "return": 4.08
+  },
+  "baseline_#18": {
+    "completion": 0.912,
+    "return": 20.498
+  },
+  "conclusion": "Baseline collapse persists across train seeds 5 and 17; not a fluke of seed=5 alone. Seed17 is higher than seed5 but still far below #18.",
+  "finished_utc": "2026-12-09T01:11:43Z"
+}
