@@ -1,0 +1,56 @@
+[
+  {
+    "robot": "go2",
+    "model": "/workspace/Genesis/logs/go2-walking-cmdpm1/model_999.pt",
+    "mode": "random_pm1",
+    "video": "/workspace/vintix_go2/ppo_cmd_range/figures/videos/go2_random_cmd_pm1.mp4",
+    "steps": 500,
+    "final_command_xyz_yaw": [
+      0.6782518625259399,
+      0.38551613688468933,
+      0.49228987097740173
+    ],
+    "command_cfg": {
+      "num_commands": 3,
+      "lin_vel_x_range": [
+        -1.0,
+        1.0
+      ],
+      "lin_vel_y_range": [
+        -1.0,
+        1.0
+      ],
+      "ang_vel_range": [
+        -1.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "robot": "go2",
+    "model": "/workspace/Genesis/logs/go2-walking-cmdpm1/model_999.pt",
+    "mode": "forward_1",
+    "video": "/workspace/vintix_go2/ppo_cmd_range/figures/videos/go2_forward_1p0.mp4",
+    "steps": 500,
+    "final_command_xyz_yaw": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "command_cfg": {
+      "num_commands": 3,
+      "lin_vel_x_range": [
+        1.0,
+        1.0
+      ],
+      "lin_vel_y_range": [
+        0.0,
+        0.0
+      ],
+      "ang_vel_range": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+]

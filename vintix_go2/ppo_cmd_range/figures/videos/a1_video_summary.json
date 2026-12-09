@@ -1,0 +1,56 @@
+[
+  {
+    "robot": "unitreea1",
+    "model": "/workspace/Genesis/logs/a1-walking-cmdpm1/model_999.pt",
+    "mode": "random_pm1",
+    "video": "/workspace/vintix_go2/ppo_cmd_range/figures/videos/a1_random_cmd_pm1.mp4",
+    "steps": 500,
+    "final_command_xyz_yaw": [
+      0.3963870108127594,
+      0.5798971652984619,
+      0.19638682901859283
+    ],
+    "command_cfg": {
+      "num_commands": 3,
+      "lin_vel_x_range": [
+        -1.0,
+        1.0
+      ],
+      "lin_vel_y_range": [
+        -1.0,
+        1.0
+      ],
+      "ang_vel_range": [
+        -1.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "robot": "unitreea1",
+    "model": "/workspace/Genesis/logs/a1-walking-cmdpm1/model_999.pt",
+    "mode": "forward_1",
+    "video": "/workspace/vintix_go2/ppo_cmd_range/figures/videos/a1_forward_1p0.mp4",
+    "steps": 500,
+    "final_command_xyz_yaw": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "command_cfg": {
+      "num_commands": 3,
+      "lin_vel_x_range": [
+        1.0,
+        1.0
+      ],
+      "lin_vel_y_range": [
+        0.0,
+        0.0
+      ],
+      "ang_vel_range": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "as_of": "2026-12-09T13:30Z",
+  "robots": [
+    {
+      "robot": "go2",
+      "chosen_iter": 999,
+      "chosen_mean_reward": 14.75878620147705,
+      "final_mean_reward": 14.75878620147705,
+      "final_episode_length": 996.5999755859375,
+      "status": "ok"
+    },
+    {
+      "robot": "go1",
+      "chosen_iter": 899,
+      "chosen_mean_reward": -0.02352019026875496,
+      "final_mean_reward": -0.025466062128543854,
+      "final_episode_length": 4.0,
+      "status": "fail"
+    },
+    {
+      "robot": "minicheetah",
+      "chosen_iter": 899,
+      "chosen_mean_reward": 0.2005365639925003,
+      "final_mean_reward": 0.13983552157878876,
+      "final_episode_length": 39.369998931884766,
+      "status": "partial"
+    },
+    {
+      "robot": "a1",
+      "chosen_iter": 999,
+      "chosen_mean_reward": 14.044255256652832,
+      "final_mean_reward": 14.044255256652832,
+      "final_episode_length": 987.4199829101562,
+      "status": "ok"
+    }
+  ],
+  "in_progress": "aliengo",
+  "remaining": [
+    "b1",
+    "anymalb",
+    "anymalc"
+  ]
+}

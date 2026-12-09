@@ -1,0 +1,56 @@
+[
+  {
+    "robot": "minicheetah",
+    "model": "/workspace/Genesis/logs/minicheetah-walking-cmdpm1/model_899.pt",
+    "mode": "random_pm1",
+    "video": "/workspace/vintix_go2/ppo_cmd_range/figures/videos/minicheetah_random_cmd_pm1.mp4",
+    "steps": 500,
+    "final_command_xyz_yaw": [
+      -0.10640061646699905,
+      0.24268099665641785,
+      -0.5086034536361694
+    ],
+    "command_cfg": {
+      "num_commands": 3,
+      "lin_vel_x_range": [
+        -1.0,
+        1.0
+      ],
+      "lin_vel_y_range": [
+        -1.0,
+        1.0
+      ],
+      "ang_vel_range": [
+        -1.0,
+        1.0
+      ]
+    }
+  },
+  {
+    "robot": "minicheetah",
+    "model": "/workspace/Genesis/logs/minicheetah-walking-cmdpm1/model_899.pt",
+    "mode": "forward_1",
+    "video": "/workspace/vintix_go2/ppo_cmd_range/figures/videos/minicheetah_forward_1p0.mp4",
+    "steps": 500,
+    "final_command_xyz_yaw": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "command_cfg": {
+      "num_commands": 3,
+      "lin_vel_x_range": [
+        1.0,
+        1.0
+      ],
+      "lin_vel_y_range": [
+        0.0,
+        0.0
+      ],
+      "ang_vel_range": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+]
