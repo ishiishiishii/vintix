@@ -1,0 +1,51 @@
+{
+  "updated": "2026-12-10T10:34Z",
+  "robot": "go1",
+  "rows": [
+    {
+      "exp": "go1-walking",
+      "label": "\u672c\u7dda\u56fa\u5b9a0.5",
+      "height": null,
+      "last_iter": 2000,
+      "mean_reward": 22.335079193115234,
+      "mean_ep_len": 1001.0,
+      "max_reward": 22.33846664428711
+    },
+    {
+      "exp": "go1-walking-cmdpm1",
+      "label": "\u00b11 \u57fa\u6e96\u9ad8\u30550.32",
+      "height": 0.32,
+      "last_iter": 999,
+      "mean_reward": -0.025466062128543854,
+      "mean_ep_len": 4.0,
+      "max_reward": -0.02057494781911373
+    },
+    {
+      "exp": "go1-walking-cmdpm1-h0p90",
+      "label": "\u00b11 h0.90\u00d7",
+      "height": 0.288,
+      "last_iter": 999,
+      "mean_reward": -0.05213218927383423,
+      "mean_ep_len": 4.0,
+      "max_reward": -0.04829886928200722
+    },
+    {
+      "exp": "go1-walking-cmdpm1-h1p00",
+      "label": "\u00b11 h1.00\u00d7",
+      "height": 0.32,
+      "last_iter": 999,
+      "mean_reward": -0.02785574458539486,
+      "mean_ep_len": 4.010000228881836,
+      "max_reward": -0.021758174523711205
+    },
+    {
+      "exp": "go1-walking-cmdpm1-h1p10",
+      "label": "\u00b11 h1.10\u00d7",
+      "height": 0.352,
+      "last_iter": 999,
+      "mean_reward": -0.007425136864185333,
+      "mean_ep_len": 4.010000228881836,
+      "max_reward": -0.002444363199174404
+    }
+  ]
+}
