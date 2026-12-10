@@ -33,24 +33,29 @@ Issue: [#34](https://github.com/ishiishiishii/vintix/issues/34)
 - [x] 学習完了（`model_999.pt`）
 - [x] 収束 ckpt 選定（TB `Train/mean_reward` の後半窓で最良 → `model_999.pt`、mean_reward **14.76**）
 - [x] 動画: ランダム指令 / 前進 1.0 m/s のみ（`figures/videos/go2_*.mp4`）
-- [x] Notion レポート更新（中間・2026-12-09）
+- [x] Notion レポート更新（中間・2026-12-09／最終・2026-12-10）
 
 ## その後（パイプライン）
 
 1. 他ロボット（go1, minicheetah, a1, aliengo, b1, anymalb, anymalc）も同じ指令レンジで 1000 iter
 2. 各機体で高さ・デフォルト姿勢などのパラメータ探索
 
-### 中間判定（2026-12-09・4 機完了時）
+### 最終判定（2026-12-10・8 機 train+動画完了）
 
-| 機体 | 収束 iter | mean reward | 最終エピソード長 | 判定 |
-|------|-----------|-------------|------------------|------|
+| 機体 | 収束 iter | mean reward | エピソード長 | 判定 |
+|------|-----------|-------------|--------------|------|
+| Aliengo | 999 | **18.49** | **991** | 成功 |
 | Go2 | 999 | **14.76** | **997** | 成功 |
 | A1 | 999 | **14.04** | **987** | 成功 |
-| Mini Cheetah | 899 | 0.20 | 39 | 失敗寄り（ほぼ歩けない） |
-| Go1 | 899 | -0.02 | **4** | 失敗（即転倒） |
+| ANYmal-B | 999 | **12.31** | **948** | 成功 |
+| ANYmal-C | 999 | **11.60** | **932** | 成功 |
+| B1 | 999 | 1.38 | 346 | 失敗寄り |
+| Mini Cheetah | 899 | 0.20 | 42 | 失敗 |
+| Go1 | 899 | -0.02 | **4** | 失敗 |
 
-- 本線固定 0.5 の `go1-walking` は最終 reward≈**22.3**・ep_len≈**1001**（対照）。**±1 範囲そのものが Go1 で崩れる**（ログに指令 override 確認済み）。
-- 図: `figures/cmdpm1_train_curves_go2_go1_mc_a1.png`
+- 本線固定 0.5 の `go1-walking` は最終 reward≈**22.3**・ep_len≈**1001**（対照）。
+- 図: `figures/cmdpm1_train_curves_all8.png` / `figures/cmdpm1_final_reward_eplen_bars.png`
+- 要約: `results/final_pipeline_summary.json`。`PIPELINE_ROBOTS_DONE`（2026-12-09 21:11 UTC）
 
 ## 実行
 
@@ -60,6 +65,14 @@ bash vintix_go2/ppo_cmd_range/run_pipeline.sh
 ```
 
 ## 実行ログ
+
+
+### 2026-12-10 11:30 JST — 8 機一巡完了・最終集計（#11 再開）
+- **結果:** 成功 5（Aliengo/Go2/A1/ANYmal-B/C）、失敗寄り 1（B1）、失敗 2（Go1/Mini Cheetah）。pipeline は 2026-12-09 21:11 UTC で `PIPELINE_ROBOTS_DONE`。
+- **考察:** 公開 RL 互換 ±1 は全機一律では危険。大型〜中型の一部は高原に乗るが、Go1/MC は即失敗、B1 は半端な長さで歩行不成。
+- **実行内容:** 最終 JSON・全機学習曲線・棒グラフを作成。Notion/#34 を最終更新。`STOP` 解除して #11 seed5 収集再開。
+- **次:** Go1/MC/B1 の再学習レンジと高さ・姿勢探索は判断待ち。#11 seed5 残り ≈39 体。
+
 
 ### 2026-12-09 22:30 JST — 中間集計（Go2/Go1/MC/A1 完了・Aliengo 学習中）
 - **結果:** Go2・A1 は ±1 で高原（reward≈14、ep_len≈1000）。Go1 は ep_len=4 で崩壊。Mini Cheetah は ep_len≈40 で失敗寄り。

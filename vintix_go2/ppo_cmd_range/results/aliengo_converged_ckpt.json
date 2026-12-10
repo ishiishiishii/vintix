@@ -1,0 +1,11 @@
+{
+  "log_dir": "/workspace/Genesis/logs/aliengo-walking-cmdpm1",
+  "chosen": "/workspace/Genesis/logs/aliengo-walking-cmdpm1/model_999.pt",
+  "iter": 999,
+  "mean_reward": 18.489015579223633,
+  "max_iter": 999,
+  "late_frac": 0.7,
+  "late_from_iter": 699,
+  "rule": "max Train/mean_reward among ckpts with iter>=late_frac*max_iter; tie=later",
+  "n_tb_points": 1000
+}

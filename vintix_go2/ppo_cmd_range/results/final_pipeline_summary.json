@@ -1,0 +1,116 @@
+{
+  "updated": "2026-12-10T02:30:00Z",
+  "cmd_range": {
+    "vx": [
+      -1,
+      1
+    ],
+    "vy": [
+      -1,
+      1
+    ],
+    "yaw": [
+      -1,
+      1
+    ]
+  },
+  "max_iterations": 1000,
+  "robots": [
+    {
+      "robot": "go2",
+      "converged_iter": 999,
+      "mean_reward": 14.759,
+      "ep_len_at_ckpt": 996.6,
+      "final_iter_reward": 14.759,
+      "final_ep_len": 996.6,
+      "ckpt": "/workspace/Genesis/logs/go2-walking-cmdpm1/model_999.pt",
+      "verdict": "成功",
+      "rew_tracking_lin_vel": 0.895,
+      "rew_tracking_ang_vel": 0.1627
+    },
+    {
+      "robot": "go1",
+      "converged_iter": 899,
+      "mean_reward": -0.024,
+      "ep_len_at_ckpt": 4.0,
+      "final_iter_reward": -0.025,
+      "final_ep_len": 4.0,
+      "ckpt": "/workspace/Genesis/logs/go1-walking-cmdpm1/model_899.pt",
+      "verdict": "失敗",
+      "rew_tracking_lin_vel": 0.0008,
+      "rew_tracking_ang_vel": 0.0004
+    },
+    {
+      "robot": "minicheetah",
+      "converged_iter": 899,
+      "mean_reward": 0.201,
+      "ep_len_at_ckpt": 41.9,
+      "final_iter_reward": 0.14,
+      "final_ep_len": 39.4,
+      "ckpt": "/workspace/Genesis/logs/minicheetah-walking-cmdpm1/model_899.pt",
+      "verdict": "失敗",
+      "rew_tracking_lin_vel": 0.0262,
+      "rew_tracking_ang_vel": 0.004
+    },
+    {
+      "robot": "a1",
+      "converged_iter": 999,
+      "mean_reward": 14.044,
+      "ep_len_at_ckpt": 987.4,
+      "final_iter_reward": 14.044,
+      "final_ep_len": 987.4,
+      "ckpt": "/workspace/Genesis/logs/a1-walking-cmdpm1/model_999.pt",
+      "verdict": "成功",
+      "rew_tracking_lin_vel": 0.897,
+      "rew_tracking_ang_vel": 0.1539
+    },
+    {
+      "robot": "aliengo",
+      "converged_iter": 999,
+      "mean_reward": 18.489,
+      "ep_len_at_ckpt": 991.1,
+      "final_iter_reward": 18.489,
+      "final_ep_len": 991.1,
+      "ckpt": "/workspace/Genesis/logs/aliengo-walking-cmdpm1/model_999.pt",
+      "verdict": "成功",
+      "rew_tracking_lin_vel": 0.9332,
+      "rew_tracking_ang_vel": 0.1721
+    },
+    {
+      "robot": "b1",
+      "converged_iter": 999,
+      "mean_reward": 1.376,
+      "ep_len_at_ckpt": 346.3,
+      "final_iter_reward": 1.376,
+      "final_ep_len": 346.3,
+      "ckpt": "/workspace/Genesis/logs/b1-walking-cmdpm1/model_999.pt",
+      "verdict": "失敗寄り",
+      "rew_tracking_lin_vel": 0.1811,
+      "rew_tracking_ang_vel": 0.0245
+    },
+    {
+      "robot": "anymalb",
+      "converged_iter": 999,
+      "mean_reward": 12.313,
+      "ep_len_at_ckpt": 948.0,
+      "final_iter_reward": 12.313,
+      "final_ep_len": 948.0,
+      "ckpt": "/workspace/Genesis/logs/anymalb-walking-cmdpm1/model_999.pt",
+      "verdict": "成功",
+      "rew_tracking_lin_vel": 0.8357,
+      "rew_tracking_ang_vel": 0.1589
+    },
+    {
+      "robot": "anymalc",
+      "converged_iter": 999,
+      "mean_reward": 11.6,
+      "ep_len_at_ckpt": 932.0,
+      "final_iter_reward": 11.6,
+      "final_ep_len": 932.0,
+      "ckpt": "/workspace/Genesis/logs/anymalc-walking-cmdpm1/model_999.pt",
+      "verdict": "成功",
+      "rew_tracking_lin_vel": 0.8025,
+      "rew_tracking_ang_vel": 0.1667
+    }
+  ]
+}
