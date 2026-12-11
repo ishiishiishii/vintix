@@ -1,0 +1,49 @@
+{
+  "updated": "2026-12-11T00:33Z",
+  "robot": "b1",
+  "base_height": 0.56,
+  "success_rule": "ep_len>=900 and mean_reward>=8",
+  "note": "No fixed-0.5 baseline log for B1 in Genesis/logs. Original ±1 (same height 0.56) failed; height-search h1.00× re-run succeeded — seed=1 but nondeterminism possible.",
+  "rows": [
+    {
+      "exp": "b1-walking-cmdpm1",
+      "label": "±1 元（高さ0.56）",
+      "height": 0.56,
+      "last_iter": 999,
+      "mean_reward": 1.3755383491516113,
+      "mean_ep_len": 346.32000732421875,
+      "max_reward": 1.9123258590698242,
+      "eplen_tag": "Train/mean_episode_length"
+    },
+    {
+      "exp": "b1-walking-cmdpm1-h0p90",
+      "label": "±1 h0.90×",
+      "height": 0.504,
+      "last_iter": 999,
+      "mean_reward": 3.6511566638946533,
+      "mean_ep_len": 548.3800048828125,
+      "max_reward": 4.342140197753906,
+      "eplen_tag": "Train/mean_episode_length"
+    },
+    {
+      "exp": "b1-walking-cmdpm1-h1p00",
+      "label": "±1 h1.00×",
+      "height": 0.56,
+      "last_iter": 999,
+      "mean_reward": 8.607321739196777,
+      "mean_ep_len": 907.3099975585938,
+      "max_reward": 9.327910423278809,
+      "eplen_tag": "Train/mean_episode_length"
+    },
+    {
+      "exp": "b1-walking-cmdpm1-h1p10",
+      "label": "±1 h1.10×",
+      "height": 0.616,
+      "last_iter": 999,
+      "mean_reward": 7.078174591064453,
+      "mean_ep_len": 876.510009765625,
+      "max_reward": 8.128288269042969,
+      "eplen_tag": "Train/mean_episode_length"
+    }
+  ]
+}
