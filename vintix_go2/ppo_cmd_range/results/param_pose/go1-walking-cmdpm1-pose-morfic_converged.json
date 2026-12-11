@@ -1,0 +1,11 @@
+{
+  "log_dir": "/workspace/Genesis/logs/go1-walking-cmdpm1-pose-morfic",
+  "chosen": "/workspace/Genesis/logs/go1-walking-cmdpm1-pose-morfic/model_799.pt",
+  "iter": 799,
+  "mean_reward": 14.675765037536621,
+  "max_iter": 999,
+  "late_frac": 0.7,
+  "late_from_iter": 699,
+  "rule": "max Train/mean_reward among ckpts with iter>=late_frac*max_iter; tie=later",
+  "n_tb_points": 1000
+}
