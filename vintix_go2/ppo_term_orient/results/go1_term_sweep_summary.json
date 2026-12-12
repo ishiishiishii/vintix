@@ -1,0 +1,41 @@
+{
+  "updated": "2026-12-12T10:32:29",
+  "robot": "go1",
+  "cmd": "\u00b11",
+  "success_rule": "ep_len>=900.0 and mean_reward>=8.0",
+  "rows": [
+    {
+      "label": "\u00b11 \u65e2\u5b9a 10\u00b0",
+      "exp": "go1-walking-cmdpm1",
+      "term_deg": 10,
+      "last_iter": 999,
+      "mean_reward": -0.025466062128543854,
+      "mean_ep_len": 4.0,
+      "max_mean_reward": -0.02057494781911373,
+      "success": false,
+      "exists": true
+    },
+    {
+      "label": "\u00b11 term 25\u00b0",
+      "exp": "go1-walking-cmdpm1-term25",
+      "term_deg": 25,
+      "last_iter": 999,
+      "mean_reward": 15.161965370178223,
+      "mean_ep_len": 982.7000122070312,
+      "max_mean_reward": 15.508678436279297,
+      "success": true,
+      "exists": true
+    },
+    {
+      "label": "\u00b11 term 45\u00b0",
+      "exp": "go1-walking-cmdpm1-term45",
+      "term_deg": 45,
+      "last_iter": 999,
+      "mean_reward": 15.730508804321289,
+      "mean_ep_len": 1001.0,
+      "max_mean_reward": 15.876876831054688,
+      "success": true,
+      "exists": true
+    }
+  ]
+}

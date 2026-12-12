@@ -1,0 +1,55 @@
+# PPO 終了条件（ロール／ピッチ）調査
+
+## 問い
+
+Genesis 歩行環境の終了条件 `|roll| > θ` / `|pitch| > θ`（既定 **10°**、B1 のみ 20°）は、四足歩行 RL の一般的な設定と比べて厳しすぎるか。厳しすぎるなら、±1 指令で失敗している機体（特に Go1）の学習失敗に寄与しているか。
+
+## Issue / ブランチ / Notion
+
+- Issue: [#35](https://github.com/ishiishiishii/vintix/issues/35)
+- ブランチ: `exp/ppo-term-orient`
+- Notion: https://app.notion.com/p/35-PPO-434d65e6123f81498012e3e1c7959d42
+- 関連: [#34](https://github.com/ishiishiishii/vintix/issues/34)（指令レンジ・高さ・姿勢）
+
+## 自リポの実装
+
+- 判定: `abs(base_euler) > termination_if_*`（`base_euler` は **度**、`quat_to_xyz(..., degrees=True)`）
+- 既定: 大半の機体 **10°** / B1 **20°**（`Genesis/examples/locomotion/train.py` の `get_*_cfgs`）
+- CLI override: `--termination_roll_deg` / `--termination_pitch_deg`
+
+## 文献調査（実装前・5本以上）
+
+| 論文・実装 | 終了の仕方 | 閾値の目安 | 本実験への採否 |
+|------------|------------|------------|----------------|
+| Genesis 公式 locomotion 例 | roll/pitch 角度 | **10°** | 現状の出発点 |
+| RMA (Kumar et al., RSS 2021) | roll / pitch / 高さ | roll **0.4 rad≈23°**, pitch **0.2 rad≈11.5°**, z&lt;0.28 m | 参考（角度終了だが pitch は本リポと同程度、roll は緩い） |
+| Rudin et al. 2022 / legged_gym | ベース接触力 | 角度閾値なし（接触 &gt;1 N） | 参考（方式が違う） |
+| Walk These Ways (Margolis & Agrawala) | 接触＋任意の高さ | 角度閾値なし | 参考 |
+| Extreme Parkour | roll/pitch | **1.5 rad≈86°** | 参考（かなり緩い） |
+| Unitree RL Lab (Go2, Isaac Lab) | `bad_orientation` + 接触 | **limit_angle=0.8 rad≈46°** | **採用候補**（現代 Unitree 公式系） |
+| EmbodiChain Go1 flat | tilt（projected gravity） | **70°** | 参考（さらに緩い） |
+| Kim & Lee 2021 (非剛体地形) | pitch + 高さ + 接触 | pitch **±15°** | 参考（角度系でやや狭い） |
+| MATEC 2024 (task-space quadruped) | roll/pitch | 推奨 roll **±23°**, pitch **±30°**。**±10°/±20° は局所解で悪化**と明記 | **採用根拠**（10°が厳しすぎる実証に近い） |
+
+### 設計判断
+
+- 文献上、**角度 10° は厳しめ〜最厳寄りの部類**。Isaac Lab / Unitree RL Lab 系は **約 46°**、parkour 系は **約 86°**、接触終了のみの系も多い。
+- RMA だけは pitch≈11.5° と近いが、roll は≈23°。
+- MATEC 2024 は **±10° が探索を潰す**と報告しており、本リポの仮説と一致。
+- サイド実験: Go1・指令 ±1・他条件固定で θ∈{10, 25, 45}° を比較。成功判定は #34 と同じ（`ep_len≥900` かつ `mean_reward≥8` @ 最終付近）。
+
+## 実行
+
+```bash
+# オーケストレーション（Go1 ±1、閾値スイープ）
+nohup bash vintix_go2/ppo_term_orient/run_term_sweep_go1.sh \
+  > vintix_go2/ppo_term_orient/logs/term_sweep.out 2>&1 &
+```
+
+## 完了条件
+
+- [x] 文献 5 本以上＋採否
+- [x] Go1 ±1 で θ=10/25/45 の学習結果（報酬・ep_len）
+- [x] 厳しすぎる／足りないの結論（数値付き）→ **10°厳しすぎ、25°で十分**
+- [ ] 他失敗機へ θ=25° 適用中（MC/B1）
+- [x] Notion / REPORT 更新

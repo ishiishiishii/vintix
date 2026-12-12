@@ -1100,12 +1100,48 @@ def main():
         "(see robot_eval_expansion/PARAMETER_DESIGN.md).",
     )
     parser.add_argument(
+        "--cmd_vx_range",
+        nargs=2,
+        type=float,
+        default=None,
+        metavar=("MIN", "MAX"),
+        help="Override lin_vel_x_range [min, max] (m/s). Takes precedence over --cmd_vx.",
+    )
+    parser.add_argument(
+        "--cmd_vy_range",
+        nargs=2,
+        type=float,
+        default=None,
+        metavar=("MIN", "MAX"),
+        help="Override lin_vel_y_range [min, max] (m/s).",
+    )
+    parser.add_argument(
+        "--cmd_yaw_range",
+        nargs=2,
+        type=float,
+        default=None,
+        metavar=("MIN", "MAX"),
+        help="Override ang_vel_range [min, max] (rad/s).",
+    )
+    parser.add_argument(
+        "--save_interval",
+        type=int,
+        default=None,
+        help="Checkpoint every N iterations (default from get_train_cfg, often 100).",
+    )
+    parser.add_argument(
+        "--save_one_based",
+        action="store_true",
+        help="Save when (it+1) %% save_interval == 0 so human N-th iter is model_{N-1}.pt "
+        "(e.g. interval 100 → model_99,199,..., plus final).",
+    )
+    parser.add_argument(
         "--cmd_profile",
         type=str,
         choices=["body", "matched_go2"],
         default="body",
         help="body=morphology defaults in get_*_cfgs; matched_go2 forces vx=0.5 "
-        "(ignored if --cmd_vx is set).",
+        "(ignored if --cmd_vx or --cmd_vx_range is set).",
     )
     parser.add_argument(
         "--kp",
@@ -1118,6 +1154,24 @@ def main():
         type=float,
         default=None,
         help="Override env_cfg kd (1-factor PD retune; leave unset for robot default).",
+    )
+    parser.add_argument(
+        "--base_height_target",
+        type=float,
+        default=None,
+        help="Override reward_cfg base_height_target (m). For #34 height sweeps.",
+    )
+    parser.add_argument(
+        "--termination_roll_deg",
+        type=float,
+        default=None,
+        help="Override env_cfg termination_if_roll_greater_than (degrees).",
+    )
+    parser.add_argument(
+        "--termination_pitch_deg",
+        type=float,
+        default=None,
+        help="Override env_cfg termination_if_pitch_greater_than (degrees).",
     )
 
     args = parser.parse_args()
@@ -1159,16 +1213,26 @@ def main():
         raise ValueError(f"Unknown robot type: {args.robot_type}")
 
     # Command velocity profile (PARAMETER_DESIGN.md)
-    if args.cmd_vx is not None:
+    command_cfg = dict(command_cfg)
+    if args.cmd_vx_range is not None:
+        lo, hi = float(args.cmd_vx_range[0]), float(args.cmd_vx_range[1])
+        command_cfg["lin_vel_x_range"] = [lo, hi]
+        print(f"[cmd] lin_vel_x_range overridden → [{lo}, {hi}]")
+    elif args.cmd_vx is not None:
         vx = float(args.cmd_vx)
-    elif args.cmd_profile == "matched_go2":
-        vx = 0.5
-    else:
-        vx = None
-    if vx is not None:
-        command_cfg = dict(command_cfg)
         command_cfg["lin_vel_x_range"] = [vx, vx]
         print(f"[cmd] lin_vel_x_range overridden → [{vx}, {vx}] (profile={args.cmd_profile})")
+    elif args.cmd_profile == "matched_go2":
+        command_cfg["lin_vel_x_range"] = [0.5, 0.5]
+        print("[cmd] lin_vel_x_range overridden → [0.5, 0.5] (profile=matched_go2)")
+    if args.cmd_vy_range is not None:
+        lo, hi = float(args.cmd_vy_range[0]), float(args.cmd_vy_range[1])
+        command_cfg["lin_vel_y_range"] = [lo, hi]
+        print(f"[cmd] lin_vel_y_range overridden → [{lo}, {hi}]")
+    if args.cmd_yaw_range is not None:
+        lo, hi = float(args.cmd_yaw_range[0]), float(args.cmd_yaw_range[1])
+        command_cfg["ang_vel_range"] = [lo, hi]
+        print(f"[cmd] ang_vel_range overridden → [{lo}, {hi}]")
     if args.kp is not None or args.kd is not None:
         env_cfg = dict(env_cfg)
         if args.kp is not None:
@@ -1177,6 +1241,24 @@ def main():
         if args.kd is not None:
             env_cfg["kd"] = float(args.kd)
             print(f"[pd] kd overridden → {env_cfg['kd']}")
+    if args.base_height_target is not None:
+        reward_cfg = dict(reward_cfg)
+        reward_cfg["base_height_target"] = float(args.base_height_target)
+        print(f"[height] base_height_target overridden → {reward_cfg['base_height_target']}")
+    if args.termination_roll_deg is not None or args.termination_pitch_deg is not None:
+        env_cfg = dict(env_cfg)
+        if args.termination_roll_deg is not None:
+            env_cfg["termination_if_roll_greater_than"] = float(args.termination_roll_deg)
+            print(
+                f"[term] termination_if_roll_greater_than overridden → "
+                f"{env_cfg['termination_if_roll_greater_than']} deg"
+            )
+        if args.termination_pitch_deg is not None:
+            env_cfg["termination_if_pitch_greater_than"] = float(args.termination_pitch_deg)
+            print(
+                f"[term] termination_if_pitch_greater_than overridden → "
+                f"{env_cfg['termination_if_pitch_greater_than']} deg"
+            )
 
     # ドメインランダマイゼーション設定を取得
     dr_cfg = {
@@ -1187,6 +1269,9 @@ def main():
     # denser checkpoints for robots that mid-train peak then collapse (MorFiC / Isaac retune).
     if args.robot_type in ("b1", "aliengo", "anymalb", "spot"):
         train_cfg["save_interval"] = 20
+    if args.save_interval is not None:
+        train_cfg["save_interval"] = int(args.save_interval)
+        print(f"[ckpt] save_interval overridden → {train_cfg['save_interval']}")
 
     # 既存のログディレクトリがある場合、resumeする場合は削除しない
     # --pretrained_pathが指定されていて、同じディレクトリから続きを訓練する場合は削除しない
@@ -1289,6 +1374,26 @@ def main():
         print("ドメインランダマイゼーション無効")
 
     runner = OnPolicyRunner(env, train_cfg, log_dir, device=gs.device)
+
+    if args.save_one_based:
+        # rsl_rl saves when `it % save_interval == 0`. Remap so saves land on
+        # human N-th update (file model_{N-1}.pt), e.g. interval 100 → 99,199,...
+        class _OneBasedSaveInterval:
+            def __init__(self, n: int):
+                self.n = int(n)
+
+            def __rmod__(self, it: int) -> int:
+                return 0 if ((int(it) + 1) % self.n) == 0 else 1
+
+            def __int__(self) -> int:
+                return self.n
+
+            def __repr__(self) -> str:
+                return f"OneBasedSaveInterval({self.n})"
+
+        n = int(runner.save_interval)
+        runner.save_interval = _OneBasedSaveInterval(n)
+        print(f"[ckpt] save_one_based on (interval={n}): save when (it+1)%{n}==0")
     
     # ファインチューニングまたはresumeの判定とモデル読み込み
     if args.pretrained_path:
