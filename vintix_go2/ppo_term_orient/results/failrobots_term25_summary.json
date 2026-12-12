@@ -1,0 +1,59 @@
+{
+  "updated": "2026-12-12T12:31:41",
+  "cmd": "\u00b11",
+  "success_rule": "ep_len>=900.0 and mean_reward>=8.0",
+  "rows": [
+    {
+      "robot": "minicheetah",
+      "label": "MC \u00b11 \u65e2\u5b9a 10\u00b0",
+      "exp": "minicheetah-walking-cmdpm1",
+      "term_deg": 10,
+      "last_iter": 999,
+      "mean_reward": 0.13983552157878876,
+      "mean_ep_len": 39.369998931884766,
+      "tracking_lin": 0.03190580755472183,
+      "complete": true,
+      "success": false,
+      "exists": true
+    },
+    {
+      "robot": "minicheetah",
+      "label": "MC \u00b11 term 25\u00b0",
+      "exp": "minicheetah-walking-cmdpm1-term25",
+      "term_deg": 25,
+      "last_iter": 999,
+      "mean_reward": 13.351637840270996,
+      "mean_ep_len": 995.2899780273438,
+      "tracking_lin": 0.8780783414840698,
+      "complete": true,
+      "success": true,
+      "exists": true
+    },
+    {
+      "robot": "b1",
+      "label": "B1 \u00b11 \u65e2\u5b9a 20\u00b0",
+      "exp": "b1-walking-cmdpm1",
+      "term_deg": 20,
+      "last_iter": 999,
+      "mean_reward": 1.3755383491516113,
+      "mean_ep_len": 346.32000732421875,
+      "tracking_lin": 0.1811191439628601,
+      "complete": true,
+      "success": false,
+      "exists": true
+    },
+    {
+      "robot": "b1",
+      "label": "B1 \u00b11 term 25\u00b0",
+      "exp": "b1-walking-cmdpm1-term25",
+      "term_deg": 25,
+      "last_iter": null,
+      "mean_reward": null,
+      "mean_ep_len": null,
+      "tracking_lin": null,
+      "complete": false,
+      "success": false,
+      "exists": true
+    }
+  ]
+}

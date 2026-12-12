@@ -51,5 +51,17 @@ nohup bash vintix_go2/ppo_term_orient/run_term_sweep_go1.sh \
 - [x] 文献 5 本以上＋採否
 - [x] Go1 ±1 で θ=10/25/45 の学習結果（報酬・ep_len）
 - [x] 厳しすぎる／足りないの結論（数値付き）→ **10°厳しすぎ、25°で十分**
-- [ ] 他失敗機へ θ=25° 適用中（MC/B1）
+- [ ] 他失敗機へ θ=25° 適用中（**MC 成功**・B1 学習中）
 - [x] Notion / REPORT 更新
+
+## 実行ログ
+
+### 2026-12-12 Mini Cheetah term25 成功
+
+| 条件 | term | reward @999 | ep_len | 判定 |
+|------|------|------------:|-------:|------|
+| MC ±1 既定 | 10° | 0.14 | 39.4 | 失敗 |
+| MC ±1 term25 | 25° | **13.35** | **995.3** | **成功** |
+
+- 図: `figures/failrobots_cmdpm1_term25_reward_eplen_bars.png`
+- 次: B1 ±1 term25（学習中）
