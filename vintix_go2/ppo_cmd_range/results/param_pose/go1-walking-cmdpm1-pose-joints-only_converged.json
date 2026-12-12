@@ -1,0 +1,11 @@
+{
+  "log_dir": "/workspace/Genesis/logs/go1-walking-cmdpm1-pose-joints-only",
+  "chosen": "/workspace/Genesis/logs/go1-walking-cmdpm1-pose-joints-only/model_899.pt",
+  "iter": 899,
+  "mean_reward": -0.02345501072704792,
+  "max_iter": 999,
+  "late_frac": 0.7,
+  "late_from_iter": 699,
+  "rule": "max Train/mean_reward among ckpts with iter>=late_frac*max_iter; tie=later",
+  "n_tb_points": 1000
+}

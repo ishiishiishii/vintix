@@ -1,12 +1,10 @@
 {
-  "updated": "2026-12-11T08:23Z",
+  "updated": "2026-12-12T03:42Z",
   "robot": "go1",
-  "pose": "morfic_standing",
+  "pose": "morfic_factor_ablation",
   "success_rule": "ep_len>=900 and mean_reward>=8 at last iter",
-  "success": true,
   "rows": [
     {
-      "label": "go1-walking (fixed0.5)",
       "last_iter": 2000,
       "mean_reward": 22.335079193115234,
       "mean_ep_len": 1001.0,
@@ -14,10 +12,11 @@
       "reward_at_799": 21.533485412597656,
       "reward_at_999": 21.953908920288086,
       "ep_len_at_799": 1001.0,
-      "ep_len_at_999": 1001.0
+      "ep_len_at_999": 1001.0,
+      "n_points": 2001,
+      "label": "go1-walking (fixed0.5)"
     },
     {
-      "label": "go1-walking-cmdpm1",
       "last_iter": 999,
       "mean_reward": -0.025466062128543854,
       "mean_ep_len": 4.0,
@@ -25,10 +24,11 @@
       "reward_at_799": -0.025750791653990746,
       "reward_at_999": -0.025466062128543854,
       "ep_len_at_799": 4.0,
-      "ep_len_at_999": 4.0
+      "ep_len_at_999": 4.0,
+      "n_points": 1000,
+      "label": "go1-walking-cmdpm1"
     },
     {
-      "label": "go1-walking-cmdpm1-h1p00",
       "last_iter": 999,
       "mean_reward": -0.02785574458539486,
       "mean_ep_len": 4.010000228881836,
@@ -36,10 +36,11 @@
       "reward_at_799": -0.025408519431948662,
       "reward_at_999": -0.02785574458539486,
       "ep_len_at_799": 4.0,
-      "ep_len_at_999": 4.010000228881836
+      "ep_len_at_999": 4.010000228881836,
+      "n_points": 1000,
+      "label": "go1-walking-cmdpm1-h1p00"
     },
     {
-      "label": "go1-walking-cmdpm1-pose-morfic",
       "last_iter": 999,
       "mean_reward": 14.643937110900879,
       "mean_ep_len": 959.5700073242188,
@@ -47,7 +48,34 @@
       "reward_at_799": 14.675765037536621,
       "reward_at_999": 14.643937110900879,
       "ep_len_at_799": 975.3699951171875,
-      "ep_len_at_999": 959.5700073242188
+      "ep_len_at_999": 959.5700073242188,
+      "n_points": 1000,
+      "label": "go1-walking-cmdpm1-pose-morfic"
+    },
+    {
+      "last_iter": 999,
+      "mean_reward": -0.027751581743359566,
+      "mean_ep_len": 4.0,
+      "tracking_lin": 0.0007813076372258365,
+      "reward_at_799": -0.0277960617095232,
+      "reward_at_999": -0.027751581743359566,
+      "ep_len_at_799": 4.010000228881836,
+      "ep_len_at_999": 4.0,
+      "n_points": 1000,
+      "label": "go1-walking-cmdpm1-pose-joints-only"
+    },
+    {
+      "last_iter": 999,
+      "mean_reward": 15.019158363342285,
+      "mean_ep_len": 986.0999755859375,
+      "tracking_lin": 0.887457013130188,
+      "reward_at_799": 14.480116844177246,
+      "reward_at_999": 15.019158363342285,
+      "ep_len_at_799": 971.5700073242188,
+      "ep_len_at_999": 986.0999755859375,
+      "n_points": 1000,
+      "label": "go1-walking-cmdpm1-pose-height-only"
     }
-  ]
+  ],
+  "success": true
 }

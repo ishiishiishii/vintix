@@ -39,7 +39,7 @@ Issue: [#34](https://github.com/ishiishiishii/vintix/issues/34)
 - [x] B1 高さ 0.90/1.00/1.10×（**h1.00× のみ成功**・2026-12-11）
 - [x] Go2 高さ確認（**h0.90/h1.00× 成功・h1.10× 即死**・2026-12-11）
 - [x] パラメータ探索（姿勢対照・Go1 MorFiC 立位・**成功**。計画は `PARAM_SEARCH.md`）
-- [ ] Go1 姿勢の寄与分離（関節のみ／高さ+初期 z のみ）← **いまここ（2026-12-12 起動）**
+- [x] Go1 姿勢の寄与分離（関節のみ＝失敗／高さ+初期 z のみ＝**成功**・2026-12-12）
 - [ ] 本線 0.5 固定を維持する／変える判断と根拠を Notion + Issue に残す
 - [ ] 区切りごとに実験レポート更新（方針メモのみは不可）
 
@@ -70,6 +70,15 @@ bash vintix_go2/ppo_cmd_range/run_extend_saturate.sh
 
 ## 実行ログ
 
+### 2026-12-12 12:46 JST — 高さのみ条件の評価動画
+- **内容:** height-only 収束 ckpt `model_999.pt` で前進 1.0 / ランダム ±1（各 500 step）。
+- **成果物:** `figures/videos/go1_pose_height_only_*.mp4`
+
+### 2026-12-12 12:42 JST — Go1 姿勢寄与分離が完了（高さ+初期 z が本命）
+- **結果:** joints-only @999: reward≈**-0.028** / ep_len≈**4**（失敗）。height+init z 0.34 @999: reward≈**15.02** / ep_len≈**986** / tracking_lin≈**0.888**（成功）。フル MorFiC は 14.64 / 960（成功）。
+- **言えること:** Go1 の ±1 救済は **関節角ではなく高さ+初期 z=0.34 m**。先の高さ探索全滅（目標高さのみ・初期 z 未変更）とは条件が違う。
+- **成果物:** `results/param_pose/go1_pose_summary.json`、`figures/go1_cmdpm1_pose_factor_ablation_reward_eplen_bars.png`、`logs/PARAM_POSE_GO1_ABLATION_DONE`
+
 ### 2026-12-12 09:34 JST — Go1 姿勢の寄与分離を起動
 - **内容:** ±1 固定のまま、(1) MorFiC 関節のみ（高さは本線 0.32 / 初期 z 0.42）、(2) 高さ+初期 z のみ 0.34 m（関節は本線）を各 1000 iter・seed=1。フル MorFiC（関節+高さ）成功との対比。
 - **起動:** `run_param_search_pose_go1_ablation.sh` PID **565858** / train joints-only **565878**。共通コード非変更（実験 dir ラッパ）。
@@ -78,9 +87,7 @@ bash vintix_go2/ppo_cmd_range/run_extend_saturate.sh
 
 ### 2026-12-11 17:25 JST — Go1 MorFiC 姿勢対照が成功
 - **結果:** ±1 固定＋MorFiC 立位（関節角＋高さ/初期 z=0.34 m）。@999: **reward≈14.64 / ep_len≈959.6 / tracking_lin≈0.858（成功）**。対照の ±1 基準姿勢・±1 h1.00× のみはいずれも ep_len≈4。本線固定0.5は 22.34 / 1001。収束 ckpt 選定は iter **799**（reward 14.68）。
-- **言えること:** Go1 の ±1 崩壊は高さ ±10% では説明できないが、MorFiC 立位セットでは成功線を超える。本線 0.5 の報酬水準には未達。
-- **まだ言えないこと:** 関節のみ／高さ 0.34 のみの寄与分離（寄与分離を起動済み）。狭い指令の追加効果。本線 Go1 専門家をこの姿勢に寄せるか。
-- **実行中:** 寄与分離（上記）。#11 は STOP 維持（seed5 **72**/100）。判断待ち（狭い指令／本線姿勢／#11 再開）。
+- **言えること（当時）:** Go1 の ±1 崩壊は高さ ±10% では説明できないが、MorFiC 立位セットでは成功線を超える。寄与分離は後続で完了。
 - **成果物:** `results/param_pose/go1_pose_summary.json`、`figures/go1_cmdpm1_pose_reward_eplen_bars.png`、`figures/videos/go1_pose_morfic_*.mp4`（SHA `d7e79f69`）、`logs/PARAM_POSE_GO1_DONE`
 
 ### 2026-12-11 16:06 JST — Go2 高さ 3 点完了（h1.10× のみ失敗）

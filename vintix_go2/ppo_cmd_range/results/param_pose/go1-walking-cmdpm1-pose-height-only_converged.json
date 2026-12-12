@@ -1,0 +1,11 @@
+{
+  "log_dir": "/workspace/Genesis/logs/go1-walking-cmdpm1-pose-height-only",
+  "chosen": "/workspace/Genesis/logs/go1-walking-cmdpm1-pose-height-only/model_999.pt",
+  "iter": 999,
+  "mean_reward": 15.019158363342285,
+  "max_iter": 999,
+  "late_frac": 0.7,
+  "late_from_iter": 699,
+  "rule": "max Train/mean_reward among ckpts with iter>=late_frac*max_iter; tie=later",
+  "n_tb_points": 1000
+}
