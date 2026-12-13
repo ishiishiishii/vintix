@@ -1,0 +1,135 @@
+{
+  "updated": "2026-12-13T18:20:00Z",
+  "axis": "mass",
+  "scale": 1.0,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "num_envs": 10,
+  "max_episodes": 10,
+  "completion_def": "episode_length >= 1000",
+  "note": "Primary numbers from results/epoch05|10|15 (first eval). mass1_0004/0009/0014 is a path-fixed re-run in progress; ep5 identical.",
+  "baselines": {
+    "original_#31_5epoch_mass1": {
+      "completion": 0.142,
+      "return": 4.08
+    },
+    "#18_go1_only_mass1": {
+      "completion": 0.912,
+      "return": 20.5
+    }
+  },
+  "rows": [
+    {
+      "epoch": 5,
+      "ckpt": "/workspace/vintix_go2/go1_multiexpert_loss_diag/models/go1_multiexpert_300_15epochs/go1_multiexpert_300_15epochs/0004_epoch",
+      "n_seeds": 10,
+      "completion_mean": 0.394,
+      "completion_std": 0.13410443691392168,
+      "return_mean": 8.874987339999999,
+      "return_std": 2.7403287114185844,
+      "completion_per_seed": [
+        0.38,
+        0.62,
+        0.4,
+        0.27,
+        0.32,
+        0.3,
+        0.54,
+        0.59,
+        0.22,
+        0.3
+      ],
+      "return_per_seed": [
+        8.5598,
+        13.5459,
+        9.0207,
+        6.4086,
+        7.3927,
+        7.0162,
+        11.8216,
+        12.8402,
+        5.2646,
+        6.8797
+      ],
+      "source_dir": "epoch05"
+    },
+    {
+      "epoch": 10,
+      "ckpt": "/workspace/vintix_go2/go1_multiexpert_loss_diag/models/go1_multiexpert_300_15epochs/go1_multiexpert_300_15epochs/0009_epoch",
+      "n_seeds": 10,
+      "completion_mean": 0.775,
+      "completion_std": 0.04341658669218484,
+      "return_mean": 16.376407666,
+      "return_std": 0.8652826460332457,
+      "completion_per_seed": [
+        0.77,
+        0.87,
+        0.79,
+        0.7,
+        0.77,
+        0.75,
+        0.8,
+        0.8,
+        0.77,
+        0.73
+      ],
+      "return_per_seed": [
+        16.3899,
+        18.2938,
+        16.6254,
+        14.9185,
+        16.3493,
+        15.8872,
+        16.7228,
+        16.9107,
+        16.2734,
+        15.3931
+      ],
+      "source_dir": "epoch10"
+    },
+    {
+      "epoch": 15,
+      "ckpt": "/workspace/vintix_go2/go1_multiexpert_loss_diag/models/go1_multiexpert_300_15epochs/go1_multiexpert_300_15epochs/0014_epoch",
+      "n_seeds": 10,
+      "completion_mean": 0.8950000000000001,
+      "completion_std": 0.017464249196572995,
+      "return_mean": 19.224745682,
+      "return_std": 0.36980483884228854,
+      "completion_per_seed": [
+        0.89,
+        0.92,
+        0.92,
+        0.88,
+        0.89,
+        0.89,
+        0.92,
+        0.87,
+        0.88,
+        0.89
+      ],
+      "return_per_seed": [
+        19.1115,
+        19.7565,
+        19.7473,
+        18.9431,
+        19.1137,
+        19.1373,
+        19.7333,
+        18.644,
+        18.9117,
+        19.1491
+      ],
+      "source_dir": "epoch15"
+    }
+  ]
+}

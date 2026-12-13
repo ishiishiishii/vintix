@@ -29,13 +29,27 @@ Notion: https://app.notion.com/p/36-10-Vintix-434d65e6123f819c8d95d4abd100acb9
 - 図: `figures/go1_multiexpert_15epochs_action_loss.png`
 - 数値: `results/wandb_action_loss.json`
 
-→ **追加 epoch だけでは imitation loss はほとんど下がらない。** 未収束というより、多専門家の行動衝突で下限が高い可能性が強い。
+→ **追加 epoch だけでは imitation loss はほとんど下がらない**（衝突による下限の可能性は残る）。
+
+### 質量 1.0× 評価（完了・一次ソース `results/epoch05|10|15/`）
+
+| 学習 epoch | 完走率 mean±std | return mean±std |
+|-----------:|----------------:|----------------:|
+| 5 | **39.4%±13.4** | **8.87±2.74** |
+| 10 | **77.5%±4.3** | **16.38±0.87** |
+| 15 | **89.5%±1.7** | **19.22±0.37** |
+
+- 比較: 元 #31 @5ep = 14.2% / 4.08。Go1-only Vintix（#18）= 91.2% / 20.5。
+- 図: `figures/go1_multiexpert_mass1_completion_return_vs_epoch_mean_std.png`
+- 数値: `results/mass1_epochs_summary.json`
+- **読み:** loss は平坦でも、基準体の歩行は ep5→15 で大きく改善し 15 epoch で #18 に近い。
 
 ## 方針（残り）
 
 1. ~~15 epoch 再学習 + loss 図化~~（済）
-2. **実行中:** epoch 5 / 10 / 15 の ckpt で質量 1.0× を 10 seed 評価（完走＋報酬）
-3. 評価で改善しなければ、行動衝突仮説を主因としデータ／蒸留設計側へ戻る
+2. ~~epoch 5 / 10 / 15 の質量 1.0× 評価（完走＋報酬）~~（済・一次集計完了）
+3. パス修正の再評価ジョブ（`mass1_*`）は確認用。終わったら差分なしを確認してよい
+4. OOD 質量や本線 epoch 数は別判断（必要なら新 Issue）
 
 ## 実行
 
@@ -58,3 +72,11 @@ setsid nohup python -u vintix_go2/go1_multiexpert_loss_diag/eval_mass1_epochs.py
 - **結果:** 15 epoch の `train/action_loss` は早期に平坦。ep5→ep15 の epoch 平均は 1.63→1.54 と僅差。
 - **起動:** `eval_mass1_epochs.py`（PID 親プロセス、並列3）。見積もり ≈2 h（30 job × ~12 min / 3）。
 - **次:** 評価完了後に完走率・報酬を ep5/10/15 で比較し Notion / Issue に追記。
+
+### 2026-12-13 18:20 UTC — 質量 1.0× 集計（loss 平坦でも歩行は改善）
+
+- **きっかけ:** 初回評価は `results/epoch05|10|15` に完了していたが、集計パス不一致で summary が null。再評価（`mass1_*`）は確認用に継続中。
+- **結果（10 seeds）:** ep5 完走 39.4% / return 8.87 → ep10 77.5% / 16.38 → ep15 **89.5% / 19.22**（#18 は 91.2% / 20.5）。
+- **考察:** imitation loss の頭打ちと基準体歩行の改善は両立する。「5 epoch 未収束だから基準体が崩れる」だけでは説明不足で、**追加 epoch は歩行に効く**。衝突仮説は loss 下限の話として残す。
+- **成果物:** `results/mass1_epochs_summary.json`、`figures/go1_multiexpert_mass1_completion_return_vs_epoch_mean_std.png`、`REPORT.md`
+- **次:** 再評価ジョブ完了の監視。OOD／本線 epoch は判断待ち。
