@@ -51,7 +51,8 @@ nohup bash vintix_go2/ppo_term_orient/run_term_sweep_go1.sh \
 - [x] 文献 5 本以上＋採否
 - [x] Go1 ±1 で θ=10/25/45 の学習結果（報酬・ep_len）
 - [x] 厳しすぎる／足りないの結論（数値付き）→ **10°厳しすぎ、25°で十分**
-- [ ] 他失敗機へ θ=25° 適用中（**MC 成功**・B1 学習中）
+- [x] 失敗3機へ θ=25° 適用（Go1 / MC / B1 すべて成功）
+- [ ] 成功機 term25 再学習（Go2/A1/Aliengo 完了。ANYmal-B/C 一時停止）
 - [x] Notion / REPORT 更新
 
 ## 実行ログ
@@ -65,3 +66,19 @@ nohup bash vintix_go2/ppo_term_orient/run_term_sweep_go1.sh \
 
 - 図: `figures/failrobots_cmdpm1_term25_reward_eplen_bars.png`
 - 次: B1 ±1 term25（学習中）
+
+### 2026-12-14 — 成功機 Go2 / A1 / Aliengo の ±1+term25 完了（ANYmal-B/C は一時停止）
+
+成功判定: `ep_len≥900` かつ `mean_reward≥8`（最終付近 @≈999）。
+
+| 機体 | 既定 term | 既定 reward / ep_len | term25 reward / ep_len | tracking_lin @999 | 判定 |
+|------|-----------|---------------------:|-----------------------:|------------------:|------|
+| Go2 | 10° | 14.76 / 996.6 | **15.18 / 995.2** | 0.903 | 成功→成功（副作用なし） |
+| A1 | 10° | 14.04 / 987.4 | **14.48 / 985.6** | 0.902 | 成功→成功 |
+| Aliengo | 10° | 18.49 / 991.1 | **19.15 / 1001.0** | 0.946 | 成功→成功 |
+
+- 失敗機3台（Go1 / MC / B1）は既報どおり term25 で失敗→成功。
+- 完了6機の比較図: `figures/completed6_cmdpm1_term25_reward_eplen_bars.png`
+- 数値: `results/all8_term25_summary.json`
+- **未完了:** ANYmal-B は iter≈448 でユーザー指示により一時停止（`TERM25_PAUSED_FOR_USER_TASKS`）。ANYmal-C は未着手。再開は `RESUME_TERM25_AFTER_TASKS.sh`。
+- **読み:** もともと ±1 で成功していた3機では 25° に緩めても報酬・長さは維持〜微増。本線デフォルト変更の副作用懸念は、完了分では出ていない。

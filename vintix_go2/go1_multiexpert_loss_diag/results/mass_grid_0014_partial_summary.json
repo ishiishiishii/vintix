@@ -1,0 +1,43 @@
+{
+  "updated": "2026-12-14T04:02Z",
+  "model": "0014_epoch",
+  "cliffs": {
+    "lo": null,
+    "hi": 1.2
+  },
+  "note": "high side complete; low side running",
+  "by_scale": [
+    {
+      "scale": 1.0,
+      "n": 10,
+      "completion_mean": 0.8949999999999999,
+      "completion_std": 0.018408935028645476,
+      "return_mean": 19.2247456893794,
+      "return_std": 0.38980853214331257
+    },
+    {
+      "scale": 1.1,
+      "n": 10,
+      "completion_mean": 0.497,
+      "completion_std": 0.09718824803213379,
+      "return_mean": 10.940595982567814,
+      "return_std": 1.8665306260264
+    },
+    {
+      "scale": 1.15,
+      "n": 10,
+      "completion_mean": 0.054000000000000006,
+      "completion_std": 0.05601587076693335,
+      "return_mean": 2.0619580289291917,
+      "return_std": 1.154364305281698
+    },
+    {
+      "scale": 1.2,
+      "n": 10,
+      "completion_mean": 0.0,
+      "completion_std": 0.0,
+      "return_mean": 0.7302917073059361,
+      "return_std": 0.05468590440490537
+    }
+  ]
+}

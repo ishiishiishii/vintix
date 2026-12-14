@@ -48,8 +48,8 @@ Notion: https://app.notion.com/p/36-10-Vintix-434d65e6123f819c8d95d4abd100acb9
 
 1. ~~15 epoch 再学習 + loss 図化~~（済）
 2. ~~epoch 5 / 10 / 15 の質量 1.0× 評価（完走＋報酬）~~（済・一次集計完了）
-3. パス修正の再評価ジョブ（`mass1_*`）は確認用。終わったら差分なしを確認してよい
-4. OOD 質量や本線 epoch 数は別判断（必要なら新 Issue）
+3. **進行中:** `0014_epoch` の質量格子（1.0→重い側→軽い側、early-stop）。スクリプト `eval_mass_grid_0014.py`
+4. ユーザーメモ（未着手）: 15 より多い epoch → 頭打ち見極め → その ckpt で質量格子（別 Issue）
 
 ## 実行
 
@@ -80,3 +80,11 @@ setsid nohup python -u vintix_go2/go1_multiexpert_loss_diag/eval_mass1_epochs.py
 - **考察:** imitation loss の頭打ちと基準体歩行の改善は両立する。「5 epoch 未収束だから基準体が崩れる」だけでは説明不足で、**追加 epoch は歩行に効く**。衝突仮説は loss 下限の話として残す。
 - **成果物:** `results/mass1_epochs_summary.json`、`figures/go1_multiexpert_mass1_completion_return_vs_epoch_mean_std.png`、`REPORT.md`
 - **次:** 再評価ジョブ完了の監視。OOD／本線 epoch は判断待ち。
+
+### 2026-12-14 04:00 UTC — 質量格子（0014）高側完了・低側実行中
+
+- **高側（10 seeds）:** 1.0× 完走 **89.5%** / return **19.22** → 1.1× **49.7%** / **10.94** → 1.15× **5.4%** / **2.06** → 1.2× **0%** / **0.73**。`cliffs.hi=1.2`（1.25×以降スキップ）。
+- **#31（5 epoch）比較:** 高側崖は **1.1×（0%）**。15 epoch では 1.1× でも約半数が完走し、崖は **1.2×** まで後退。
+- **いま:** 軽い側 0.9× seed0–1 実行中（status `done=40` / skipped=90 / 残り≈80）。ETA 目安 ≈2 h。
+- **図:** `figures/go1_multiexpert_mass_grid_0014_highside_partial_completion_return_mean_std.png`
+- **数値:** `results/mass_grid_0014_partial_summary.json`
