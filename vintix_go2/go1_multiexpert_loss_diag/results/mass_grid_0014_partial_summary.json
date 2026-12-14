@@ -1,43 +1,91 @@
 {
-  "updated": "2026-12-14T04:02Z",
+  "updated": "2026-12-14T17:05Z",
   "model": "0014_epoch",
   "cliffs": {
     "lo": null,
     "hi": 1.2
   },
-  "note": "high side complete; low side running",
+  "note": "low side mid: 0.55\u20130.9 done (~93\u201399%); 0.5 running (2/10); no low cliff yet",
   "by_scale": [
+    {
+      "scale": 0.5,
+      "n": 2,
+      "completion_mean": 0.99,
+      "completion_std": 0.014142135623730963,
+      "return_mean": 16.648645034999994,
+      "return_std": 0.22298072822244216
+    },
+    {
+      "scale": 0.55,
+      "n": 10,
+      "completion_mean": 0.9920000000000002,
+      "completion_std": 0.009189365834726822,
+      "return_mean": 17.462605468000007,
+      "return_std": 0.15243491561485933
+    },
+    {
+      "scale": 0.6,
+      "n": 10,
+      "completion_mean": 0.991,
+      "completion_std": 0.011005049346146129,
+      "return_mean": 17.190838921,
+      "return_std": 0.18151966613724269
+    },
+    {
+      "scale": 0.7,
+      "n": 10,
+      "completion_mean": 0.9810000000000001,
+      "completion_std": 0.0128668393770792,
+      "return_mean": 17.489143149000004,
+      "return_std": 0.22253877450103324
+    },
+    {
+      "scale": 0.8,
+      "n": 10,
+      "completion_mean": 0.9679999999999997,
+      "completion_std": 0.01619327706865484,
+      "return_mean": 18.495082779999997,
+      "return_std": 0.3017449727480299
+    },
+    {
+      "scale": 0.9,
+      "n": 10,
+      "completion_mean": 0.9339999999999999,
+      "completion_std": 0.015055453054181586,
+      "return_mean": 19.192202001,
+      "return_std": 0.3216840807667731
+    },
     {
       "scale": 1.0,
       "n": 10,
-      "completion_mean": 0.8949999999999999,
-      "completion_std": 0.018408935028645476,
-      "return_mean": 19.2247456893794,
-      "return_std": 0.38980853214331257
+      "completion_mean": 0.8950000000000001,
+      "completion_std": 0.018408935028645452,
+      "return_mean": 19.224745682000002,
+      "return_std": 0.389808526831045
     },
     {
       "scale": 1.1,
       "n": 10,
-      "completion_mean": 0.497,
+      "completion_mean": 0.49700000000000005,
       "completion_std": 0.09718824803213379,
-      "return_mean": 10.940595982567814,
-      "return_std": 1.8665306260264
+      "return_mean": 10.940595976000001,
+      "return_std": 1.8665306019360874
     },
     {
       "scale": 1.15,
       "n": 10,
       "completion_mean": 0.054000000000000006,
       "completion_std": 0.05601587076693335,
-      "return_mean": 2.0619580289291917,
-      "return_std": 1.154364305281698
+      "return_mean": 2.0619580369999997,
+      "return_std": 1.1543642969567778
     },
     {
       "scale": 1.2,
       "n": 10,
       "completion_mean": 0.0,
       "completion_std": 0.0,
-      "return_mean": 0.7302917073059361,
-      "return_std": 0.05468590440490537
+      "return_mean": 0.7302916959999999,
+      "return_std": 0.054685880437640125
     }
   ]
 }

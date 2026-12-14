@@ -49,7 +49,8 @@ Notion: https://app.notion.com/p/36-10-Vintix-434d65e6123f819c8d95d4abd100acb9
 1. ~~15 epoch 再学習 + loss 図化~~（済）
 2. ~~epoch 5 / 10 / 15 の質量 1.0× 評価（完走＋報酬）~~（済・一次集計完了）
 3. **進行中:** `0014_epoch` の質量格子（1.0→重い側→軽い側、early-stop）。スクリプト `eval_mass_grid_0014.py`
-4. ユーザーメモ（未着手）: 15 より多い epoch → 頭打ち見極め → その ckpt で質量格子（別 Issue）
+   - 高側崖 **1.2×**。低側は 0.55–0.9× で完走 93–99%（崖なし）。0.5× 実行中 → 0.4 / 0.25 予定。
+4. ユーザーメモ（未着手）: 15 より多い epoch → 頭打ち見極め → その ckpt で質量格子（[#37](https://github.com/ishiishiishii/vintix/issues/37)）
 
 ## 実行
 
@@ -88,3 +89,12 @@ setsid nohup python -u vintix_go2/go1_multiexpert_loss_diag/eval_mass1_epochs.py
 - **いま:** 軽い側 0.9× seed0–1 実行中（status `done=40` / skipped=90 / 残り≈80）。ETA 目安 ≈2 h。
 - **図:** `figures/go1_multiexpert_mass_grid_0014_highside_partial_completion_return_mean_std.png`
 - **数値:** `results/mass_grid_0014_partial_summary.json`
+
+### 2026-12-14 17:05 UTC — 質量格子低側中間（0.55–0.9 完了・崖なし）
+
+- **低側（10 seeds、0.5× は 2/10）:** 0.55–0.9× 完走 **93–99%** / return **17.2–19.2**。基準 1.0×（89.5% / 19.22）より軽い側の方が完走が高い。return は 1.0× 付近が最大。
+- **崖:** 高側のみ `hi=1.2`。低側は未確定（0.5× 実行中 → 0.4 / 0.25）。
+- **状態:** parent PID 849782、`done=92` / skipped=90 / 残り≈28 jobs。ETA ≈5–6 h。
+- **図:** `figures/go1_multiexpert_mass_grid_0014_partial_completion_return_mean_std.png`
+- **数値:** `results/mass_grid_0014_partial_summary.json`
+- **自律探索:** #37 に文献メモ（loss ではなく歩行指標で ckpt 選定）を追記。起動はしない。
