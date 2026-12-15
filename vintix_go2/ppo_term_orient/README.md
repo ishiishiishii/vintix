@@ -52,7 +52,7 @@ nohup bash vintix_go2/ppo_term_orient/run_term_sweep_go1.sh \
 - [x] Go1 ±1 で θ=10/25/45 の学習結果（報酬・ep_len）
 - [x] 厳しすぎる／足りないの結論（数値付き）→ **10°厳しすぎ、25°で十分**
 - [x] 失敗3機へ θ=25° 適用（Go1 / MC / B1 すべて成功）
-- [ ] 成功機 term25 再学習（Go2/A1/Aliengo 完了。ANYmal-B/C 一時停止）
+- [ ] 成功機 term25 再学習（Go2/A1/Aliengo/ANYmal-B 完了。ANYmal-C 学習中）
 - [x] Notion / REPORT 更新
 
 ## 実行ログ
@@ -96,4 +96,18 @@ nohup bash vintix_go2/ppo_term_orient/run_term_sweep_go1.sh \
 - 再開: `anymalb-walking-cmdpm1-term25`（既存ログから resume、親 PID **1081198** / train PID **1081216**）
 - 前回停止付近: `model_499.pt`・iter ≈536/1399
 - ETA 概算: B 残り ≈2.5–3 h + C ≈3 h → 合計 ≈**2026-12-15 22:00 UTC**
+- 本線 θ=25° デフォルト採用は引き続き判断待ち
+
+### 2026-12-15 19:40 UTC — ANYmal-B term25 完了（成功維持）・ANYmal-C 開始
+
+成功判定: `ep_len≥900` かつ `mean_reward≥8`（@≈999。再開延長後の最終 step 1498 ではなく比較点は 999）。
+
+| 機体 | 既定 reward / ep_len | term25 reward / ep_len | tracking_lin @999 | 判定 |
+|------|---------------------:|-----------------------:|------------------:|------|
+| ANYmal-B | 12.31 / 948.0 | **12.48 / 984.9** | 0.858 | 成功→成功（副作用なし） |
+
+- 完了7機の比較図: `figures/completed7_cmdpm1_term25_reward_eplen_bars.png`
+- 数値: `results/all8_term25_summary.json`
+- **稼働:** 親 PID **1081198** / train PID **1099146**（`anymalc-walking-cmdpm1-term25`、0/1000 から新規）
+- ETA 概算: ANYmal-C ≈3 h → ≈**2026-12-15 22:40 UTC**
 - 本線 θ=25° デフォルト採用は引き続き判断待ち

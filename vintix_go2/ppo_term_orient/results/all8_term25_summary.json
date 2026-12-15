@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T04:01:47",
+  "updated": "2026-12-15T19:40:05",
   "success_rule": "ep_len>=900.0 and mean_reward>=8.0",
   "rows": [
     {
@@ -163,9 +163,9 @@
       "condition": "term25",
       "term_deg": 25,
       "exists": true,
-      "step": 448,
-      "mean_reward": 11.383874893188477,
-      "mean_ep_len": 967.6799926757812,
+      "step": 999,
+      "mean_reward": 12.481961250305176,
+      "mean_ep_len": 984.8800048828125,
       "success": true,
       "source": "tb_near_999",
       "exp": "anymalb-walking-cmdpm1-term25"
@@ -186,13 +186,13 @@
       "robot": "anymalc",
       "condition": "term25",
       "term_deg": 25,
-      "exists": false,
+      "exists": true,
       "step": null,
       "mean_reward": null,
       "mean_ep_len": null,
       "success": false,
       "source": "tb_near_999",
-      "exp": null
+      "exp": "anymalc-walking-cmdpm1-term25"
     }
   ]
 }
