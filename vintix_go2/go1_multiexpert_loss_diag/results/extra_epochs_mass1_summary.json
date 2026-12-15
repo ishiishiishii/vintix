@@ -52,7 +52,17 @@
       "return_mean": 3.387517959,
       "return_std": 1.6475241944034333,
       "model": "/workspace/vintix_go2/go1_multiexpert_loss_diag/models/go1_multiexpert_300_cont/go1_multiexpert_300_cont/0024_epoch"
+    },
+    {
+      "n_epochs": 30,
+      "ckpt": "0029_epoch",
+      "n_seeds": 10,
+      "completion_mean": 0.11000000000000001,
+      "completion_std": 0.07720103626247514,
+      "return_mean": 3.1128827449999994,
+      "return_std": 1.5589012757799154,
+      "model": "/workspace/vintix_go2/go1_multiexpert_loss_diag/models/go1_multiexpert_300_cont/go1_multiexpert_300_cont/0029_epoch"
     }
   ],
-  "no_improve_streak": 0
+  "no_improve_streak": 1
 }

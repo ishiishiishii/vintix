@@ -136,3 +136,13 @@ setsid nohup python -u vintix_go2/go1_multiexpert_loss_diag/eval_mass1_epochs.py
 - **図:** `figures/go1_multiexpert_mass1_completion_return_vs_epoch_incl25_mean_std.png`
 - **数値:** `results/extra_epochs_mass1_summary.json`
 - **プロセス未接触。**
+
+### 2026-12-15 14:20 UTC — #37 ep30 未改善・30→35 学習へ
+
+- **変化:** 25→30 学習完了（13:47）→ 質量1.0×評価完了（14:16）→ 直前点より未改善（12.5%→11.0%）で streak **1/2** → 30→35 学習開始。
+- **結果（10 seeds）:** ep25 **12.5%±7.9** / **3.39±1.65** → ep30 **11.0%±7.7** / **3.11±1.56**（ep15 は 89.5% / 19.22）。
+- **考察:** 崩壊後は 11–12% 台に張り付き、ep15 へは戻らない。次点で未改善なら頭打ち停止・採用 ep15（`pick_best`）。
+- **稼働:** 親 PID **1022245**、学習 `train_vintix.py`（30→35、`logs/train_cont_to_35.log`、W&B offline `wandb/offline-run-20261215_141603-l9hgn44f`）。ETA 目安 学習+質量1.0× ≈**16:35 UTC**。
+- **図:** `figures/go1_multiexpert_mass1_completion_return_vs_epoch_incl30_mean_std.png`
+- **数値:** `results/extra_epochs_mass1_summary.json`、`results/mass1_epochs_incl30_summary.json`
+- **プロセス未接触。**
