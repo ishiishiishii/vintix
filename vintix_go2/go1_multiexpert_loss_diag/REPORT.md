@@ -6,7 +6,7 @@ Notion: https://app.notion.com/p/36-10-Vintix-434d65e6123f819c8d95d4abd100acb9
 
 ## いまの結論
 
-action loss は 15 epoch までほぼ平坦（≈1.54–1.64）だが、**基準質量 1.0× の歩行は epoch 増で大きく改善**し、15 epoch で完走 **89.5%±1.8**・return **19.22±0.39**（10 seeds）。質量格子（`0014_epoch`・完了）の崖は **低側 0.25× / 高側 1.2×**。#31（5 epoch）と比べ高側だけ **1.1×→1.2×** に後退し、低側崖は同じ **0.25×**。質量 OOD は重い側に急落し、軽い側は 0.4× まで高完走だが return は 1.0× 付近が最大。
+action loss は 15 epoch までほぼ平坦（≈1.54–1.64）だが、基準質量 1.0× の歩行は **ep5→15 で改善**（完走 **89.5%±1.8** / return **19.22±0.39**）したあと、**ep20 で崩壊**（完走 **3.7%±6.7** / return **1.46±1.38**、10 seeds・#37）。追加 epoch は単調改善ではない。質量格子（`0014_epoch`・15ep）の崖は **低側 0.25× / 高側 1.2×**。
 
 ## 主な結果（質量 1.0×・10 env × 10 ep × 10 seeds）
 
@@ -15,11 +15,12 @@ action loss は 15 epoch までほぼ平坦（≈1.54–1.64）だが、**基準
 | 5 | `0004_epoch` | **39.4%±14.1** | **8.87±2.89** |
 | 10 | `0009_epoch` | **77.5%±4.6** | **16.38±0.91** |
 | 15 | `0014_epoch` | **89.5%±1.8** | **19.22±0.39** |
+| **20（#37）** | `0019_epoch` | **3.7%±6.7** | **1.46±1.38** |
 
 比較: 元 #31 の 5 epoch モデルは 14.2% / 4.08。Go1 のみ学習の同体 Vintix（#18）は 91.2% / 20.5。
 
-図: `figures/go1_mass1_completion_return_by_epoch.png`、`figures/train_action_loss_vs_step.png`  
-数値: `results/mass1_epochs_summary.json`、`results/loss_by_epoch.json`
+図: `figures/go1_multiexpert_mass1_completion_return_vs_epoch_incl20_mean_std.png`、`figures/train_action_loss_vs_step.png`  
+数値: `results/extra_epochs_mass1_summary.json`、`results/mass1_epochs_summary.json`
 
 ## 質量格子（0014・最終・2026-12-14 21:29 UTC）
 
@@ -48,17 +49,18 @@ action loss は 15 epoch までほぼ平坦（≈1.54–1.64）だが、**基準
 ## いま言えること
 
 - imitation loss の追加低下は小さいが、**基準体の完走・報酬は ep5→15 で明確に上がる**。
-- **追加 epoch は重い側の耐性も少し伸ばす**（高側崖 1.1×→1.2×）。軽い側の崖位置は動かない。
-- 軽い側は完走が高くても return は 1.0× 付近が最大（0.4× は完走 96% でも return ≈10.5）。完走だけでは OOD 品質を誤る。
-- 専門家行動衝突は loss 下限の説明として残るが、「5 epoch 未収束だけ」は基準体では不十分。
+- **ep15→20 では基準体が崩壊する**（89.5%→3.7%）。「もっと回せばよくなる」は少なくともこの区間では成り立たない。
+- 15 epoch までの追加学習は重い側の耐性を少し伸ばす（高側崖 1.1×→1.2×）。軽い側の崖位置は動かない。
+- 軽い側は完走が高くても return は 1.0× 付近が最大。完走だけでは OOD 品質を誤る。
 
 ## まだ言えないこと
 
+- ep25 で回復するか（#37・20→25 学習中。崩壊 ckpt からの継続のため楽観はしにくい）。
+- 崩壊の原因（過学習・数値・データ衝突のどれか）。
 - 元 #31 の 5 epoch と再学習 5 epoch（39%）の差の原因。
-- 15 より多い epoch で崖・基準体がさらに動くか（#37・未着手・判断待ち）。
 - 大きさ軸での同 ckpt 評価（本 Issue の範囲外）。
 
 ## 次
 
-- 追加 epoch（30/50 等）は [#37](https://github.com/ishiishiishii/vintix/issues/37)。実行は判断後。
-- 本 Issue（#36）の完了条件（loss 図＋質量1.0×＋質量格子）は満たした。
+- [#37](https://github.com/ishiishiishii/vintix/issues/37) の 20→25 完了→頭打ち判定（streak 2 なら停止・採用は現状 ep15）。
+- 本 Issue（#36）の完了条件（loss 図＋質量1.0×＋質量格子）は満たした。ep20 崩壊は #37 正本。

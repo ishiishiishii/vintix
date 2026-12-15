@@ -1,0 +1,58 @@
+{
+  "updated": "2026-12-15T10:22:00Z",
+  "axis": "mass",
+  "scale": 1.0,
+  "baselines": {
+    "original_#31_5epoch_mass1": {
+      "completion": 0.142,
+      "return": 4.08
+    },
+    "#18_go1_only_mass1": {
+      "completion": 0.912,
+      "return": 20.5
+    }
+  },
+  "rows": [
+    {
+      "epoch_ckpt": "0004_epoch",
+      "epoch_num": 5,
+      "n_seeds": 10,
+      "completion_mean": 0.394,
+      "completion_std": 0.14135848832745143,
+      "return_mean": 8.874987339999999,
+      "return_std": 2.8885600885456637,
+      "source": "extra_epochs_mass1_summary"
+    },
+    {
+      "epoch_ckpt": "0009_epoch",
+      "epoch_num": 10,
+      "n_seeds": 10,
+      "completion_mean": 0.775,
+      "completion_std": 0.04576510072581995,
+      "return_mean": 16.376407666,
+      "return_std": 0.912087993760772,
+      "source": "extra_epochs_mass1_summary"
+    },
+    {
+      "epoch_ckpt": "0014_epoch",
+      "epoch_num": 15,
+      "n_seeds": 10,
+      "completion_mean": 0.8950000000000001,
+      "completion_std": 0.018408935028645452,
+      "return_mean": 19.224745682,
+      "return_std": 0.38980852683104567,
+      "source": "extra_epochs_mass1_summary"
+    },
+    {
+      "epoch_ckpt": "0019_epoch",
+      "epoch_num": 20,
+      "n_seeds": 10,
+      "completion_mean": 0.037000000000000005,
+      "completion_std": 0.0673869423553258,
+      "return_mean": 1.4598091720000002,
+      "return_std": 1.3786480208521539,
+      "source": "extra_epochs_mass1_summary"
+    }
+  ],
+  "note": "ep20 from #37 continuation; collapse vs ep15"
+}
