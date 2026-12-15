@@ -1,4 +1,16 @@
 {
+  "stop_reason": "plateau_2_points",
+  "adopted": {
+    "n_epochs": 15,
+    "ckpt": "0014_epoch",
+    "n_seeds": 10,
+    "completion_mean": 0.8950000000000001,
+    "completion_std": 0.018408935028645452,
+    "return_mean": 19.224745682,
+    "return_std": 0.38980852683104567,
+    "model": "/workspace/vintix_go2/go1_multiexpert_loss_diag/models/go1_multiexpert_300_15epochs/go1_multiexpert_300_15epochs/0014_epoch",
+    "baseline": true
+  },
   "rows": [
     {
       "n_epochs": 5,
@@ -62,7 +74,18 @@
       "return_mean": 3.1128827449999994,
       "return_std": 1.5589012757799154,
       "model": "/workspace/vintix_go2/go1_multiexpert_loss_diag/models/go1_multiexpert_300_cont/go1_multiexpert_300_cont/0029_epoch"
+    },
+    {
+      "n_epochs": 35,
+      "ckpt": "0034_epoch",
+      "n_seeds": 10,
+      "completion_mean": 0.025,
+      "completion_std": 0.05869412236331677,
+      "return_mean": 1.201396628,
+      "return_std": 1.1950109122598105,
+      "model": "/workspace/vintix_go2/go1_multiexpert_loss_diag/models/go1_multiexpert_300_cont/go1_multiexpert_300_cont/0034_epoch"
     }
   ],
-  "no_improve_streak": 1
+  "plateau_rule": "no completion improvement for 2 consecutive +5-epoch evals",
+  "max_epochs": 50
 }
