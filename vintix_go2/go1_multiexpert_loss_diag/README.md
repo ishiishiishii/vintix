@@ -31,7 +31,7 @@ Notion: https://app.notion.com/p/36-10-Vintix-434d65e6123f819c8d95d4abd100acb9
 
 → **追加 epoch だけでは imitation loss はほとんど下がらない**（衝突による下限の可能性は残る）。
 
-### 質量 1.0× 評価（完了・一次ソース `results/epoch05|10|15/`＋#37 ep20）
+### 質量 1.0× 評価（完了・一次ソース `results/epoch05|10|15/`＋#37 ep20/25）
 
 | 学習 epoch | 完走率 mean±std | return mean±std |
 |-----------:|----------------:|----------------:|
@@ -39,18 +39,19 @@ Notion: https://app.notion.com/p/36-10-Vintix-434d65e6123f819c8d95d4abd100acb9
 | 10 | **77.5%±4.3** | **16.38±0.87** |
 | 15 | **89.5%±1.7** | **19.22±0.37** |
 | **20（#37）** | **3.7%±6.7** | **1.46±1.38** |
+| **25（#37）** | **12.5%±7.9** | **3.39±1.65** |
 
 - 比較: 元 #31 @5ep = 14.2% / 4.08。Go1-only Vintix（#18）= 91.2% / 20.5。
-- 図: `figures/go1_multiexpert_mass1_completion_return_vs_epoch_incl20_mean_std.png`
-- 数値: `results/extra_epochs_mass1_summary.json`、`results/mass1_epochs_incl20_summary.json`
-- **読み:** ep5→15 は改善するが、**ep20 で基準体が崩壊**（完走 89.5%→3.7%）。追加 epoch は単調改善ではない。
+- 図: `figures/go1_multiexpert_mass1_completion_return_vs_epoch_incl25_mean_std.png`
+- 数値: `results/extra_epochs_mass1_summary.json`、`results/mass1_epochs_incl25_summary.json`
+- **読み:** ep5→15 は改善、**ep20 で崩壊**、ep25 は ep20 より僅かに戻るが ep15 には遠く及ばない。直前点比較では「改善」扱いとなり streak がリセットされた。
 
 ## 方針（残り）
 
 1. ~~15 epoch 再学習 + loss 図化~~（済）
 2. ~~epoch 5 / 10 / 15 の質量 1.0× 評価（完走＋報酬）~~（済）
 3. ~~`0014_epoch` 質量格子~~（済 2026-12-14 21:29 UTC）。崖 **lo=0.25 / hi=1.2**。最終図 `figures/go1_multiexpert_mass_grid_0014_completion_return_mean_std.png`
-4. **追加 epoch（実行中・#37）:** 15→20 完了（崩壊）。20→25 学習中。完走が連続 2 点で改善しなければ頭打ち（いま streak=1/2）。採用 ckpt は評価点の最良完走（現状は 15ep=`0014`）。頭打ち後に質量格子＋動画。
+4. **追加 epoch（実行中・#37）:** 15→20 崩壊、20→25 は僅かな回復（12.5%）で streak=0。**25→30 学習中**。採用 ckpt は評価点の最良完走（現状は 15ep=`0014`）。頭打ち後に質量格子＋動画。
 
 ## 実行
 
@@ -123,5 +124,15 @@ setsid nohup python -u vintix_go2/go1_multiexpert_loss_diag/eval_mass1_epochs.py
 - **考察:** 追加 epoch は単調改善ではない。最良は現状 ep15。スクリプトは崩壊 ckpt（`0019`）から継続学習する設計のため、25 でも回復しない可能性が高い（未確認）。頭打ち後の採用は `pick_best` で ep15。
 - **稼働:** 親 PID **1022245**、学習 PID **1036221**（20→25、ckpt まで `0021_epoch`）。ETA 目安 学習完了 ≈11:30 UTC・評価込み ≈11:50 UTC。
 - **図:** `figures/go1_multiexpert_mass1_completion_return_vs_epoch_incl20_mean_std.png`
+- **数値:** `results/extra_epochs_mass1_summary.json`
+- **プロセス未接触。**
+
+### 2026-12-15 12:00 UTC — #37 ep25 僅かな回復・25→30 学習へ
+
+- **変化:** 20→25 学習完了（11:22）→ 質量1.0×評価完了（11:55）→ 直前点より改善（3.7%→12.5%）で streak **0** → 25→30 学習開始。
+- **結果（10 seeds）:** ep20 **3.7%±6.7** / **1.46±1.38** → ep25 **12.5%±7.9** / **3.39±1.65**（ep15 は 89.5% / 19.22）。
+- **考察:** 崩壊後のわずかな戻りを「改善」と数えると頭打ち判定が延びる。最良は依然 ep15。ep30 でも ep15 に戻るかは未確認。
+- **稼働:** 親 PID **1022245**、学習 `train_vintix.py`（25→30、`logs/train_cont_to_30.log`、W&B offline `wandb/offline-run-20261215_115518-qd61akv2`）。ETA 目安 学習+質量1.0× ≈**14:20 UTC**。
+- **図:** `figures/go1_multiexpert_mass1_completion_return_vs_epoch_incl25_mean_std.png`
 - **数値:** `results/extra_epochs_mass1_summary.json`
 - **プロセス未接触。**
