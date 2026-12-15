@@ -89,3 +89,11 @@ nohup bash vintix_go2/ppo_term_orient/run_term_sweep_go1.sh \
 - 本 tick 時点: iter ≈490/1399、reward≈11.7、ep_len≈980
 - ETA 概算: B 残り ≈2.7 h + C ≈3 h → 合計 ≈2026-12-15 12:53 UTC
 - 本線 θ=25° デフォルト採用は引き続き判断待ち
+
+### 2026-12-15 16:36 UTC — #37 完了後に ANYmal-B/C 再再開
+
+- #37 頭打ち完了で GPU が空いたため、`TERM25_PAUSED_FOR_USER_TASKS` を外し `RESUME_TERM25_AFTER_TASKS.sh` を再実行
+- 再開: `anymalb-walking-cmdpm1-term25`（既存ログから resume、親 PID **1081198** / train PID **1081216**）
+- 前回停止付近: `model_499.pt`・iter ≈536/1399
+- ETA 概算: B 残り ≈2.5–3 h + C ≈3 h → 合計 ≈**2026-12-15 22:00 UTC**
+- 本線 θ=25° デフォルト採用は引き続き判断待ち

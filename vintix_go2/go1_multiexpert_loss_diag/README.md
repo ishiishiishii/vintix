@@ -146,3 +146,13 @@ setsid nohup python -u vintix_go2/go1_multiexpert_loss_diag/eval_mass1_epochs.py
 - **図:** `figures/go1_multiexpert_mass1_completion_return_vs_epoch_incl30_mean_std.png`
 - **数値:** `results/extra_epochs_mass1_summary.json`、`results/mass1_epochs_incl30_summary.json`
 - **プロセス未接触。**
+
+### 2026-12-15 16:36 UTC — #37 頭打ち完了（採用 ep15）・#35 ANYmal 再開
+
+- **変化:** 30→35 学習完了（16:06）→ 質量1.0×評価完了（16:23）→ 直前点より未改善（11.0%→2.5%）で streak **2/2** → `plateau_2_points` 停止。
+- **結果（10 seeds）:** ep30 **11.0%±7.7** / **3.11±1.56** → ep35 **2.5%±5.9** / **1.20±1.20**（ep15 は **89.5%** / **19.22**）。
+- **採用:** `pick_best`＝**ep15 / `0014_epoch`**（完走 89.5% / return 19.22）。
+- **考察:** 追加 epoch（15超）は基準体を回復させない。崩壊後の継続学習では 2.5–12.5% 帯に留まる。
+- **図:** `figures/go1_multiexpert_mass1_completion_return_vs_epoch_final_mean_std.png`
+- **数値:** `results/extra_epochs_mass1_summary.json`、`logs/EXTRA_EPOCHS_PLATEAU_DONE`
+- **次:** #37 close。GPU 空きで #35 ANYmal-B/C term25 を `RESUME_TERM25_AFTER_TASKS.sh` 再開（親 PID **1081198**）。
