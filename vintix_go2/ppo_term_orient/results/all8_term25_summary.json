@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T19:40:05",
+  "updated": "2026-12-15T21:12:28",
   "success_rule": "ep_len>=900.0 and mean_reward>=8.0",
   "rows": [
     {
@@ -187,10 +187,10 @@
       "condition": "term25",
       "term_deg": 25,
       "exists": true,
-      "step": null,
-      "mean_reward": null,
-      "mean_ep_len": null,
-      "success": false,
+      "step": 999,
+      "mean_reward": 11.749102592468262,
+      "mean_ep_len": 993.2000122070312,
+      "success": true,
       "source": "tb_near_999",
       "exp": "anymalc-walking-cmdpm1-term25"
     }
