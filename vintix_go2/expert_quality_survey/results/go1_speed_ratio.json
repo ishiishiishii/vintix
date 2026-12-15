@@ -1,0 +1,18 @@
+{
+  "robot": "go1",
+  "model_path": "/workspace/Genesis/logs/go1-walking/model_2000.pt",
+  "checked_at_utc": "2026-12-15T21:29:44Z",
+  "num_envs": 10,
+  "rollout_steps": 1000,
+  "cmd_vx": 0.5,
+  "completion_rate": 1.0,
+  "mean_episode_length": 1000.0,
+  "mean_return": 22.54598078683736,
+  "mean_forward_vx": 0.49158257246017456,
+  "vx_tracking_rmse": 0.04204849526286125,
+  "speed_ratio_vs_cmd": 0.9831651449203491,
+  "pass_completion": true,
+  "pass_speed": true,
+  "video": null,
+  "note": "Judge by completion + speed tracking; return is reference only."
+}

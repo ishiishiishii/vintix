@@ -19,18 +19,21 @@ Notion: https://app.notion.com/p/PPO-42ad65e6123f81008f0dec2b9f964c76
 出典: `robot_body_scale_zeroshot/results/{go2,a1,minicheetah}/expert/mass/s1p000_seed*`、
 `go1_body_scale_zeroshot/results/expert/mass/s1p000_seed*`（`*_episodes.csv` + `point.json`）。
 指令は各学習 cfg の単一点 **0.5 m/s**（`lin_vel_x_range=[0.5,0.5]`）。
-体スケール episodes CSV に前進速度列は無い → **指令比は未算出**（`eval_expert_quality.py` 短評価待ち）。
+体スケール episodes CSV に前進速度列は無い → 指令比は `eval_expert_quality.py`（Go1/Go2）と実験ディレクトリ側ラッパ（A1/MC）で短評価。
 
-### 完走・報酬（再集計 2026-12-15）
+### 完走・報酬・指令比（更新 2026-12-16）
 
-| 機体 | ckpt | 指令vx | 完走率 | 平均報酬/ep | 文献・公開デモ帯（要約） | 指令比 |
-|---|---|---:|---:|---:|---|---:|
-| Go1 | `Genesis/logs/go1-walking/model_2000.pt` | 0.5 | **99.9%**±0.3 | **22.48**±0.06 | 本線巡航 0.5。カタログ最大は別物 | 未測 |
-| Go2 | `Genesis/logs/go2-walking/model_300.pt` | 0.5 | **100%** | **21.33** | 公式 vmax 2.5–3.7。RL cfg ±1 系。巡航 0.5 は本線比較用 | 未測 |
-| A1 | `Genesis/logs/a1-walking/model_350.pt` | 0.5 | **100%** | **20.86** | Fu et al. walk≈0.375 / trot≈0.9。0.5 は walk–trot あいだ | 未測 |
-| Mini Cheetah | `Genesis/logs/minicheetah-walking/model_2990.pt` | 0.5 | **98.8%**±1.3 | **20.80**±0.28 | 本線と同点 0.5（比較用） | 未測 |
+| 機体 | ckpt | 指令vx | 完走率 | 平均報酬/ep | 実測vx | 指令比 | 80%線 |
+|---|---|---:|---:|---:|---:|---:|---|
+| Go1 | `model_2000.pt` | 0.5 | **100%** | **22.55** | **0.492** | **98.3%** | 合格 |
+| Go2 | `model_300.pt` | 0.5 | **100%** | **21.36** | **0.487** | **97.5%** | 合格 |
+| A1 | `model_350.pt` | 0.5 | **100%** | **20.86** | **0.486** | **97.1%** | 合格 |
+| Mini Cheetah | `model_2990.pt` | 0.5 | **100%** | **21.06** | **0.486** | **97.2%** | 合格 |
 
-判定メモ（完走のみ）: 4 機とも合格線 **完走 ≥95%** を満たす。指令比 ≥80% はまだ言えない。
+判定メモ:
+- 既存4機はすべて完走 ≥95% かつ指令比 ≥80% を満たす（短評価: num_envs=10・1000 step・cmd=0.5）。
+- JSON: `results/{go1,go2,a1,minicheetah}_speed_ratio.json`。A1/MC は実験ディレクトリ側ラッパ `eval_speed_ratio_a1_mc.py`（共通 `eval_expert_quality.py` の map は未変更）。
+- 体スケール由来の完走・報酬（10 seed）は別計測。上表の完走・報酬は短評価 1 回の参考値。体スケール側は Go1 **99.9%**±0.3 / MC **98.8%**±1.3 など。
 
 ### 補助（学習末の追従報酬・m/s ではない）
 TensorBoard `Episode/rew_tracking_lin_vel` 最終値（学習ログ。評価の指令比とは別指標）:
@@ -46,13 +49,14 @@ TensorBoard `Episode/rew_tracking_lin_vel` 最終値（学習ログ。評価の�
 
 参考（速度列がある別表）: Go1 質量 1.0× の **Vintix** 前進 ≈0.40 m/s（`go1_body_scale_zeroshot/figures/summary_table_20261104.md`）。Expert の同定義 m/s は未再集計。
 
-### GPU 短評価の予定コマンド（起動は GPU 空き後・本 tick ではしない）
+### GPU 短評価コマンド（実施済み / 実施中）
 ```bash
-# 例: Go1（他機も --robot / --model を差し替え）
-python vintix_go2/robot_eval_expansion/eval_expert_quality.py \
-  --robot go1 --model Genesis/logs/go1-walking/model_2000.pt --cmd_vx 0.5
+# Go1 / Go2（共通スクリプト）— 完了
+bash vintix_go2/expert_quality_survey/run_existing4_speed_ratio.sh
+
+# A1 / Mini Cheetah（実験ディレクトリ側ラッパ・共通 map は未変更）— 完了
+bash vintix_go2/expert_quality_survey/run_a1_mc_speed_ratio.sh
 ```
-同様に go2/`model_300.pt`、a1/`model_350.pt`、minicheetah/`model_2990.pt`。
 
 ## 論文・公式の期待速度（机上・2026-12-02）
 出典の正本: `vintix_go2/robot_eval_expansion/PARAMETER_DESIGN.md`（2026-11-24 再監査）。
@@ -69,13 +73,13 @@ python vintix_go2/robot_eval_expansion/eval_expert_quality.py \
 
 解釈メモ:
 - 「期待性能に達しているか」は **カタログ vmax との比**ではなく、**(a) 自前合格線（完走≥95%・指令比≥80%）** と **(b) 採用した単一点指令がその機体の文献帯に入っているか** の二段で書く。
-- 既存4機は (b) として 0.5 m/s 巡航は本線・比較用として妥当。足りないのは (a) の指令比実測。
+- 既存4機は (a)(b) とも満たす（指令比 97.1–98.3%）。
 - B1 だけ (a) で現行 80% 線を下回る（60.4%）。文献の 0.5–0.6 巡航帯にも届いていない。
 
 ## 注意（一次読み）
 - B1 mid05 は完走 100% だが指令比 ≈60%（#16 の現行 80% 線では不合格寄り）。当時の採用は閾値 60% 時代。扱いを判断待ち。
 - Laikago は Unitree URDF 採用本だけが完走 100%。Y-up 系は全滅（#23 later）。
-- 既存 4 機の完走と文献期待速度は埋まった。指令比は短評価待ち。
+- 既存4機の指令比短評価は完了（すべて ≥97%）。
 
 ## 拡充機・採用 ckpt の動画リスト（机上・ユーザー確認用）
 
@@ -90,9 +94,7 @@ python vintix_go2/robot_eval_expansion/eval_expert_quality.py \
 | Laikago | `laikago_unitree_walk_model300.mp4` | Unitree URDF 本のみ。他 URDF 系は参考 |
 
 ## 次
-- **進行中（2026-12-15 21:28 UTC）:** GPU 空き後に Go1 / Go2 の短評価を起動（`run_existing4_speed_ratio.sh`、PID 系）。出力: `results/go1_speed_ratio.json` / `go2_speed_ratio.json`
-- **A1 / Mini Cheetah は未起動:**
-  - `eval_expert_quality.py` の robot map に `a1` / `minicheetah` が無い（共通コードは触らない方針 → 実験ディレクトリ側ラッパが必要）
-  - 下書きの ckpt パス `a1-walking/model_350.pt`・`minicheetah-walking/model_2990.pt` はディスク上に無い（現状の最大はそれぞれ `model_90.pt` / `model_990.pt`）。完走率の出典パスを再確認してから測る
+- **完了（2026-12-15 21:30–23:42 UTC）:** 既存4機の指令比短評価。Go1 **98.3%** / Go2 **97.5%** / A1 **97.1%** / Mini Cheetah **97.2%**（いずれも完走 100%、合格線超え）
 - B1 を 80% 線で不合格と書くか、採用経緯（当時 60%）を注記するかは判断待ち（`needs-decision`）
 - 上の動画リストをユーザーが確認したら、見た目メモを本下書きと Notion に追記
+- 見た目合否以外の計測パートは、既存4機＋拡充機の数値表まで揃った

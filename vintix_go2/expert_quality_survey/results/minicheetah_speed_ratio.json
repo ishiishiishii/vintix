@@ -1,0 +1,18 @@
+{
+  "robot": "minicheetah",
+  "model_path": "/workspace/Genesis/logs/minicheetah-walking/model_2990.pt",
+  "checked_at_utc": "2026-12-15T23:42:26Z",
+  "num_envs": 10,
+  "rollout_steps": 1000,
+  "cmd_vx": 0.5,
+  "completion_rate": 1.0,
+  "mean_episode_length": 1000.0,
+  "mean_return": 21.061226122661928,
+  "mean_forward_vx": 0.4861975610256195,
+  "vx_tracking_rmse": 0.052231285721063614,
+  "speed_ratio_vs_cmd": 0.972395122051239,
+  "pass_completion": true,
+  "pass_speed": true,
+  "video": null,
+  "note": "Judge by completion + speed tracking; return is reference only. Wrapper for a1/minicheetah (#32)."
+}
