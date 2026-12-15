@@ -77,7 +77,19 @@ python vintix_go2/robot_eval_expansion/eval_expert_quality.py \
 - Laikago は Unitree URDF 採用本だけが完走 100%。Y-up 系は全滅（#23 later）。
 - 既存 4 機の完走と文献期待速度は埋まった。指令比は短評価待ち。
 
+## 拡充機・採用 ckpt の動画リスト（机上・ユーザー確認用）
+
+パスはすべて `vintix_go2/robot_eval_expansion/figures/videos/` 配下。見た目の合否はユーザー判断（エージェントは断定しない）。
+
+| 機体 | 採用動画 | 見る観点（短く） |
+|------|----------|------------------|
+| Aliengo | `aliengo_walk_model300.mp4` | 直進・転倒なし |
+| ANYmal-B | `anymalb_kp40_walk_model300.mp4` | kp40 本。体スケール用 `anymalb_body_*` は別 |
+| B1 | `b1_mid05_walk_model300.mp4` | 完走は良いが遅い可能性（指令比≈60%） |
+| Spot | `spot_mid07_walk_model300.mp4` | Med 寄り巡航 |
+| Laikago | `laikago_unitree_walk_model300.mp4` | Unitree URDF 本のみ。他 URDF 系は参考 |
+
 ## 次
-- **GPU 空き後**（いま #35 ANYmal-B/C term25 学習中）に既存 4 機の短評価（`eval_expert_quality.py`）→ 指令比を埋める
+- **GPU 空き後**（いま #37 追加 epoch 学習が占有。#35 ANYmal-B/C は再停止）に既存 4 機の短評価（`eval_expert_quality.py`）→ 指令比を埋める
 - B1 を 80% 線で不合格と書くか、採用経緯（当時 60%）を注記するかは判断待ち（`needs-decision`）
-- 見た目判断が難しい拡充機動画のユーザー提示リストは、指令比表のあとに作る
+- 上の動画リストをユーザーが確認したら、見た目メモを本下書きと Notion に追記

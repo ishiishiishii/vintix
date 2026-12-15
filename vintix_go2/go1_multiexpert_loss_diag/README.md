@@ -49,7 +49,7 @@ Notion: https://app.notion.com/p/36-10-Vintix-434d65e6123f819c8d95d4abd100acb9
 1. ~~15 epoch 再学習 + loss 図化~~（済）
 2. ~~epoch 5 / 10 / 15 の質量 1.0× 評価（完走＋報酬）~~（済）
 3. ~~`0014_epoch` 質量格子~~（済 2026-12-14 21:29 UTC）。崖 **lo=0.25 / hi=1.2**。最終図 `figures/go1_multiexpert_mass_grid_0014_completion_return_mean_std.png`
-4. ユーザーメモ（未着手）: 15 より多い epoch → 頭打ち見極め → その ckpt で質量格子（[#37](https://github.com/ishiishiishii/vintix/issues/37)）
+4. **追加 epoch（実行中）:** `0014_epoch` から再開し 5 epoch 刻みで学習→質量 1.0× 評価。完走率が連続 2 点で改善しなければ頭打ち。上限 50 epoch。スクリプト: `run_extra_epochs_until_plateau.py`（[#37](https://github.com/ishiishiishii/vintix/issues/37)）。頭打ち ckpt で質量格子＋動画（1.0 / 崩れ始め / 崖 / 0.5×）。結果は Notion #36 と #37 の両ページへ。
 
 ## 実行
 
@@ -106,3 +106,11 @@ setsid nohup python -u vintix_go2/go1_multiexpert_loss_diag/eval_mass1_epochs.py
 - **図:** `figures/go1_multiexpert_mass_grid_0014_completion_return_mean_std.png`
 - **数値:** `results/mass_grid_0014_summary.json`
 - **次:** 追加 epoch は #37（判断待ち・起動なし）。
+
+### 2026-12-15 07:25 UTC — #37 追加 epoch 起動を監視（15→20）
+
+- **変化:** ユーザー合意で #37 着手。#35 ANYmal-B term25 を再停止（`TERM25_PAUSED_FOR_USER_TASKS`、再開先 `anymalb anymalc`）。
+- **稼働:** `run_extra_epochs_until_plateau.py` PID **1022245** → `train_vintix.py` PID **1022265**（15→20、≈7.2 it/s、≈21%）。
+- **設定:** 5 epoch 刻み・質量 1.0× 評価・完走が連続 2 点で改善しなければ頭打ち・上限 50。W&B offline: `wandb/offline-run-20261215_072117-elkclbpi`。
+- **見積もり:** 15→20 学習 ≈1.9 h + 質量1.0×評価 ≈50 m → 初回サイクル完了目安 **≈10:10–10:30 UTC**。頭打ちまで続く可能性あり。
+- **結果は未出。** 本 tick は監視＋記録のみ（プロセス未接触）。
