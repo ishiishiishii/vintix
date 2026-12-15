@@ -17,18 +17,42 @@ Notion: https://app.notion.com/p/PPO-42ad65e6123f81008f0dec2b9f964c76
 
 ## 既存 4 機（体スケール評価の Expert・質量 1.0×・10 seed）
 出典: `robot_body_scale_zeroshot/results/{go2,a1,minicheetah}/expert/mass/s1p000_seed*`、
-`go1_body_scale_zeroshot/results/expert/mass/s1p000_seed*`（episodes CSV）。
-指令は各 `Genesis/logs/<robot>-walking/cfgs.pkl` の `lin_vel_x_range=[0.5,0.5]`。
-実測前進速度はこの CSV に無い（指令比は未算出）。
+`go1_body_scale_zeroshot/results/expert/mass/s1p000_seed*`（`*_episodes.csv` + `point.json`）。
+指令は各学習 cfg の単一点 **0.5 m/s**（`lin_vel_x_range=[0.5,0.5]`）。
+体スケール episodes CSV に前進速度列は無い → **指令比は未算出**（`eval_expert_quality.py` 短評価待ち）。
 
-| 機体 | ckpt | 指令vx | 完走率（frac） | 平均報酬/ep | 備考 |
-|---|---|---:|---:|---:|---|
-| Go1 | `Genesis/logs/go1-walking/model_2000.pt` | 0.5 | **99.9%**±0.3 | 22.48 | 体スケール本線の Expert。#31 比較 PPO は model_300 側 |
-| Go2 | `Genesis/logs/go2-walking/model_300.pt` | 0.5 | **100%** | 21.33 | 完走は合格線以上。指令比は要短評価 |
-| A1 | `Genesis/logs/a1-walking/model_350.pt` | 0.5 | **100%** | 20.86 | 同上 |
-| Mini Cheetah | `Genesis/logs/minicheetah-walking/model_2990.pt` | 0.5 | **98.8%**±1.3 | 20.80 | 完走は ≥95%。指令比は要短評価 |
+### 完走・報酬（再集計 2026-12-15）
 
-参考（速度列がある別表）: Go1 質量 1.0× の Vintix 前進 ≈0.40 m/s（`go1_body_scale_zeroshot/figures/summary_table_20261104.md`）。Expert の同定義 m/s は未再集計。
+| 機体 | ckpt | 指令vx | 完走率 | 平均報酬/ep | 文献・公開デモ帯（要約） | 指令比 |
+|---|---|---:|---:|---:|---|---:|
+| Go1 | `Genesis/logs/go1-walking/model_2000.pt` | 0.5 | **99.9%**±0.3 | **22.48**±0.06 | 本線巡航 0.5。カタログ最大は別物 | 未測 |
+| Go2 | `Genesis/logs/go2-walking/model_300.pt` | 0.5 | **100%** | **21.33** | 公式 vmax 2.5–3.7。RL cfg ±1 系。巡航 0.5 は本線比較用 | 未測 |
+| A1 | `Genesis/logs/a1-walking/model_350.pt` | 0.5 | **100%** | **20.86** | Fu et al. walk≈0.375 / trot≈0.9。0.5 は walk–trot あいだ | 未測 |
+| Mini Cheetah | `Genesis/logs/minicheetah-walking/model_2990.pt` | 0.5 | **98.8%**±1.3 | **20.80**±0.28 | 本線と同点 0.5（比較用） | 未測 |
+
+判定メモ（完走のみ）: 4 機とも合格線 **完走 ≥95%** を満たす。指令比 ≥80% はまだ言えない。
+
+### 補助（学習末の追従報酬・m/s ではない）
+TensorBoard `Episode/rew_tracking_lin_vel` 最終値（学習ログ。評価の指令比とは別指標）:
+
+| 機体 | step | rew_tracking_lin_vel |
+|---|---:|---:|
+| Go1 | 2000 | 0.991 |
+| Go2 | 1000 | 0.988 |
+| A1 | 353 | 0.990 |
+| Mini Cheetah | 2990 | 0.987 |
+
+学習中は指令追従報酬が高いが、**Expert 品質の合格線は評価時の平均前進速度／指令**で見る（拡充機と同じ `eval_expert_quality.py`）。
+
+参考（速度列がある別表）: Go1 質量 1.0× の **Vintix** 前進 ≈0.40 m/s（`go1_body_scale_zeroshot/figures/summary_table_20261104.md`）。Expert の同定義 m/s は未再集計。
+
+### GPU 短評価の予定コマンド（起動は GPU 空き後・本 tick ではしない）
+```bash
+# 例: Go1（他機も --robot / --model を差し替え）
+python vintix_go2/robot_eval_expansion/eval_expert_quality.py \
+  --robot go1 --model Genesis/logs/go1-walking/model_2000.pt --cmd_vx 0.5
+```
+同様に go2/`model_300.pt`、a1/`model_350.pt`、minicheetah/`model_2990.pt`。
 
 ## 論文・公式の期待速度（机上・2026-12-02）
 出典の正本: `vintix_go2/robot_eval_expansion/PARAMETER_DESIGN.md`（2026-11-24 再監査）。
@@ -54,5 +78,6 @@ Notion: https://app.notion.com/p/PPO-42ad65e6123f81008f0dec2b9f964c76
 - 既存 4 機の完走と文献期待速度は埋まった。指令比は短評価待ち。
 
 ## 次
-- GPU 区切りで既存 4 機の短評価（`expert_quality` と同プロトコル）→ 指令比を埋める
+- **GPU 空き後**（いま #35 ANYmal-B/C term25 学習中）に既存 4 機の短評価（`eval_expert_quality.py`）→ 指令比を埋める
 - B1 を 80% 線で不合格と書くか、採用経緯（当時 60%）を注記するかは判断待ち（`needs-decision`）
+- 見た目判断が難しい拡充機動画のユーザー提示リストは、指令比表のあとに作る

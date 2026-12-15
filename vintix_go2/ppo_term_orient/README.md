@@ -82,3 +82,10 @@ nohup bash vintix_go2/ppo_term_orient/run_term_sweep_go1.sh \
 - 数値: `results/all8_term25_summary.json`
 - **未完了:** ANYmal-B は iter≈448 でユーザー指示により一時停止（`TERM25_PAUSED_FOR_USER_TASKS`）。ANYmal-C は未着手。再開は `RESUME_TERM25_AFTER_TASKS.sh`。
 - **読み:** もともと ±1 で成功していた3機では 25° に緩めても報酬・長さは維持〜微増。本線デフォルト変更の副作用懸念は、完了分では出ていない。
+
+### 2026-12-15 — ANYmal-B term25 再開を監視（未接触）
+
+- 06:53 UTC: `anymalb anymalc` 再武装。`model_399.pt` から再開（PID **1017872**）
+- 本 tick 時点: iter ≈490/1399、reward≈11.7、ep_len≈980
+- ETA 概算: B 残り ≈2.7 h + C ≈3 h → 合計 ≈2026-12-15 12:53 UTC
+- 本線 θ=25° デフォルト採用は引き続き判断待ち
