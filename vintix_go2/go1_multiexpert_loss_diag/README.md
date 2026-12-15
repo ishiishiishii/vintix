@@ -47,9 +47,8 @@ Notion: https://app.notion.com/p/36-10-Vintix-434d65e6123f819c8d95d4abd100acb9
 ## 方針（残り）
 
 1. ~~15 epoch 再学習 + loss 図化~~（済）
-2. ~~epoch 5 / 10 / 15 の質量 1.0× 評価（完走＋報酬）~~（済・一次集計完了）
-3. **進行中:** `0014_epoch` の質量格子（1.0→重い側→軽い側、early-stop）。スクリプト `eval_mass_grid_0014.py`
-   - 高側崖 **1.2×**。低側は 0.55–0.9× で完走 93–99%（崖なし）。0.5× 実行中 → 0.4 / 0.25 予定。
+2. ~~epoch 5 / 10 / 15 の質量 1.0× 評価（完走＋報酬）~~（済）
+3. ~~`0014_epoch` 質量格子~~（済 2026-12-14 21:29 UTC）。崖 **lo=0.25 / hi=1.2**。最終図 `figures/go1_multiexpert_mass_grid_0014_completion_return_mean_std.png`
 4. ユーザーメモ（未着手）: 15 より多い epoch → 頭打ち見極め → その ckpt で質量格子（[#37](https://github.com/ishiishiishii/vintix/issues/37)）
 
 ## 実行
@@ -98,3 +97,12 @@ setsid nohup python -u vintix_go2/go1_multiexpert_loss_diag/eval_mass1_epochs.py
 - **図:** `figures/go1_multiexpert_mass_grid_0014_partial_completion_return_mean_std.png`
 - **数値:** `results/mass_grid_0014_partial_summary.json`
 - **自律探索:** #37 に文献メモ（loss ではなく歩行指標で ckpt 選定）を追記。起動はしない。
+
+### 2026-12-15 06:40 UTC — 質量格子最終（崖 0.25–1.2）
+
+- **完了:** `EVAL_MASS_GRID_0014_DONE`（2026-12-14 21:29）。done **120** / skipped **90** / total 210。
+- **最終（10 seeds）:** 低側崖 **0.25×（0%）**、0.4× 完走 **95.9%** / return **10.45**、1.0× **89.5%** / **19.22**、高側崖 **1.2×（0%）**。
+- **#31 比較:** 低側崖は同じ 0.25×。高側だけ 1.1×→1.2×。軽い側は完走が高くても return は 1.0× 付近最大。
+- **図:** `figures/go1_multiexpert_mass_grid_0014_completion_return_mean_std.png`
+- **数値:** `results/mass_grid_0014_summary.json`
+- **次:** 追加 epoch は #37（判断待ち・起動なし）。
