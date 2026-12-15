@@ -90,6 +90,9 @@ python vintix_go2/robot_eval_expansion/eval_expert_quality.py \
 | Laikago | `laikago_unitree_walk_model300.mp4` | Unitree URDF 本のみ。他 URDF 系は参考 |
 
 ## 次
-- **GPU 空き後**（いま #37 追加 epoch 学習が占有。#35 ANYmal-B/C は再停止）に既存 4 機の短評価（`eval_expert_quality.py`）→ 指令比を埋める
+- **進行中（2026-12-15 21:28 UTC）:** GPU 空き後に Go1 / Go2 の短評価を起動（`run_existing4_speed_ratio.sh`、PID 系）。出力: `results/go1_speed_ratio.json` / `go2_speed_ratio.json`
+- **A1 / Mini Cheetah は未起動:**
+  - `eval_expert_quality.py` の robot map に `a1` / `minicheetah` が無い（共通コードは触らない方針 → 実験ディレクトリ側ラッパが必要）
+  - 下書きの ckpt パス `a1-walking/model_350.pt`・`minicheetah-walking/model_2990.pt` はディスク上に無い（現状の最大はそれぞれ `model_90.pt` / `model_990.pt`）。完走率の出典パスを再確認してから測る
 - B1 を 80% 線で不合格と書くか、採用経緯（当時 60%）を注記するかは判断待ち（`needs-decision`）
 - 上の動画リストをユーザーが確認したら、見た目メモを本下書きと Notion に追記
