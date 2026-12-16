@@ -50,7 +50,7 @@ setsid nohup python -u vintix_go2/dr_narrow_morph_vec_ablation/run_pipeline.py \
 
 95 点（質量 45＋大きさ 50）。1 本は 10 env × 10 ep。  
 **`MAX_PARALLEL=1` 必須**（並列 4 だと GPU 競合で 1 本 ≈59 分。2026-12-16 実測）。  
-直列の実測は 1 本 ≈**17 分**（当初の 6–8 分見積もりは甘い）。残り 60 点なら約 **17 時間**（ETA ≈2026-12-17 10:43 UTC）。完了済み点は再開時にスキップされる。
+直列の実測は 1 本 ≈**17 分**（当初の 6–8 分見積もりは甘い）。残り 50 点なら約 **14 時間**（ETA ≈2026-12-17 10:55 UTC）。完了済み点は再開時にスキップされる。
 
 ## 文献調査（実装前）
 
@@ -66,10 +66,16 @@ setsid nohup python -u vintix_go2/dr_narrow_morph_vec_ablation/run_pipeline.py \
 ## 状態
 
 - [x] 設計・文献・スクリプト
-- [ ] 評価（`MAX_PARALLEL=1`・**35/95**・親 PID **1214853**。1 本 ≈17 分）
-- [ ] 集計・図・Notion / Issue 追記（`scripts/summarize_ablation.py`・質量 1.15× 三条件＋1.25× true まで部分確定）
+- [ ] 評価（`MAX_PARALLEL=1`・**45/95**・親 PID **1214853**。質量軸完了・大きさ軸実行中。1 本 ≈17 分）
+- [ ] 集計・図・Notion / Issue 追記（質量軸は確定・`figures/go1_mass_ablation_completion_return_mean_std.png`）
 
 ## 実行ログ
+
+### 2026-12-16（tick 20261216_204423）— 質量軸完了: 1.25× で zero/mismatch が崖を跨ぐ（45/95）
+
+- **分かったこと:** 質量 1.0 / 1.15 / 1.25× の `true`/`zero`/`mismatch` が各 5 seed で確定（質量軸 45/45）。1.25× では `true` 完走 **0%**/return **4.04** に対し、`zero` 完走 **100%**/return **9.08**、`mismatch` 完走 **93.2%±0.8**/return **8.05±0.08**。真の形態ベクトルを渡すと崖で全滅するが、学習平均（zero）や「1.0× と告知」（mismatch）なら同じ物理でも歩ける。仮説1（zero で崩壊）は棄却。仮説2（質量告知が崖に効く）は「真の告知が害」方向で支持。
+- **実行内容:** `scripts/summarize_ablation.py` 再集計。`scripts/make_mass_figure.py` で質量図を作成。稼働ジョブ（親 PID **1214853**）未接触。#30 追加 epoch 待ち（PID **1210488**）は継続。
+- **次:** 残り 50 点（大きさ軸・ETA ≈2026-12-17 10:55 UTC）→ 大きさの最終表・図。#38 は「同じ 8 次元の乗法化」より、ベクトル内容／条件付けの要否を再検討する材料が揃った。
 
 ### 2026-12-16（tick 20261216_174223）— 質量 1.15× 三条件＋1.25× true 確定（35/95）
 
