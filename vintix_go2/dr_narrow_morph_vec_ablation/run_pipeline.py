@@ -26,7 +26,9 @@ STATUS_PATH = EXP_DIR / "status.json"
 STOP_PATH = EXP_DIR / "STOP"
 LOG_DIR = EXP_DIR / "logs" / "eval"
 RESULTS = EXP_DIR / "results"
-MAX_PARALLEL = 4
+# One Genesis eval per GPU: parallel>1 makes each job ~10× slower (observed
+# 2026-12-16: 4-wide ≈59 min/job vs ~6–8 min alone), so wall clock gets worse.
+MAX_PARALLEL = 1
 SEEDS = (0, 1, 2, 3, 4)
 METRICS_NAME = "go1_10envs_10episodes_metrics.json"
 

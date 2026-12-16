@@ -48,7 +48,9 @@ setsid nohup python -u vintix_go2/dr_narrow_morph_vec_ablation/run_pipeline.py \
 
 ## 見積もり
 
-95 点（質量 45＋大きさ 50）× 約 2–4 分、並列 4 → **約 1.5–3 時間**（12 時間ガード内）。
+95 点（質量 45＋大きさ 50）。1 本は 10 env × 10 ep で壁時計 **約 6–8 分**（単独 GPU）。  
+**`MAX_PARALLEL=1` 必須**（並列 4 だと GPU 競合で 1 本 ≈59 分になり、総壁時計が約 24 時間へ悪化する。2026-12-16 実測）。  
+単独直列なら **約 9–12 時間**（12 時間ガード付近）。完了済み点は再開時にスキップされる。
 
 ## 文献調査（実装前）
 
@@ -64,10 +66,16 @@ setsid nohup python -u vintix_go2/dr_narrow_morph_vec_ablation/run_pipeline.py \
 ## 状態
 
 - [x] 設計・文献・スクリプト
-- [ ] 第1波評価（mass 1.0/1.15/1.25 × 5 ablation × 5 seed）
-- [ ] 集計・図・Notion / Issue 追記
+- [ ] 評価（`MAX_PARALLEL=1` で再開中。完了点はスキップ）
+- [ ] 集計・図・Notion / Issue 追記（`scripts/summarize_ablation.py`）
 
 ## 実行ログ
+
+### 2026-12-16（tick 20261216_083144）— 並列度修正・直列再開
+
+- **分かったこと:** `true` / 質量 1.0× / seed0–3 は完走 **100%**・平均 return **≈7.65** で、観測連結（#30）の同条件と一致（評価経路は壊れていない）。一方、`MAX_PARALLEL=4` では 1 本あたり壁時計 **≈59 分**（単独なら約 6–8 分相当）になり、95 点だと総壁時計が約 24 時間になる。
+- **実行内容:** `STOP` で排水。`MAX_PARALLEL=1` に変更。`logs/wait_stop_then_restart.sh` で排水後に再開。集計スクリプト `scripts/summarize_ablation.py` を追加。
+- **次:** 直列パイプライン完了後に完走率＋ return を ablation×scale で集計し、#30/#38 への含意を書く。
 
 ### 2026-12-16（tick 20261216_065554）— 実験起票・パイプライン起動
 
