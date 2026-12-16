@@ -125,11 +125,13 @@ def run() -> None:
     running: Dict[subprocess.Popen, Tuple[Job, object]] = {}
     idx = 0
     failed: Dict[str, int] = {}
+    stop_noted = False
 
     while idx < len(jobs) or running:
-        if STOP_PATH.exists():
-            print("STOP file present; draining running only")
+        if STOP_PATH.exists() and not stop_noted:
+            print("STOP file present; draining running only", flush=True)
             jobs = jobs[:idx]
+            stop_noted = True
         while idx < len(jobs) and len(running) < MAX_PARALLEL:
             job = jobs[idx]
             idx += 1

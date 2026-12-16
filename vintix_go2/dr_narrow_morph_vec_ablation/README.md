@@ -50,7 +50,13 @@ setsid nohup python -u vintix_go2/dr_narrow_morph_vec_ablation/run_pipeline.py \
 
 95 点（質量 45＋大きさ 50）。1 本は 10 env × 10 ep。  
 **`MAX_PARALLEL=1` 必須**（並列 4 だと GPU 競合で 1 本 ≈59 分。2026-12-16 実測）。  
-直列の実測は 1 本 ≈**17 分**（当初の 6–8 分見積もりは甘い）。残り 50 点なら約 **14 時間**（ETA ≈2026-12-17 10:55 UTC）。完了済み点は再開時にスキップされる。
+直列の実測は 1 本 ≈**17 分**（当初の 6–8 分見積もりは甘い）。残り **35** 点なら約 **10 時間**（ETA ≈2026-12-17 09:53 UTC）。完了済み点は再開時にスキップされる。
+
+### パス注意（2026-12-16 修正）
+
+`robot_body_scale_zeroshot` の `canonical_axis` は scale=1.0 を常に `mass/` に畳む。  
+本実験の `eval_worker` がそれを使うと、大きさ 1.0× の結果が `mass/` に書き込まれ、パイプラインの完了判定（`size/` を見る）が永遠に外れ、さらに `mass_only`/`size_only` が質量基準結果を上書きする。  
+**対策:** `eval_worker.point_dir` は要求された `axis` をそのまま使う（共通コードは変更しない）。
 
 ## 文献調査（実装前）
 
@@ -66,10 +72,16 @@ setsid nohup python -u vintix_go2/dr_narrow_morph_vec_ablation/run_pipeline.py \
 ## 状態
 
 - [x] 設計・文献・スクリプト
-- [ ] 評価（`MAX_PARALLEL=1`・**45/95**・親 PID **1214853**。質量軸完了・大きさ軸実行中。1 本 ≈17 分）
+- [ ] 評価（`MAX_PARALLEL=1`・**60/95**・親 PID **1273473**。大きさ 1.0× true/zero/mismatch 済み・mass_only 以降。1 本 ≈17 分）
 - [ ] 集計・図・Notion / Issue 追記（質量軸は確定・`figures/go1_mass_ablation_completion_return_mean_std.png`）
 
 ## 実行ログ
+
+### 2026-12-16（tick 20261216_234625）— 大きさ1.0×パス崩落を修正し再開（60/95）
+
+- **分かったこと:** 大きさ軸 1.0× の評価ログは進んでいたが、`canonical_axis(size,1.0)→mass` のため成果物が `results/.../mass/s1p000_*` に上書きされ、`status.json` の done は **45** のまま止まっていた。このままでは `mass_only`/`size_only`（大きさ1.0×）が質量基準セルを破壊する。質量軸の数値結論（1.25× で true 全滅・zero/mismatch は歩行）は不变。
+- **実行内容:** `STOP` で排水（旧親 **1214853**）。`eval_worker.point_dir` を要求 axis のままに修正。`true`/`zero`/`mismatch` の大きさ1.0× 15 点を `mass/`→`size/` へコピーして完了扱い。パイプライン再起動（親 PID **1273473**、残り 35、ETA ≈2026-12-17 09:53 UTC）。#30 追加 epoch 待ち（PID **1210488**）は未接触。
+- **次:** 残り 35 点（大きさ 1.0× mass_only/size_only＋1.1× 全 ablation）→ 大きさ最終表・図。質量結論は既報のまま。
 
 ### 2026-12-16（tick 20261216_204423）— 質量軸完了: 1.25× で zero/mismatch が崖を跨ぐ（45/95）
 

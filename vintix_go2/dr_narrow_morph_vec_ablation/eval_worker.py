@@ -33,14 +33,21 @@ ROBOTS["go1"]["vintix"] = MODEL
 
 
 def point_dir(ablation: str, axis: str, scale: float, seed: int) -> Path:
-    from robots import canonical_axis, scale_tag
+    """Keep the requested axis in the path (do not collapse size@1.0 → mass).
+
+    robot_body_scale_zeroshot's canonical_axis maps any nominal (scale=1.0) point
+    to ``mass/`` so mass@1.0 and size@1.0 share one folder. This ablation grid
+    needs distinct ``size/`` folders for pipeline done-checks, and must not let
+    size@1.0 mass_only/size_only overwrite mass-axis baselines.
+    """
+    from robots import scale_tag
 
     return (
         rx.RESULTS_DIR
         / "go1"
         / "vintix"
         / ablation
-        / canonical_axis(axis, scale)
+        / axis
         / f"{scale_tag(scale)}_seed{seed}"
     )
 
@@ -51,7 +58,7 @@ def worker_eval(
     import argparse as ap
     import genesis as gs
     import save_vintix
-    from robots import canonical_axis, physical_summary, scale_tag, scaled_cfgs
+    from robots import physical_summary, scale_tag, scaled_cfgs
     from scaled_env import scaled_env_class
 
     out_dir = point_dir(ablation, axis, scale, seed)
@@ -88,7 +95,7 @@ def worker_eval(
                 "robot": "go1",
                 "policy": "vintix",
                 "ablation": ablation,
-                "axis": canonical_axis(axis, scale),
+                "axis": axis,
                 "scale": scale,
                 "seed": seed,
                 "model": str(MODEL),
@@ -100,10 +107,7 @@ def worker_eval(
             f,
             indent=2,
         )
-    print(
-        f"ok go1 vintix {ablation} {canonical_axis(axis, scale)} "
-        f"{scale_tag(scale)} seed{seed}"
-    )
+    print(f"ok go1 vintix {ablation} {axis} {scale_tag(scale)} seed{seed}")
 
 
 def main() -> None:
