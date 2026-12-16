@@ -50,7 +50,7 @@ setsid nohup python -u vintix_go2/dr_narrow_morph_vec_ablation/run_pipeline.py \
 
 95 点（質量 45＋大きさ 50）。1 本は 10 env × 10 ep。  
 **`MAX_PARALLEL=1` 必須**（並列 4 だと GPU 競合で 1 本 ≈59 分。2026-12-16 実測）。  
-直列の実測は 1 本 ≈**17 分**（当初の 6–8 分見積もりは甘い）。残り 73 点なら約 **21 時間**（ETA ≈2026-12-17 11:20 UTC）。完了済み点は再開時にスキップされる。
+直列の実測は 1 本 ≈**17 分**（当初の 6–8 分見積もりは甘い）。残り 60 点なら約 **17 時間**（ETA ≈2026-12-17 10:43 UTC）。完了済み点は再開時にスキップされる。
 
 ## 文献調査（実装前）
 
@@ -66,10 +66,16 @@ setsid nohup python -u vintix_go2/dr_narrow_morph_vec_ablation/run_pipeline.py \
 ## 状態
 
 - [x] 設計・文献・スクリプト
-- [ ] 評価（`MAX_PARALLEL=1`・**22/95**・親 PID **1214853**。1 本 ≈17 分）
-- [ ] 集計・図・Notion / Issue 追記（`scripts/summarize_ablation.py`）
+- [ ] 評価（`MAX_PARALLEL=1`・**35/95**・親 PID **1214853**。1 本 ≈17 分）
+- [ ] 集計・図・Notion / Issue 追記（`scripts/summarize_ablation.py`・質量 1.15× 三条件＋1.25× true まで部分確定）
 
 ## 実行ログ
+
+### 2026-12-16（tick 20261216_174223）— 質量 1.15× 三条件＋1.25× true 確定（35/95）
+
+- **分かったこと:** 質量 1.15× で `true`/`zero`/`mismatch` が各 5 seed 確定。完走・return とも **zero（100% / 8.95）> mismatch（98.2% / 8.07）> true（91.6% / 7.82）**。質量 1.25× `true` は完走 **0%**/5・return **4.04±0.05**（観測連結 #30 と同崖）。仮説1（zero で崩壊）は崖手前でも棄却。真の形態ベクトルは崖手前で害になっている。
+- **実行内容:** `scripts/summarize_ablation.py` 再集計。稼働ジョブ（親 PID **1214853**）未接触。#30 追加 epoch 待ち（PID **1210488**）は継続。
+- **次:** 残り 60 点（ETA ≈2026-12-17 10:43 UTC）→ 1.25× の `zero`/`mismatch` と大きさ軸を揃えて最終表・図。
 
 ### 2026-12-16（tick 20261216_144018）— 質量 1.15× true 確定・動画割り込み後再開（22/95）
 
