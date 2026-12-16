@@ -66,10 +66,16 @@ setsid nohup python -u vintix_go2/dr_narrow_morph_vec_ablation/run_pipeline.py \
 ## 状態
 
 - [x] 設計・文献・スクリプト
-- [ ] 評価（`MAX_PARALLEL=1` で再開中。完了点はスキップ）
+- [ ] 評価（`MAX_PARALLEL=1` で再開中。完了点はスキップ。親 PID は `logs/pipeline.pid`）
 - [ ] 集計・図・Notion / Issue 追記（`scripts/summarize_ablation.py`）
 
 ## 実行ログ
+
+### 2026-12-16（tick 20261216_100413）— ゾンビ待ち停止の復旧・直列再起動
+
+- **分かったこと:** 前回の `wait_stop_then_restart.sh` は排水後に止まっていた。原因は旧パイプライン PID がゾンビ（`<defunct>`）のまま残り、`kill -0` が成功し続けること。部分結果（8/95）では質量 1.0× で `true` 完走 **100%**/5・return **7.65**、`zero` 完走 **100%**/3・return **8.60**（正規化ベクトルが全 0 でも基準は倒れず、return は暫定で高い）。
+- **実行内容:** 止まっていた waiter を終了。waiter スクリプトをゾンビ判定付きに修正。`STOP` を消し `run_pipeline.py` を直列再起動（親 PID **1187149**、残り 87 点）。
+- **次:** 直列完了後に完走率＋ return を ablation×scale で集計。仮設1（zero で基準崩壊）は現状支持されない方向。
 
 ### 2026-12-16（tick 20261216_083144）— 並列度修正・直列再開
 
