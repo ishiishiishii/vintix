@@ -1,0 +1,20 @@
+{
+  "policy": "vintix",
+  "axis": "mass",
+  "scale": 1.2,
+  "role": "upper_fail",
+  "label": "質量 1.2×（崖・歩けない）",
+  "steps": 240,
+  "fps": 30,
+  "seed": 0,
+  "perturb": true,
+  "warmup_resets": 0,
+  "walk_ok": false,
+  "min_z_last_half": 0.147,
+  "dx": 0.295,
+  "resets": "disabled (demo only)",
+  "model": "/workspace/vintix_go2/go1_multiexpert_loss_diag/models/go1_multiexpert_300_15epochs/go1_multiexpert_300_15epochs/0014_epoch",
+  "mp4": "go1_vintix_mass_s1p200_upper_fail.mp4",
+  "gif": "go1_vintix_mass_s1p200_upper_fail.gif",
+  "gif_mb": 4.33
+}

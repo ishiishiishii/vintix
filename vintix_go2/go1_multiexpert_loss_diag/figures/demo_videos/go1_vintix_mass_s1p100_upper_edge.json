@@ -1,0 +1,20 @@
+{
+  "policy": "vintix",
+  "axis": "mass",
+  "scale": 1.1,
+  "role": "upper_edge",
+  "label": "質量 1.1×（少し歩けない）",
+  "steps": 240,
+  "fps": 30,
+  "seed": 0,
+  "perturb": true,
+  "warmup_resets": 0,
+  "walk_ok": false,
+  "min_z_last_half": 0.164,
+  "dx": 0.325,
+  "resets": "disabled (demo only)",
+  "model": "/workspace/vintix_go2/go1_multiexpert_loss_diag/models/go1_multiexpert_300_15epochs/go1_multiexpert_300_15epochs/0014_epoch",
+  "mp4": "go1_vintix_mass_s1p100_upper_edge.mp4",
+  "gif": "go1_vintix_mass_s1p100_upper_edge.gif",
+  "gif_mb": 4.07
+}

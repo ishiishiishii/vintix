@@ -50,8 +50,9 @@ Notion: https://app.notion.com/p/36-10-Vintix-434d65e6123f819c8d95d4abd100acb9
 
 1. ~~15 epoch 再学習 + loss 図化~~（済）
 2. ~~epoch 5 / 10 / 15 の質量 1.0× 評価（完走＋報酬）~~（済）
-3. ~~`0014_epoch` 質量格子~~（済 2026-12-14 21:29 UTC）。崖 **lo=0.25 / hi=1.2**。最終図 `figures/go1_multiexpert_mass_grid_0014_completion_return_mean_std.png`
-4. **追加 epoch（実行中・#37）:** 15→20 崩壊、20→25 は僅かな回復（12.5%）で streak=0。**25→30 学習中**。採用 ckpt は評価点の最良完走（現状は 15ep=`0014`）。頭打ち後に質量格子＋動画。
+3. ~~`0014_epoch` 質量格子~~（済）。崖 **lo=0.25 / hi=1.2**
+4. ~~追加 epoch（#37）~~（済・頭打ち ep35・採用 **ep15 / `0014`**）
+5. ~~採用 ckpt の質量デモ動画~~（済 2026-12-16）。`figures/demo_videos/`
 
 ## 実行
 
@@ -156,3 +157,11 @@ setsid nohup python -u vintix_go2/go1_multiexpert_loss_diag/eval_mass1_epochs.py
 - **図:** `figures/go1_multiexpert_mass1_completion_return_vs_epoch_final_mean_std.png`
 - **数値:** `results/extra_epochs_mass1_summary.json`、`logs/EXTRA_EPOCHS_PLATEAU_DONE`
 - **次:** #37 close。GPU 空きで #35 ANYmal-B/C term25 を `RESUME_TERM25_AFTER_TASKS.sh` 再開（親 PID **1081198**）。
+
+### 2026-12-16 14:12 UTC — 採用 ckpt（0014）の質量デモ動画
+
+- **内容:** 質量 **1.0×（歩ける）／1.1×（少し歩けない）／1.2×（崖）／0.5×（軽い側）**。各 240 step、seed=0、前進指令。
+- **格子との対応（10 seeds）:** 1.0× 完走 89.5% / return 19.22、1.1× 49.7% / 10.94、1.2× 0% / 0.73、0.5× 99.3% / 16.70。
+- **成果物:** `figures/demo_videos/go1_vintix_mass_s{1p000_nominal,1p100_upper_edge,1p200_upper_fail,0p500_lower_ok}.{mp4,gif}`、`mass_demo_summary.json`
+- **再現:** `python -u go1_multiexpert_loss_diag/record_mass_demo_videos.py`
+- **次:** Notion #36 と 12/14 進捗へ埋め込み。#39 評価再開済み。#30 追加 epoch は #39 完了後。

@@ -1,0 +1,26 @@
+[
+  {
+    "scale": 1.0,
+    "role": "nominal",
+    "label": "質量 1.0×（基準・歩ける）",
+    "path": "/workspace/vintix_go2/go1_multiexpert_loss_diag/figures/demo_videos/go1_vintix_mass_s1p000_nominal.gif"
+  },
+  {
+    "scale": 1.1,
+    "role": "upper_edge",
+    "label": "質量 1.1×（少し歩けない）",
+    "path": "/workspace/vintix_go2/go1_multiexpert_loss_diag/figures/demo_videos/go1_vintix_mass_s1p100_upper_edge.gif"
+  },
+  {
+    "scale": 1.2,
+    "role": "upper_fail",
+    "label": "質量 1.2×（崖・歩けない）",
+    "path": "/workspace/vintix_go2/go1_multiexpert_loss_diag/figures/demo_videos/go1_vintix_mass_s1p200_upper_fail.gif"
+  },
+  {
+    "scale": 0.5,
+    "role": "lower_ok",
+    "label": "質量 0.5×（軽い側）",
+    "path": "/workspace/vintix_go2/go1_multiexpert_loss_diag/figures/demo_videos/go1_vintix_mass_s0p500_lower_ok.gif"
+  }
+]

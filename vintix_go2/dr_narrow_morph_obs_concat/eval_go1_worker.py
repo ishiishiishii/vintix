@@ -23,20 +23,26 @@ import run_experiment as rx  # noqa: E402
 from robots import ROBOTS  # noqa: E402
 from scaled_go1_body_params import build_payload  # noqa: E402
 
-MODEL = (
+DEFAULT_MODEL = (
     EXP_DIR
     / "models"
     / "dr_narrow_morph_obs_concat_5epochs"
     / "dr_narrow_morph_obs_concat_5epochs"
     / "0004_epoch"
 )
+MODEL = DEFAULT_MODEL
 rx.RESULTS_DIR = EXP_DIR / "results"
 rx.LOGS_DIR = EXP_DIR / "logs" / "eval"
 ROBOTS["go1"]["vintix"] = MODEL
 
 
 def worker_eval_obs_concat(
-    axis: str, scale: float, seed: int, num_envs: int, max_episodes: int
+    axis: str,
+    scale: float,
+    seed: int,
+    num_envs: int,
+    max_episodes: int,
+    model: Path | None = None,
 ) -> None:
     import argparse as ap
     import genesis as gs
@@ -44,6 +50,8 @@ def worker_eval_obs_concat(
     from robots import canonical_axis, physical_summary, scale_tag, scaled_cfgs
     from scaled_env import scaled_env_class
 
+    ckpt = Path(model) if model is not None else MODEL
+    ROBOTS["go1"]["vintix"] = ckpt
     out_dir = rx.point_dir("go1", "vintix", axis, scale, seed)
     out_dir.mkdir(parents=True, exist_ok=True)
     output = str(out_dir / rx.stem("go1"))
@@ -61,7 +69,7 @@ def worker_eval_obs_concat(
     env_cfg, obs_cfg, reward_cfg, command_cfg, _ = scaled_cfgs("go1", axis, scale)
     args = ap.Namespace(
         robot_type=ROBOTS["go1"]["robot_type"],
-        vintix_path=str(MODEL),
+        vintix_path=str(ckpt),
         num_envs=num_envs,
         max_episodes=max_episodes,
         output=output,
@@ -78,7 +86,7 @@ def worker_eval_obs_concat(
                 "axis": canonical_axis(axis, scale),
                 "scale": scale,
                 "seed": seed,
-                "model": str(MODEL),
+                "model": str(ckpt),
                 "body_params_path": str(bp_path),
                 "num_envs": num_envs,
                 "max_episodes": max_episodes,
@@ -97,10 +105,23 @@ def main() -> None:
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--num_envs", type=int, default=10)
     p.add_argument("--max_episodes", type=int, default=10)
+    p.add_argument("--model", type=str, default="", help="override ckpt dir (epoch folder)")
+    p.add_argument("--results_dir", type=str, default="")
+    p.add_argument("--logs_dir", type=str, default="")
     args = p.parse_args()
+    global MODEL
+    if args.model:
+        MODEL = Path(args.model)
+        ROBOTS["go1"]["vintix"] = MODEL
+    if args.results_dir:
+        rx.RESULTS_DIR = Path(args.results_dir)
+    if args.logs_dir:
+        rx.LOGS_DIR = Path(args.logs_dir)
     if not MODEL.is_dir():
         raise SystemExit(f"missing model checkpoint: {MODEL}")
-    worker_eval_obs_concat(args.axis, args.scale, args.seed, args.num_envs, args.max_episodes)
+    worker_eval_obs_concat(
+        args.axis, args.scale, args.seed, args.num_envs, args.max_episodes, model=MODEL
+    )
 
 
 if __name__ == "__main__":

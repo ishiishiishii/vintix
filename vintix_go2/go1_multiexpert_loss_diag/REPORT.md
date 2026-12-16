@@ -65,7 +65,19 @@ action loss は 15 epoch までほぼ平坦（≈1.54–1.64）だが、基準�
 - 元 #31 の 5 epoch と再学習 5 epoch（39%）の差の原因。
 - 大きさ軸での同 ckpt 評価（本 Issue の範囲外）。
 
+## デモ動画（0014・2026-12-16）
+
+採用 ckpt（15 epoch / `0014_epoch`）で質量を変えたときの歩行クリップ（各 240 step）。
+
+| 質量 | 役割 | 格子（10 seeds） | 動画 |
+|-----:|------|------------------|------|
+| 1.0× | 基準・歩ける | 完走 89.5% / return 19.22 | `figures/demo_videos/go1_vintix_mass_s1p000_nominal.mp4` |
+| 1.1× | 少し歩けない | 完走 49.7% / return 10.94 | `figures/demo_videos/go1_vintix_mass_s1p100_upper_edge.mp4` |
+| 1.2× | 崖・歩けない | 完走 0% / return 0.73 | `figures/demo_videos/go1_vintix_mass_s1p200_upper_fail.mp4` |
+| 0.5× | 軽い側 | 完走 99.3% / return 16.70 | `figures/demo_videos/go1_vintix_mass_s0p500_lower_ok.mp4` |
+
 ## 次
 
 - [#37](https://github.com/ishiishiishii/vintix/issues/37) は完了（頭打ち・採用 ep15）。以降の本線 ckpt は `0014_epoch`。
-- 本 Issue（#36）の完了条件（loss 図＋質量1.0×＋質量格子）は満たした。
+- 本 Issue（#36）の完了条件（loss 図＋質量1.0×＋質量格子＋デモ動画）は満たした。
+- 形態観測連結（#30）の追加 epoch は同一 Issue で、#39 評価完了後に起動する。
