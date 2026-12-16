@@ -1,0 +1,76 @@
+# 形態ベクトル内容アブレーション（#30 既存 ckpt・評価時のみ）
+
+Issue: [#39](https://github.com/ishiishiishii/vintix/issues/39)  
+ブランチ: `exp/dr-narrow-morph-vec-ablation`  
+比較: [#30](https://github.com/ishiishiishii/vintix/issues/30) 観測連結 / [#21](https://github.com/ishiishiishii/vintix/issues/21) 形態なし / [#38](https://github.com/ishiishiishii/vintix/issues/38) FiLM（判断待ち）  
+Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/p/AD-DR-Go1-428d65e6123f816993faec2cc9b65518)
+
+## 目的・問い
+
+#30 は基準体では立てるが、質量崖が形態なし（#21）より内側。形態ベクトルの **z-L2 は崖でも学習分布内** なので、「未知すぎるベクトル」では説明できない。  
+**同じ #30 重みのまま、評価時に渡す 8 次元だけを壊す／切り出すと、基準・崖近傍の完走率と return はどう変わるか。**  
+再学習なしで「ベクトル内容をモデルが使っているか／質量次元だけか／ノイズに過敏か」を切り分ける。
+
+## 仮説
+
+1. `zero`（学習平均＝z ゼロ）や `mismatch`（物理は倍率、告知は 1.0×）で基準 1.0× が崩れる → 連結入力は実質使われている。
+2. 質量崖近傍（1.15–1.25×）で `mismatch` / `mass_only` の差が大きい → 質量次元の告知が崖に効いている。
+3. どの摂動でも崖が動かない → 内容より入れ方／条件付け自体の問題（#38 FiLM や条件付け廃止の根拠）。
+
+## 方法・設定
+
+| 項目 | 値 |
+|------|-----|
+| モデル | `#30` `dr_narrow_morph_obs_concat_5epochs/0004_epoch`（学習しない） |
+| 物理 | 質量 **1.0 / 1.15 / 1.25**（true/zero/mismatch）。大きさ **1.0 / 1.1**（5 ablation） |
+| シード | 0–4（5）・10 env・10 ep |
+| アブレーション | 下記。質量軸では `mass_only≡true`・`size_only≡mismatch` のため省略 |
+| 共通コード | **変更なし**（`body_params.json` の中身だけ差し替え） |
+
+### アブレーション定義
+
+| 名 | 告知ベクトル |
+|----|--------------|
+| `true` | 物理倍率どおり（#30 と同じ） |
+| `zero` | 正規化後を全 0（学習セット平均） |
+| `mismatch` | 常に 1.0× Go1（物理だけ倍率） |
+| `mass_only` | 質量 2 次元だけ倍率、寸法は 1.0× |
+| `size_only` | 寸法 6 次元だけ倍率、質量は 1.0× |
+
+## 起動
+
+```bash
+setsid nohup python -u vintix_go2/dr_narrow_morph_vec_ablation/run_pipeline.py \
+  > vintix_go2/dr_narrow_morph_vec_ablation/logs/pipeline.out 2>&1 &
+```
+
+進捗: `status.json`。停止: `touch STOP`（稼働ワーカーは排水のみ）。
+
+## 見積もり
+
+95 点（質量 45＋大きさ 50）× 約 2–4 分、並列 4 → **約 1.5–3 時間**（12 時間ガード内）。
+
+## 文献調査（実装前）
+
+| 論文 | 変える量 / 入れ方 | 指標 | 正規化 | 本実験への採否 |
+|------|-------------------|------|--------|----------------|
+| DMAP (NeurIPS 2022) | 評価時に形態エンコードを外す ablation | return・早期終了 | — | **採用**: test-time で形態入力を消す切り分けの先例 |
+| MorFiC (arXiv:2603.14554) | 形態潜在・concat vs FiLM | ゼロショット速度 | 形態正規化 | **参考**: 入れ方は #38。本実験は **内容**側 |
+| MorphMimic | 形態記述子＋FiLM | 横断 return | 記述子正規化 | **参考**: 条件付けは使う前提。内容 ablation は別 |
+| Embedding Morphology into Transformers | 関節記述子→FiLM | クロスロボット | 関節属性 | **参考**: 次元の意味づけ。本実験は質量/寸法の分割 |
+| GenLoco (CoRL 2022) | 質量・寸法 DR。OOD サイズ評価 | 歩行成功 | α スケール | **採用**: 質量と寸法を分けて見る評価軸 |
+| #30 / DESIGN.md（自前） | 8d z-score・崖 L2 分析 | 完走・return | global z | **比較相手** |
+
+## 状態
+
+- [x] 設計・文献・スクリプト
+- [ ] 第1波評価（mass 1.0/1.15/1.25 × 5 ablation × 5 seed）
+- [ ] 集計・図・Notion / Issue 追記
+
+## 実行ログ
+
+### 2026-12-16（tick 20261216_065554）— 実験起票・パイプライン起動
+
+- **分かったこと（起動時点）:** #38 FiLM は共通フラグ判断待ち。質量崖はベクトル分布外では説明できないため、**再学習なしの内容アブレーション**を先に切る。
+- **実行内容:** `exp/dr-narrow-morph-vec-ablation`、本ディレクトリ、Issue [#39](https://github.com/ishiishiishii/vintix/issues/39) 起票、`run_pipeline.py` を nohup 起動（親 PID **1167987**）。
+- **次:** 完了後に完走率＋ return を ablation×scale で集計し、#30/#38 への含意を書く。
