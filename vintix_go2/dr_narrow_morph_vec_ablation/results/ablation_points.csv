@@ -24,6 +24,10 @@ mismatch,size,s1p000,1,100.0,7.65181933731481,/workspace/vintix_go2/dr_narrow_mo
 mismatch,size,s1p000,2,100.0,7.6526261018309745,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/mismatch/size/s1p000_seed2/go1_10envs_10episodes_metrics.json
 mismatch,size,s1p000,3,100.0,7.65439804493013,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/mismatch/size/s1p000_seed3/go1_10envs_10episodes_metrics.json
 mismatch,size,s1p000,4,100.0,7.655578335947939,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/mismatch/size/s1p000_seed4/go1_10envs_10episodes_metrics.json
+mismatch,size,s1p100,0,100.0,7.984412658262881,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/mismatch/size/s1p100_seed0/go1_10envs_10episodes_metrics.json
+mismatch,size,s1p100,1,99.0,7.916017264904221,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/mismatch/size/s1p100_seed1/go1_10envs_10episodes_metrics.json
+mismatch,size,s1p100,2,98.0,7.901845547539997,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/mismatch/size/s1p100_seed2/go1_10envs_10episodes_metrics.json
+mismatch,size,s1p100,3,98.0,7.938934211758896,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/mismatch/size/s1p100_seed3/go1_10envs_10episodes_metrics.json
 size_only,size,s1p000,0,100.0,7.655862668409245,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/size_only/size/s1p000_seed0/go1_10envs_10episodes_metrics.json
 size_only,size,s1p000,1,100.0,7.65181933731481,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/size_only/size/s1p000_seed1/go1_10envs_10episodes_metrics.json
 size_only,size,s1p000,2,100.0,7.6526261018309745,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/size_only/size/s1p000_seed2/go1_10envs_10episodes_metrics.json
@@ -50,6 +54,10 @@ true,size,s1p000,2,100.0,7.6526261018309745,/workspace/vintix_go2/dr_narrow_morp
 true,size,s1p000,3,100.0,7.65439804493013,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/true/size/s1p000_seed3/go1_10envs_10episodes_metrics.json
 true,size,s1p000,4,100.0,7.655578335947939,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/true/size/s1p000_seed4/go1_10envs_10episodes_metrics.json
 true,size,s1p100,0,0.0,2.160733309226343,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/true/size/s1p100_seed0/go1_10envs_10episodes_metrics.json
+true,size,s1p100,1,0.0,2.187029620950343,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/true/size/s1p100_seed1/go1_10envs_10episodes_metrics.json
+true,size,s1p100,2,0.0,2.1579396225162784,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/true/size/s1p100_seed2/go1_10envs_10episodes_metrics.json
+true,size,s1p100,3,0.0,2.1491990895732305,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/true/size/s1p100_seed3/go1_10envs_10episodes_metrics.json
+true,size,s1p100,4,0.0,2.2092022193298906,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/true/size/s1p100_seed4/go1_10envs_10episodes_metrics.json
 zero,mass,s1p000,0,100.0,8.603873962570214,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/zero/mass/s1p000_seed0/go1_10envs_10episodes_metrics.json
 zero,mass,s1p000,1,100.0,8.60286629100272,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/zero/mass/s1p000_seed1/go1_10envs_10episodes_metrics.json
 zero,mass,s1p000,2,100.0,8.602884171076585,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/zero/mass/s1p000_seed2/go1_10envs_10episodes_metrics.json
@@ -70,3 +78,8 @@ zero,size,s1p000,1,100.0,8.60286629100272,/workspace/vintix_go2/dr_narrow_morph_
 zero,size,s1p000,2,100.0,8.602884171076585,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/zero/size/s1p000_seed2/go1_10envs_10episodes_metrics.json
 zero,size,s1p000,3,100.0,8.605686938657017,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/zero/size/s1p000_seed3/go1_10envs_10episodes_metrics.json
 zero,size,s1p000,4,100.0,8.604407209917554,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/zero/size/s1p000_seed4/go1_10envs_10episodes_metrics.json
+zero,size,s1p100,0,100.0,8.817004912062838,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/zero/size/s1p100_seed0/go1_10envs_10episodes_metrics.json
+zero,size,s1p100,1,100.0,8.816418692320003,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/zero/size/s1p100_seed1/go1_10envs_10episodes_metrics.json
+zero,size,s1p100,2,100.0,8.816665652822703,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/zero/size/s1p100_seed2/go1_10envs_10episodes_metrics.json
+zero,size,s1p100,3,100.0,8.817893503870582,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/zero/size/s1p100_seed3/go1_10envs_10episodes_metrics.json
+zero,size,s1p100,4,100.0,8.815492978226684,/workspace/vintix_go2/dr_narrow_morph_vec_ablation/results/go1/vintix/zero/size/s1p100_seed4/go1_10envs_10episodes_metrics.json

@@ -72,10 +72,16 @@ setsid nohup python -u vintix_go2/dr_narrow_morph_vec_ablation/run_pipeline.py \
 ## 状態
 
 - [x] 設計・文献・スクリプト
-- [ ] 評価（`MAX_PARALLEL=1`・**71/95**・親 PID **1273473**。大きさ 1.0× 五 ablation 確定・いま 1.1× true。1 本 ≈17 分）
-- [ ] 集計・図・Notion / Issue 追記（質量軸確定・大きさ 1.0× 図あり。1.1× は途中）
+- [ ] 評価（`MAX_PARALLEL=1`・**84/95**・親 PID **1273473**。大きさ 1.1× true/zero 確定・mismatch は 4/5。残り mass_only/size_only。1 本 ≈17 分）
+- [ ] 集計・図・Notion / Issue 追記（質量軸確定・大きさ true/zero/mismatch の崖図あり。mass_only/size_only 待ち）
 
 ## 実行ログ
+
+### 2026-12-17（tick 20261217_060054）— 大きさ1.1×で true 全滅・zero/mismatch 歩行（84/95）
+
+- **分かったこと:** 大きさ 1.1× で `true` 完走 **0%**/5・return **2.17±0.02**（観測連結 #30 と同崖）。`zero` 完走 **100%**/5・return **8.82**。`mismatch` 完走 **98.8%±1.0**/4・return **7.94±0.04**（seed4 実行中）。質量 1.25× と同型: **同じ大きい体でも告知ベクトルで崖の有無が分かれる**。仮説1（zero で崩壊）は大きさ崖でも棄却。
+- **実行内容:** `scripts/summarize_ablation.py` 再集計。`scripts/make_size_figure.py` で大きさ図を作成。稼働ジョブ（親 PID **1273473**）未接触。#30 追加 epoch 待ち（PID **1210488**）未接触。
+- **次:** 残り 11 点（mismatch seed4＋mass_only/size_only 各 5）。ETA ≈**2026-12-17 09:08 UTC**。mass_only vs size_only で寸法告知の切り分け。
 
 ### 2026-12-17（tick 20261217_025858）— 大きさ1.0×五ablation確定・1.1×true途中（71/95）
 
