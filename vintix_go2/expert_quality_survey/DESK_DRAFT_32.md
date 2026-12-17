@@ -9,7 +9,8 @@ Notion: https://app.notion.com/p/PPO-42ad65e6123f81008f0dec2b9f964c76
 |---|---|---:|---:|---:|---:|---:|---|
 | Aliengo | `robot_eval_expansion/logs/aliengo-walking/model_300.pt` | 0.5 | 100% | 0.494 | 98.8% | 22.64 | figures/videos/aliengo_walk_model300.mp4 |
 | ANYmal-B | `.../anymalb-walking-kp40/model_300.pt` | 0.6 | 100% | 0.568 | 94.6% | 18.13 | anymalb_kp40_walk_model300.mp4 |
-| B1 | `.../b1-walking-mid05/model_300.pt` | 0.5 | 100% | 0.302 | 60.4% | 6.35 | b1_mid05_walk_model300.mp4 |
+| B1（**#16 採用**） | `.../b1-walking-morfic/model_900.pt` | 0.5 | 100% | 0.493 | **98.6%** | 15.52 | b1_morfic901_walk_model900.mp4 |
+| B1（旧 mid05・参考） | `.../b1-walking-mid05/model_300.pt` | 0.5 | 100% | 0.302 | 60.4% | 6.35 | b1_mid05_walk_model300.mp4 |
 | Laikago | `.../laikago-walking-unitree/model_300.pt` | 0.4 | 100% | 0.397 | 99.3% | 21.31 | laikago_unitree_walk_model300.mp4 |
 | Spot | `.../spot-walking-mid07/model_300.pt` | 0.7 | 100% | 0.691 | 98.7% | 19.08 | spot_mid07_walk_model300.mp4 |
 
@@ -66,7 +67,7 @@ bash vintix_go2/expert_quality_survey/run_a1_mc_speed_ratio.sh
 |---|---|---:|---|
 | Go1 / Go2 / A1 / Mini Cheetah | 本線は固定巡航 **0.5 m/s**（Go2 公式 vmax は 2.5–3.7。RL cfg は ±1 系が多い） | **0.5** | 本線比較用の共通点。カタログ最大とは別物 |
 | Aliengo | 公式 vmax >1.5。HIMLoco/慣用で巡航 ≈0.5·vmax→**0.75**。MorFiC 共有帯は ±0.6 | 品質評価は **0.5**（採用 ckpt） | 実測 0.494 は matched 0.5 にほぼ一致 |
-| B1 | 安定最大歩行 **1.2**。RL 学習帯 ±1。採用巡航案 **0.60**、matched **0.50** | mid05 評価 **0.5** | 実測 0.302 → 指令比 ≈60%。文献巡航より遅い |
+| B1 | 安定最大歩行 **1.2**。RL 学習帯 ±1。採用巡航案 **0.60**、matched **0.50** | **採用** morfic901 評価 **0.5**（旧 mid05 も 0.5） | 採用本の実測 0.493 → 指令比 **98.6%**。旧 mid05 は 0.302（≈60%）で文献巡航より遅い |
 | ANYmal-B | Hutter: walk≈0.3 / trot≈0.8。SubT 実運用 ≈±0.45。採用巡航 **0.60** | **0.6** | 実測 0.568 ≈指令。中間巡航として妥当 |
 | Spot | IFU: Slow **0.5** / Med **0.9** / Fast **1.6**。最大 1.6 | mid07 評価 **0.7** | 実測 0.691。Med よりやや遅いが Slow–Med のあいだ |
 | Laikago | 報道 vmax ≈0.8。公開 RL 単一点は弱根拠。採用 **0.40** | **0.4** | 実測 0.397 ≈指令（Unitree URDF 本のみ） |
@@ -74,10 +75,13 @@ bash vintix_go2/expert_quality_survey/run_a1_mc_speed_ratio.sh
 解釈メモ:
 - 「期待性能に達しているか」は **カタログ vmax との比**ではなく、**(a) 自前合格線（完走≥95%・指令比≥80%）** と **(b) 採用した単一点指令がその機体の文献帯に入っているか** の二段で書く。
 - 既存4機は (a)(b) とも満たす（指令比 97.1–98.3%）。
-- B1 だけ (a) で現行 80% 線を下回る（60.4%）。文献の 0.5–0.6 巡航帯にも届いていない。
+- B1 の **#16 採用本（morfic901）** も (a) を満たす（指令比 **98.6%**）。旧 mid05（60.4%）は採用経緯の参考行。
 
 ## 注意（一次読み）
-- B1 mid05 は完走 100% だが指令比 ≈60%（#16 の現行 80% 線では不合格寄り）。当時の採用は閾値 60% 時代。扱いを判断待ち。
+- **B1 の 80% 線問題は、採用 ckpt の取り違えだった（2026-12-17 机上訂正）。**
+  - 旧: `b1-walking-mid05/model_300.pt` … 指令比 **60.4%**（当時の合格線 60% 時代に暫定採用）
+  - **#16 最終採用:** `b1-walking-morfic/model_900.pt` … 完走 **100%**、指令比 **98.6%**、報酬 15.52（`results/b1_morfic901_expert_quality.json`）
+  - 論文・品質表で B1 を書くときは **morfic901 を正**とし、mid05 は「閾値引き上げ前の途中経過」と注記する。
 - Laikago は Unitree URDF 採用本だけが完走 100%。Y-up 系は全滅（#23 later）。
 - 既存4機の指令比短評価は完了（すべて ≥97%）。
 
@@ -89,12 +93,12 @@ bash vintix_go2/expert_quality_survey/run_a1_mc_speed_ratio.sh
 |------|----------|------------------|
 | Aliengo | `aliengo_walk_model300.mp4` | 直進・転倒なし |
 | ANYmal-B | `anymalb_kp40_walk_model300.mp4` | kp40 本。体スケール用 `anymalb_body_*` は別 |
-| B1 | `b1_mid05_walk_model300.mp4` | 完走は良いが遅い可能性（指令比≈60%） |
+| B1 | `b1_morfic901_walk_model900.mp4` | #16 採用本（指令比≈98.6%）。旧 mid05 は参考 |
 | Spot | `spot_mid07_walk_model300.mp4` | Med 寄り巡航 |
 | Laikago | `laikago_unitree_walk_model300.mp4` | Unitree URDF 本のみ。他 URDF 系は参考 |
 
 ## 次
 - **完了（2026-12-15 21:30–23:42 UTC）:** 既存4機の指令比短評価。Go1 **98.3%** / Go2 **97.5%** / A1 **97.1%** / Mini Cheetah **97.2%**（いずれも完走 100%、合格線超え）
-- B1 を 80% 線で不合格と書くか、採用経緯（当時 60%）を注記するかは判断待ち（`needs-decision`）
-- 上の動画リストをユーザーが確認したら、見た目メモを本下書きと Notion に追記
-- 見た目合否以外の計測パートは、既存4機＋拡充機の数値表まで揃った
+- **完了（2026-12-17 机上）:** B1 の定量判定を #16 採用本（morfic901・指令比 **98.6%**）に揃えた。80% 線での「B1 不合格」表記は不要
+- 上の動画リストをユーザーが確認したら、見た目メモを本下書きと Notion に追記（残り判断）
+- 見た目合否以外の計測パートは、既存4機＋拡充機（採用本）の数値表まで揃った

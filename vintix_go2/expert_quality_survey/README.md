@@ -31,9 +31,16 @@ bash vintix_go2/expert_quality_survey/run_a1_mc_speed_ratio.sh
 | A1 | `a1-walking/model_350.pt` | 0.5 | 100% | 0.486 | **97.1%** | 20.86 |
 | Mini Cheetah | `minicheetah-walking/model_2990.pt` | 0.5 | 100% | 0.486 | **97.2%** | 21.06 |
 
-いずれも完走 ≥95%・指令比 ≥80% を満たす。拡充機は `DESK_DRAFT_32.md` / `robot_eval_expansion` 側。B1 のみ指令比 ≈60%（扱い判断待ち）。
+いずれも完走 ≥95%・指令比 ≥80% を満たす。拡充機の採用本も同線超え（詳細は `DESK_DRAFT_32.md`）。B1 は #16 最終採用の morfic901 で指令比 **98.6%**（旧 mid05 の 60.4% は途中経過）。
 
 ## 実行ログ
+
+### 2026-12-18 00:10 JST（tick 20261217_150809）— B1 採用本を morfic901 に揃えた
+
+- **分かったこと:** 下書きの「B1≈60%」は旧 `b1-walking-mid05`。#16 最終採用は `b1-walking-morfic/model_900.pt`（指令比 **98.6%**・完走 100%・報酬 15.52）。現行 80% 線でも合格。
+- **実行内容:** 机上突合のみ（`b1_morfic901_expert_quality.json` / `EXPERT_QUALITY.md`）。GPU 未使用。
+- **成果物:** `DESK_DRAFT_32.md`、本 README、Notion「PPO専門家の期待性能」
+- **次:** 拡充機動画の見た目確認（ユーザー）。定量の B1 判断待ちは解消
 
 ### 2026-12-16 08:42 JST（tick 20261215_233921）— 既存4機の指令比短評価が揃った
 
