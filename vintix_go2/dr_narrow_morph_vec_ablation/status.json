@@ -1,0 +1,126 @@
+{
+  "updated": "2026-12-17 08:04:43",
+  "grid": [
+    {
+      "axis": "mass",
+      "scale": 1.0,
+      "ablation": "true"
+    },
+    {
+      "axis": "mass",
+      "scale": 1.0,
+      "ablation": "zero"
+    },
+    {
+      "axis": "mass",
+      "scale": 1.0,
+      "ablation": "mismatch"
+    },
+    {
+      "axis": "mass",
+      "scale": 1.15,
+      "ablation": "true"
+    },
+    {
+      "axis": "mass",
+      "scale": 1.15,
+      "ablation": "zero"
+    },
+    {
+      "axis": "mass",
+      "scale": 1.15,
+      "ablation": "mismatch"
+    },
+    {
+      "axis": "mass",
+      "scale": 1.25,
+      "ablation": "true"
+    },
+    {
+      "axis": "mass",
+      "scale": 1.25,
+      "ablation": "zero"
+    },
+    {
+      "axis": "mass",
+      "scale": 1.25,
+      "ablation": "mismatch"
+    },
+    {
+      "axis": "size",
+      "scale": 1.0,
+      "ablation": "true"
+    },
+    {
+      "axis": "size",
+      "scale": 1.0,
+      "ablation": "zero"
+    },
+    {
+      "axis": "size",
+      "scale": 1.0,
+      "ablation": "mismatch"
+    },
+    {
+      "axis": "size",
+      "scale": 1.0,
+      "ablation": "mass_only"
+    },
+    {
+      "axis": "size",
+      "scale": 1.0,
+      "ablation": "size_only"
+    },
+    {
+      "axis": "size",
+      "scale": 1.1,
+      "ablation": "true"
+    },
+    {
+      "axis": "size",
+      "scale": 1.1,
+      "ablation": "zero"
+    },
+    {
+      "axis": "size",
+      "scale": 1.1,
+      "ablation": "mismatch"
+    },
+    {
+      "axis": "size",
+      "scale": 1.1,
+      "ablation": "mass_only"
+    },
+    {
+      "axis": "size",
+      "scale": 1.1,
+      "ablation": "size_only"
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "total": 95,
+  "done": 95,
+  "pending": 0,
+  "done_ids_sample": [
+    "true:mass:s1p000:seed0",
+    "true:mass:s1p000:seed1",
+    "true:mass:s1p000:seed2",
+    "true:mass:s1p000:seed3",
+    "true:mass:s1p000:seed4",
+    "zero:mass:s1p000:seed0",
+    "zero:mass:s1p000:seed1",
+    "zero:mass:s1p000:seed2",
+    "zero:mass:s1p000:seed3",
+    "zero:mass:s1p000:seed4"
+  ],
+  "pending_ids_sample": [],
+  "stop_file": false,
+  "phase": "complete",
+  "failed": {}
+}

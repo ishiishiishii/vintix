@@ -72,10 +72,28 @@ setsid nohup python -u vintix_go2/dr_narrow_morph_vec_ablation/run_pipeline.py \
 ## 状態
 
 - [x] 設計・文献・スクリプト
-- [ ] 評価（`MAX_PARALLEL=1`・**84/95**・親 PID **1273473**。大きさ 1.1× true/zero 確定・mismatch は 4/5。残り mass_only/size_only。1 本 ≈17 分）
-- [ ] 集計・図・Notion / Issue 追記（質量軸確定・大きさ true/zero/mismatch の崖図あり。mass_only/size_only 待ち）
+- [x] 評価（**95/95**・`phase=complete`・failed なし。2026-12-17 08:04 UTC 完了）
+- [x] 集計・図・Notion / Issue 追記（最終: 大きさ崖は寸法告知が害。`size_only≡true` 全滅・`mass_only≡mismatch` 歩行）
+
+## 最終結果サマリ（5 seed・完走% / return）
+
+| 条件 | true | zero | mismatch | mass_only | size_only |
+|------|------|------|----------|-----------|-----------|
+| 質量 1.0× | 100 / 7.65 | 100 / 8.60 | 100 / 7.65 | （≡true） | （≡mismatch） |
+| 質量 1.15× | 91.6 / 7.82 | 100 / 8.95 | 98.2 / 8.07 | — | — |
+| 質量 1.25× | **0 / 4.04** | **100 / 9.08** | **93.2 / 8.05** | — | — |
+| 大きさ 1.0× | 100 / 7.65 | 100 / 8.60 | 100 / 7.65 | 100 / 7.65 | 100 / 7.65 |
+| 大きさ 1.1× | **0 / 2.17** | **100 / 8.82** | **98.8 / 7.93** | **98.8 / 7.93** | **0 / 2.17** |
+
+図: `figures/go1_mass_ablation_*.png`、`figures/go1_size_ablation_*.png`、`figures/go1_size1p1_ablation_*.png`
 
 ## 実行ログ
+
+### 2026-12-17（tick 20261217_090251）— #39 完了: 大きさ崖は寸法告知が害（95/95）
+
+- **分かったこと:** 全 95 点完了。大きさ 1.1× で `true`/`size_only` は完走 **0%**/return **2.17**、`zero` は **100%**/8.82、`mismatch`/`mass_only` は **98.8%**/7.93。崖を起こすのは **寸法 6 次元の告知**。質量だけ倍率しても崖にならない。仮説1（zero で崩壊）は棄却。仮説2は「真の寸法告知が崖で害」方向で支持。
+- **実行内容:** `summarize_ablation.py` 最終集計。`make_size1p1_figure.py` で五 ablation 棒図を作成。#30 追加 epoch 学習（PID **1322638**、親 **1210488**）は未接触。
+- **次:** #39 close。#38 は「同じ 8 次元の FiLM 化だけでは足りない」材料を強化。#30 追加 epoch の完了待ち。
 
 ### 2026-12-17（tick 20261217_060054）— 大きさ1.1×で true 全滅・zero/mismatch 歩行（84/95）
 
