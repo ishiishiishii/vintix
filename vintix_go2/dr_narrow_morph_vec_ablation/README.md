@@ -72,10 +72,16 @@ setsid nohup python -u vintix_go2/dr_narrow_morph_vec_ablation/run_pipeline.py \
 ## 状態
 
 - [x] 設計・文献・スクリプト
-- [ ] 評価（`MAX_PARALLEL=1`・**60/95**・親 PID **1273473**。大きさ 1.0× true/zero/mismatch 済み・mass_only 以降。1 本 ≈17 分）
-- [ ] 集計・図・Notion / Issue 追記（質量軸は確定・`figures/go1_mass_ablation_completion_return_mean_std.png`）
+- [ ] 評価（`MAX_PARALLEL=1`・**71/95**・親 PID **1273473**。大きさ 1.0× 五 ablation 確定・いま 1.1× true。1 本 ≈17 分）
+- [ ] 集計・図・Notion / Issue 追記（質量軸確定・大きさ 1.0× 図あり。1.1× は途中）
 
 ## 実行ログ
+
+### 2026-12-17（tick 20261217_025858）— 大きさ1.0×五ablation確定・1.1×true途中（71/95）
+
+- **分かったこと:** 大きさ 1.0× で `true`/`zero`/`mismatch`/`mass_only`/`size_only` が各 5 seed 確定。完走はいずれも **100%**。return は `true`/`mismatch`/`mass_only`/`size_only` が **7.65**（1.0× では告知が同値）、`zero` だけ **8.60**（質量 1.0× と同型）。大きさ 1.1× `true` seed0 は完走 **0%**/return **2.16**（観測連結 #30 の大きさ崖と同値）。seed1 実行中。
+- **実行内容:** `scripts/summarize_ablation.py` 再集計。大きさ 1.0× 棒図 `figures/go1_size1p0_ablation_completion_return_mean_std.png` を作成。稼働ジョブ（親 PID **1273473**）未接触。#30 追加 epoch 待ち（PID **1210488**）未接触。
+- **次:** 残り 24 点（1.1× true 残り＋zero/mismatch/mass_only/size_only）。ETA ≈**2026-12-17 09:47 UTC**。1.1× で内容効き（特に mass_only vs size_only）を見る。
 
 ### 2026-12-16（tick 20261216_234625）— 大きさ1.0×パス崩落を修正し再開（60/95）
 
