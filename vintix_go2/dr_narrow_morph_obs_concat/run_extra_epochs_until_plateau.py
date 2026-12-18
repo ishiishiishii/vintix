@@ -141,6 +141,9 @@ def eval_mass1(n_epochs_done: int) -> dict:
     log(f"eval mass1.0 ep={n_epochs_done} pending={len(pending)} model={model}")
     write_status(phase="eval", n_epochs_done=n_epochs_done, pending=len(pending))
 
+    # Transient Genesis segfaults (rc=-11) are common; retry before failing the wave.
+    max_attempts = int(os.environ.get("EVAL_SEED_MAX_ATTEMPTS", "3"))
+    attempts: dict[int, int] = {s: 0 for s in pending}
     running = []
     idx = 0
     worker = EXP / "eval_go1_worker.py"
@@ -148,6 +151,7 @@ def eval_mass1(n_epochs_done: int) -> dict:
         while idx < len(pending) and len(running) < MAX_PARALLEL:
             seed = pending[idx]
             idx += 1
+            attempts[seed] = attempts.get(seed, 0) + 1
             logf = logs / f"mass_s1p000_seed{seed}.log"
             lf = open(logf, "w")
             env = os.environ.copy()
@@ -186,7 +190,16 @@ def eval_mass1(n_epochs_done: int) -> dict:
             else:
                 lf.close()
                 if rc != 0:
-                    raise RuntimeError(f"eval seed={seed} rc={rc}")
+                    n_try = attempts.get(seed, 1)
+                    if n_try < max_attempts:
+                        log(
+                            f"eval seed={seed} rc={rc} — retry {n_try}/{max_attempts}"
+                        )
+                        pending.append(seed)
+                    else:
+                        raise RuntimeError(
+                            f"eval seed={seed} rc={rc} after {n_try} attempts"
+                        )
         running = still
 
     comps, rets = [], []
@@ -239,11 +252,23 @@ def pick_best(rows: list[dict]) -> dict:
     return max(rows, key=lambda r: (r["completion_mean"], r["return_mean"]))
 
 
-def main() -> None:
-    rows = load_baseline()
-    log(f"baseline: {[r['n_epochs'] for r in rows]}")
-    no_improve = 0
-    current = START_DONE_EPOCHS
+def finalize(rows: list[dict], no_improve: int, stop_reason: str, adopted: dict) -> None:
+    out = {
+        "stop_reason": stop_reason,
+        "adopted": adopted,
+        "rows": rows,
+        "no_improve": no_improve,
+    }
+    SUMMARY.parent.mkdir(parents=True, exist_ok=True)
+    SUMMARY.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+    (EXP / "logs" / "EXTRA_EPOCHS_PLATEAU_DONE").write_text(
+        f"{time.strftime('%Y-%m-%d %H:%M:%S')} {stop_reason} {adopted['ckpt']}\n"
+    )
+    write_status(phase="done", stop_reason=stop_reason, adopted=adopted)
+    log(f"DONE {stop_reason} adopted={adopted['ckpt']}")
+
+
+def run_loop(rows: list[dict], no_improve: int, current: int) -> None:
     adopted = None
     stop_reason = None
     while current < MAX_EPOCHS:
@@ -252,9 +277,14 @@ def main() -> None:
             stop_reason = "max_epochs"
             adopted = pick_best(rows)
             break
-        train_to(next_n, resolve_ckpt(current), start_epoch=current)
+        ckpt = resolve_ckpt(next_n)
+        if (ckpt / "model.pth").exists():
+            log(f"train skip (ckpt exists) ep={next_n} → {ckpt}")
+        else:
+            train_to(next_n, resolve_ckpt(current), start_epoch=current)
         row = eval_mass1(next_n)
-        rows.append(row)
+        # replace row if re-eval of same epoch
+        rows = [r for r in rows if r["n_epochs"] != next_n] + [row]
         prev = [r for r in rows if r["n_epochs"] == current][0]
         if improved(prev, row):
             no_improve = 0
@@ -274,18 +304,36 @@ def main() -> None:
     if adopted is None:
         adopted = pick_best(rows)
         stop_reason = stop_reason or "loop_end"
-    out = {"stop_reason": stop_reason, "adopted": adopted, "rows": rows}
-    SUMMARY.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
-    (EXP / "logs" / "EXTRA_EPOCHS_PLATEAU_DONE").write_text(
-        f"{time.strftime('%Y-%m-%d %H:%M:%S')} {stop_reason} {adopted['ckpt']}\n"
+    finalize(rows, no_improve, stop_reason, adopted)
+
+
+def main() -> None:
+    rows = load_baseline()
+    log(f"baseline: {[r['n_epochs'] for r in rows]}")
+    run_loop(rows, no_improve=0, current=START_DONE_EPOCHS)
+
+
+def resume_from_summary() -> None:
+    """Resume after crash: keep finished rows, skip existing ckpts, re-eval pending seeds."""
+    if not SUMMARY.exists():
+        raise FileNotFoundError(SUMMARY)
+    data = json.loads(SUMMARY.read_text())
+    rows = list(data["rows"])
+    no_improve = int(data.get("no_improve", 0))
+    current = max(int(r["n_epochs"]) for r in rows)
+    log(
+        f"resume from summary: epochs={[r['n_epochs'] for r in rows]} "
+        f"no_improve={no_improve} current={current}"
     )
-    write_status(phase="done", stop_reason=stop_reason, adopted=adopted)
-    log(f"DONE {stop_reason} adopted={adopted['ckpt']}")
+    run_loop(rows, no_improve=no_improve, current=current)
 
 
 if __name__ == "__main__":
     try:
-        main()
+        if "--resume" in sys.argv:
+            resume_from_summary()
+        else:
+            main()
     except Exception as e:
         log(f"FATAL: {e}")
         write_status(phase="error", error=str(e))

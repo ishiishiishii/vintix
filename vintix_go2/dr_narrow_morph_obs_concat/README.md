@@ -27,9 +27,16 @@ Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/
 - [x] Go1 **質量軸**完了。高側崖 **1.25×**、低側 0.25× でも **99.7%**
 - [x] Go1 **大きさ軸**完了（2026-12-09 04:58 UTC）。高側崖 **1.1× 0%**/10。低側 0.5–0.9× は完走 **99.3–100%**/10。size_density はやらない（合意）
 - [x] #21（形態なし）との最終比較図更新済み
-- [ ] **追加 epoch（ユーザー指示 2026-12-16）:** 5→10 学習・mass 1.0× 評価 **完了**（非改善 1/2）。いま 10→15 epoch 学習中。頭打ちは連続 2 点非改善。新規 Issue なし
+- [ ] **追加 epoch（ユーザー指示 2026-12-16）:** 5→10 学習・mass 1.0× 評価 **完了**（非改善 1/2）。10→15 学習は **完了**（`0014_epoch`）。ep15 mass 1.0× 評価は seed0 SIGSEGV 後に `--resume` 再起動中（pending 9・seed1 済）。頭打ちは連続 2 点非改善。新規 Issue なし
 
 ## 実行ログ
+
+### 2026-12-18 20:05 UTC: 10→15 学習完了・mass1.0 評価が SIGSEGV → 再開
+
+- **分かったこと:** 2 波目学習は `0014_epoch` まで正常終了（壁時計 02:31→18:42）。W&B から ep10–14 のタスク平均 train loss を確定: **0.4478 / 0.4477 / 0.4476 / 0.4474 / 0.4474**（ep9=0.4480 から Δ≈−0.0006）。imitation は最後まで動かない。評価は seed0 が `rc=-11`（SIGSEGV）で親が FATAL。seed1 は後続完了（完走 84%）
+- **実行内容:** `run_extra_epochs_until_plateau.py` に seed リトライ（最大 3）と `--resume`（既存 ckpt スキップ・未完了 seed のみ）を追加。`setsid nohup … --resume` を起動（親 PID **1514357**）。既存 seed1 CSV は再利用
+- **結果:** 歩行の ep15 集計は未了（pending 9）。loss 図 `figures/go1_mass1_extra_epochs_train_loss_5to14_vs_walking.png`。JSON `results/extra_epochs_10to15_train_loss_partial.json`
+- **次:** ep15 mass1.0 完了 → 非改善なら連続 2 点で打ち切り・採用 ep5。#40 は承認待ちのまま
 
 ### 2026-12-18 17:01 UTC: 10→15 波・ep13 完了でも train loss 横ばい
 
