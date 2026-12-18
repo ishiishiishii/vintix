@@ -1,7 +1,7 @@
 # 形態ベクトル寸法チャンネル学習アブレーション
 
 Issue: [#40](https://github.com/ishiishiishii/vintix/issues/40)  
-状態: **設計＋学習用 body マスク準備まで**。学習・評価はユーザー承認後（`needs-decision`・見積もり 20–24 h）。
+状態: **設計＋学習用 body マスク＋`train.sh` まで**。学習・評価はユーザー承認後（`needs-decision`・見積もり 20–24 h）。**このディレクトリから学習を起動しない。**
 
 詳細設計・推奨判断・見積もりは [`DESIGN.md`](DESIGN.md) を正とする。
 
@@ -11,10 +11,16 @@ Issue: [#40](https://github.com/ishiishiishii/vintix/issues/40)
 |------|------|
 | マスク付き body_params | `configs/body_params_mass_only.json`（66 task・寸法6＝train mean・質量2＝真値） |
 | ビルド脚本 | `scripts/build_mass_only_body_params.py`（#30 `body_params.json` から生成） |
+| 学習入口 | `train.sh`（#30 と同型・`body_params`/`save_dir`/`group` のみ差替。W&B は online/offline、disabled 既定なし） |
 
-承認後の学習は #30 の `train.sh` をコピーし、`--body_params_path` と `save_dir` だけ差し替える（共通コードは触らない）。
+承認後: `setsid nohup bash train.sh`（共通コードは触らない）。評価は #30 の worker を継承し、スケール後ベクトルにも同じ寸法マスクを適用する予定。
 
 ## 実行ログ
+
+### 2026-12-18（tick 20261218_135801）
+
+- **分かったこと / やったこと:** 承認後すぐ起動できるよう `train.sh` を置いた（`obs_body_concat=true`・`--body_params_path=configs/body_params_mass_only.json`・5 epoch・seed=5）。学習ジョブは起動していない。
+- **並行:** #30 追加 epoch は `0012` 済・いま ep13 ≈53%（親 PID 1210488）。本ディレクトリの作業は未接触。
 
 ### 2026-12-18（tick 20261218_092232）
 

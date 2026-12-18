@@ -31,6 +31,13 @@ Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/
 
 ## 実行ログ
 
+### 2026-12-18 13:58 UTC: 10→15 波・ep12 完了でも train loss 横ばい
+
+- **分かったこと:** 同 W&B offline から完了 epoch を再スキャン。**ep10 = 0.4478** / **ep11 = 0.4477** / **ep12 = 0.4476**（ep9 = 0.4480 から Δ≈−0.0004）。2 波目も imitation は動かない
+- **実行内容:** GPU なし机上抽出。数値 `results/extra_epochs_10to15_train_loss_partial.json`。図 `figures/go1_mass1_extra_epochs_train_loss_5to12_vs_walking.png`。稼働学習（親 **1210488** / 学習 **1419760**・`0012` 済・ep13 ≈53%）には未接触
+- **状況:** 残り ≈2.5 ep ＋ mass1.0 評価（≈2.3 h）。ETA ≈**2026-12-19 00:14 UTC**
+- **次:** ep15 完了→mass1.0 再評価→頭打ち判定。#40 は train.sh 準備済・学習は承認待ち
+
 ### 2026-12-18 09:22 UTC: 10→15 波の train loss も横ばい（ep10–11）
 
 - **分かったこと:** W&B offline（`offline-run-20261218_023143-9mgir7mu`）から 2 波目のタスク平均 train loss を復元。完了 epoch のみ: **ep10 = 0.4478** / **ep11 = 0.4477**（1 波目末 ep9 = 0.4480 から Δ≈−0.0003）。imitation は引き続き動かない
