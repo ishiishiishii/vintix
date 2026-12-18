@@ -1,0 +1,41 @@
+{
+  "source": "/workspace/vintix_go2/dr_narrow_morph_obs_concat/wandb/offline-run-20261217_080649-74m3fccu/run-74m3fccu.wandb",
+  "wandb_run": "offline-run-20261217_080649-74m3fccu",
+  "note": "5\u219210 cont; steps 0..426399 = epochs 5..9 (0-index save 0005..0009)",
+  "steps_per_epoch": 85280,
+  "epoch_mean_train_task_loss": {
+    "5": {
+      "mean": 0.44899841483203445,
+      "n_log_points": 170560
+    },
+    "6": {
+      "mean": 0.448644607284385,
+      "n_log_points": 170560
+    },
+    "7": {
+      "mean": 0.44836424332731983,
+      "n_log_points": 170560
+    },
+    "8": {
+      "mean": 0.44809775731287965,
+      "n_log_points": 170560
+    },
+    "9": {
+      "mean": 0.4479584123610215,
+      "n_log_points": 170560
+    }
+  },
+  "walking_mass1": {
+    "ep5": {
+      "completion_pct": 100.0,
+      "return_mean": 7.65
+    },
+    "ep10": {
+      "completion_pct_mean": 87.0,
+      "completion_pct_std": 1.3,
+      "return_mean": 7.35,
+      "return_std": 0.07
+    }
+  },
+  "interpretation": "Train task-loss stays ~0.448\u20130.449 across +5 epochs while mass1.0 walking worsens."
+}
