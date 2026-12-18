@@ -2,7 +2,7 @@
 
 Issue: [#40](https://github.com/ishiishiishii/vintix/issues/40)  
 比較: [#39](https://github.com/ishiishiishii/vintix/issues/39)（評価時摂動・完了） / [#30](https://github.com/ishiishiishii/vintix/issues/30)（obs concat） / [#38](https://github.com/ishiishiishii/vintix/issues/38)（FiLM・後回し推奨） / [#21](https://github.com/ishiishiishii/vintix/issues/21)（形態なし）  
-状態: **実装・学習は未着手**（`needs-decision`。学習見積もり ≈16 h、合計 20–24 h → 12 h ガード超過のため自動起動しない）
+状態: **学習は未着手**（`needs-decision`。学習見積もり ≈16 h、合計 20–24 h → 12 h ガード超過のため自動起動しない）。`scripts/build_mass_only_body_params.py` と `configs/body_params_mass_only.json` は準備済（2026-12-18）
 
 ## いま分かっていること（#39 から）
 

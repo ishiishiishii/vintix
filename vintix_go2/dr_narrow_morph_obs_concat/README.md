@@ -31,6 +31,13 @@ Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/
 
 ## 実行ログ
 
+### 2026-12-18 09:22 UTC: 10→15 波の train loss も横ばい（ep10–11）
+
+- **分かったこと:** W&B offline（`offline-run-20261218_023143-9mgir7mu`）から 2 波目のタスク平均 train loss を復元。完了 epoch のみ: **ep10 = 0.4478** / **ep11 = 0.4477**（1 波目末 ep9 = 0.4480 から Δ≈−0.0003）。imitation は引き続き動かない
+- **実行内容:** GPU なしの机上抽出。数値 `results/extra_epochs_10to15_train_loss_partial.json`。図 `figures/go1_mass1_extra_epochs_train_loss_5to11_vs_walking.png`。稼働中学習（親 **1210488** / 学習 **1419760**・`0011` 済・ep12 ≈11%）には未接触
+- **状況:** 残り ≈2.9 ep ＋ mass1.0 評価。ETA ≈**2026-12-18 21:00 UTC**
+- **次:** ep15 完了→mass1.0 再評価→頭打ち判定。形態本線の次候補は #40（body マスク準備済・学習は承認待ち）
+
 ### 2026-12-18 06:20 UTC: 5→10 追加学習の train loss はほぼ横ばい（歩行悪化と対比）
 
 - **分かったこと:** W&B offline（`offline-run-20261217_080649-74m3fccu`）からタスク平均 train loss を復元。epoch 5→9 の平均は **0.4490 → 0.4480**（Δ≈−0.001）で実質平坦。一方 mass 1.0× 歩行は ep5 **100% / 7.65** → ep10 **87.0% / 7.35** と悪化。#36/#37（loss 平坦でも歩行改善）とは逆

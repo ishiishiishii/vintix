@@ -1,0 +1,4358 @@
+{
+  "schema_version": "v1",
+  "body_param_names": [
+    "total_mass_kg",
+    "base_mass_kg",
+    "base_length_m",
+    "base_width_m",
+    "base_height_m",
+    "thigh_length_m",
+    "calf_length_m",
+    "leg_length_m"
+  ],
+  "body_dim": 8,
+  "normalization": "global",
+  "body_stats": {
+    "mean": [
+      14.55775090676923,
+      3.8306244615384606,
+      0.3578174,
+      0.08893121384615385,
+      0.10842949846153843,
+      0.18288361538461534,
+      0.18288361538461534,
+      0.3657672307692307
+    ],
+    "std": [
+      2.609303392024431,
+      1.2912817491922581,
+      0.039604657130890376,
+      0.009843260781966933,
+      0.012001390862158656,
+      0.04432757592625865,
+      0.04432757592625865,
+      0.0886551518525173
+    ],
+    "names": [
+      "total_mass_kg",
+      "base_mass_kg",
+      "base_length_m",
+      "base_width_m",
+      "base_height_m",
+      "thigh_length_m",
+      "calf_length_m",
+      "leg_length_m"
+    ]
+  },
+  "stats_source": "dr_narrow_success_65",
+  "n_train_tasks": 65,
+  "notes": "Wave-1 morph vector for #29: URDF SI 8-D from history body.json (total/base mass, base L/W/H, thigh/calf/leg length). z-score over the same 65 success robots as #21. Go1 holdout for eval. | #40 mass_only: length 6 dims replaced by train body_stats.mean; mass 2 kept true.",
+  "tasks": {
+    "dr_narrow_seed001": {
+      "robot": "dr_narrow_seed001",
+      "task_name": "dr_narrow_seed001",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed001/urdf/dr_narrow_seed001.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 12.191763844000002,
+        "base_mass_kg": 5.36577,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        12.191763844000002,
+        5.36577,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed001/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.9067503213882446,
+        1.1888538599014282,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 12.191763844000002,
+          "base_mass_kg": 5.36577,
+          "base_length_m": 0.363713,
+          "base_width_m": 0.0903966,
+          "base_height_m": 0.110216,
+          "thigh_length_m": 0.102989,
+          "calf_length_m": 0.102989,
+          "leg_length_m": 0.205978
+        }
+      }
+    },
+    "dr_narrow_seed002": {
+      "robot": "dr_narrow_seed002",
+      "task_name": "dr_narrow_seed002",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed002/urdf/dr_narrow_seed002.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 12.35747564,
+        "base_mass_kg": 2.24131,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        12.35747564,
+        2.24131,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed002/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.8432424664497375,
+        -1.2308039665222168,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 12.35747564,
+          "base_mass_kg": 2.24131,
+          "base_length_m": 0.366569,
+          "base_width_m": 0.0911062,
+          "base_height_m": 0.111081,
+          "thigh_length_m": 0.217854,
+          "calf_length_m": 0.217854,
+          "leg_length_m": 0.435708
+        }
+      }
+    },
+    "dr_narrow_seed003": {
+      "robot": "dr_narrow_seed003",
+      "task_name": "dr_narrow_seed003",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed003/urdf/dr_narrow_seed003.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 11.6449827,
+        "base_mass_kg": 3.39999,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        11.6449827,
+        3.39999,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed003/ppo_history/body.json",
+      "body_param_normalized": [
+        -1.1163010597229004,
+        -0.3334938585758209,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 11.6449827,
+          "base_mass_kg": 3.39999,
+          "base_length_m": 0.383844,
+          "base_width_m": 0.0953998,
+          "base_height_m": 0.116316,
+          "thigh_length_m": 0.171886,
+          "calf_length_m": 0.171886,
+          "leg_length_m": 0.343772
+        }
+      }
+    },
+    "dr_narrow_seed005": {
+      "robot": "dr_narrow_seed005",
+      "task_name": "dr_narrow_seed005",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed005/urdf/dr_narrow_seed005.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 17.41521556,
+        "base_mass_kg": 4.42288,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        17.41521556,
+        4.42288,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed005/ppo_history/body.json",
+      "body_param_normalized": [
+        1.0951067209243774,
+        0.4586571455001831,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 17.41521556,
+          "base_mass_kg": 4.42288,
+          "base_length_m": 0.334366,
+          "base_width_m": 0.0831025,
+          "base_height_m": 0.101323,
+          "thigh_length_m": 0.133792,
+          "calf_length_m": 0.133792,
+          "leg_length_m": 0.267584
+        }
+      }
+    },
+    "dr_narrow_seed007": {
+      "robot": "dr_narrow_seed007",
+      "task_name": "dr_narrow_seed007",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed007/urdf/dr_narrow_seed007.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 15.029084859999998,
+        "base_mass_kg": 3.79204,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        15.029084859999998,
+        3.79204,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed007/ppo_history/body.json",
+      "body_param_normalized": [
+        0.18063612282276154,
+        -0.02988075464963913,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 15.029084859999998,
+          "base_mass_kg": 3.79204,
+          "base_length_m": 0.312443,
+          "base_width_m": 0.0776539,
+          "base_height_m": 0.0946797,
+          "thigh_length_m": 0.166006,
+          "calf_length_m": 0.166006,
+          "leg_length_m": 0.332012
+        }
+      }
+    },
+    "dr_narrow_seed009": {
+      "robot": "dr_narrow_seed009",
+      "task_name": "dr_narrow_seed009",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed009/urdf/dr_narrow_seed009.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 14.284648299999995,
+        "base_mass_kg": 3.45801,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        14.284648299999995,
+        3.45801,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed009/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.10466500371694565,
+        -0.2885618507862091,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 14.284648299999995,
+          "base_mass_kg": 3.45801,
+          "base_length_m": 0.302521,
+          "base_width_m": 0.075188,
+          "base_height_m": 0.0916731,
+          "thigh_length_m": 0.17056,
+          "calf_length_m": 0.17056,
+          "leg_length_m": 0.34112
+        }
+      }
+    },
+    "dr_narrow_seed011": {
+      "robot": "dr_narrow_seed011",
+      "task_name": "dr_narrow_seed011",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed011/urdf/dr_narrow_seed011.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 10.628476180000003,
+        "base_mass_kg": 1.29885,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        10.628476180000003,
+        1.29885,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed011/ppo_history/body.json",
+      "body_param_normalized": [
+        -1.505871057510376,
+        -1.9606678485870361,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 10.628476180000003,
+          "base_mass_kg": 1.29885,
+          "base_length_m": 0.328087,
+          "base_width_m": 0.0815421,
+          "base_height_m": 0.0994203,
+          "thigh_length_m": 0.178926,
+          "calf_length_m": 0.178926,
+          "leg_length_m": 0.357852
+        }
+      }
+    },
+    "dr_narrow_seed012": {
+      "robot": "dr_narrow_seed012",
+      "task_name": "dr_narrow_seed012",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed012/urdf/dr_narrow_seed012.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 18.630000659999997,
+        "base_mass_kg": 3.98767,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        18.630000659999997,
+        3.98767,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed012/ppo_history/body.json",
+      "body_param_normalized": [
+        1.5606657266616821,
+        0.12161975353956223,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 18.630000659999997,
+          "base_mass_kg": 3.98767,
+          "base_length_m": 0.324158,
+          "base_width_m": 0.0805657,
+          "base_height_m": 0.0982298,
+          "thigh_length_m": 0.140095,
+          "calf_length_m": 0.140095,
+          "leg_length_m": 0.28019
+        }
+      }
+    },
+    "dr_narrow_seed015": {
+      "robot": "dr_narrow_seed015",
+      "task_name": "dr_narrow_seed015",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed015/urdf/dr_narrow_seed015.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 13.2700578,
+        "base_mass_kg": 3.91926,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        13.2700578,
+        3.91926,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed015/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.493500679731369,
+        0.06864144653081894,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 13.2700578,
+          "base_mass_kg": 3.91926,
+          "base_length_m": 0.42869,
+          "base_width_m": 0.106546,
+          "base_height_m": 0.129906,
+          "thigh_length_m": 0.134555,
+          "calf_length_m": 0.134555,
+          "leg_length_m": 0.26911
+        }
+      }
+    },
+    "dr_narrow_seed016": {
+      "robot": "dr_narrow_seed016",
+      "task_name": "dr_narrow_seed016",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed016/urdf/dr_narrow_seed016.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 16.719695400000006,
+        "base_mass_kg": 5.23263,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        16.719695400000006,
+        5.23263,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed016/ppo_history/body.json",
+      "body_param_normalized": [
+        0.8285526633262634,
+        1.0857470035552979,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 16.719695400000006,
+          "base_mass_kg": 5.23263,
+          "base_length_m": 0.334561,
+          "base_width_m": 0.0831511,
+          "base_height_m": 0.101382,
+          "thigh_length_m": 0.199028,
+          "calf_length_m": 0.199028,
+          "leg_length_m": 0.398056
+        }
+      }
+    },
+    "dr_narrow_seed017": {
+      "robot": "dr_narrow_seed017",
+      "task_name": "dr_narrow_seed017",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed017/urdf/dr_narrow_seed017.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 16.258266600000002,
+        "base_mass_kg": 3.4059,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        16.258266600000002,
+        3.4059,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed017/ppo_history/body.json",
+      "body_param_normalized": [
+        0.6517125368118286,
+        -0.3289170563220978,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 16.258266600000002,
+          "base_mass_kg": 3.4059,
+          "base_length_m": 0.345301,
+          "base_width_m": 0.0858205,
+          "base_height_m": 0.104637,
+          "thigh_length_m": 0.135196,
+          "calf_length_m": 0.135196,
+          "leg_length_m": 0.270392
+        }
+      }
+    },
+    "dr_narrow_seed019": {
+      "robot": "dr_narrow_seed019",
+      "task_name": "dr_narrow_seed019",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed019/urdf/dr_narrow_seed019.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 16.568766819999997,
+        "base_mass_kg": 5.14884,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        16.568766819999997,
+        5.14884,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed019/ppo_history/body.json",
+      "body_param_normalized": [
+        0.7707102298736572,
+        1.0208580493927002,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 16.568766819999997,
+          "base_mass_kg": 5.14884,
+          "base_length_m": 0.315637,
+          "base_width_m": 0.0784478,
+          "base_height_m": 0.0956475,
+          "thigh_length_m": 0.133485,
+          "calf_length_m": 0.133485,
+          "leg_length_m": 0.26697
+        }
+      }
+    },
+    "dr_narrow_seed021": {
+      "robot": "dr_narrow_seed021",
+      "task_name": "dr_narrow_seed021",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed021/urdf/dr_narrow_seed021.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 13.237185360000002,
+        "base_mass_kg": 3.00066,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        13.237185360000002,
+        3.00066,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed021/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.506098747253418,
+        -0.6427448391914368,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 13.237185360000002,
+          "base_mass_kg": 3.00066,
+          "base_length_m": 0.308292,
+          "base_width_m": 0.0766223,
+          "base_height_m": 0.0934219,
+          "thigh_length_m": 0.213121,
+          "calf_length_m": 0.213121,
+          "leg_length_m": 0.426242
+        }
+      }
+    },
+    "dr_narrow_seed022": {
+      "robot": "dr_narrow_seed022",
+      "task_name": "dr_narrow_seed022",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed022/urdf/dr_narrow_seed022.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 12.951171960000002,
+        "base_mass_kg": 2.96484,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        12.951171960000002,
+        2.96484,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed022/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.6157117486000061,
+        -0.670484721660614,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 12.951171960000002,
+          "base_mass_kg": 2.96484,
+          "base_length_m": 0.332329,
+          "base_width_m": 0.0825964,
+          "base_height_m": 0.100706,
+          "thigh_length_m": 0.173209,
+          "calf_length_m": 0.173209,
+          "leg_length_m": 0.346418
+        }
+      }
+    },
+    "dr_narrow_seed023": {
+      "robot": "dr_narrow_seed023",
+      "task_name": "dr_narrow_seed023",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed023/urdf/dr_narrow_seed023.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 12.019442373999997,
+        "base_mass_kg": 4.08839,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        12.019442373999997,
+        4.08839,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed023/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.9727914333343506,
+        0.19961972534656525,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 12.019442373999997,
+          "base_mass_kg": 4.08839,
+          "base_length_m": 0.378803,
+          "base_width_m": 0.0941469,
+          "base_height_m": 0.114789,
+          "thigh_length_m": 0.271408,
+          "calf_length_m": 0.271408,
+          "leg_length_m": 0.542816
+        }
+      }
+    },
+    "dr_narrow_seed025": {
+      "robot": "dr_narrow_seed025",
+      "task_name": "dr_narrow_seed025",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed025/urdf/dr_narrow_seed025.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 16.685837836,
+        "base_mass_kg": 8.6549,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        16.685837836,
+        8.6549,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed025/ppo_history/body.json",
+      "body_param_normalized": [
+        0.8155770301818848,
+        3.7360360622406006,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 16.685837836,
+          "base_mass_kg": 8.6549,
+          "base_length_m": 0.431896,
+          "base_width_m": 0.107343,
+          "base_height_m": 0.130878,
+          "thigh_length_m": 0.190453,
+          "calf_length_m": 0.190453,
+          "leg_length_m": 0.380906
+        }
+      }
+    },
+    "dr_narrow_seed026": {
+      "robot": "dr_narrow_seed026",
+      "task_name": "dr_narrow_seed026",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed026/urdf/dr_narrow_seed026.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 12.941916239999998,
+        "base_mass_kg": 4.09308,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        12.941916239999998,
+        4.09308,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed026/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.6192588210105896,
+        0.2032518982887268,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 12.941916239999998,
+          "base_mass_kg": 4.09308,
+          "base_length_m": 0.347298,
+          "base_width_m": 0.0863168,
+          "base_height_m": 0.105242,
+          "thigh_length_m": 0.249393,
+          "calf_length_m": 0.249393,
+          "leg_length_m": 0.498786
+        }
+      }
+    },
+    "dr_narrow_seed027": {
+      "robot": "dr_narrow_seed027",
+      "task_name": "dr_narrow_seed027",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed027/urdf/dr_narrow_seed027.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 18.56224594,
+        "base_mass_kg": 4.95137,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        18.56224594,
+        4.95137,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed027/ppo_history/body.json",
+      "body_param_normalized": [
+        1.5346990823745728,
+        0.8679323792457581,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 18.56224594,
+          "base_mass_kg": 4.95137,
+          "base_length_m": 0.365023,
+          "base_width_m": 0.090722,
+          "base_height_m": 0.110613,
+          "thigh_length_m": 0.255321,
+          "calf_length_m": 0.255321,
+          "leg_length_m": 0.510642
+        }
+      }
+    },
+    "dr_narrow_seed028": {
+      "robot": "dr_narrow_seed028",
+      "task_name": "dr_narrow_seed028",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed028/urdf/dr_narrow_seed028.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 12.159622359999998,
+        "base_mass_kg": 3.90956,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        12.159622359999998,
+        3.90956,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed028/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.919068455696106,
+        0.061129484325647354,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 12.159622359999998,
+          "base_mass_kg": 3.90956,
+          "base_length_m": 0.410662,
+          "base_width_m": 0.102065,
+          "base_height_m": 0.124443,
+          "thigh_length_m": 0.145312,
+          "calf_length_m": 0.145312,
+          "leg_length_m": 0.290624
+        }
+      }
+    },
+    "dr_narrow_seed029": {
+      "robot": "dr_narrow_seed029",
+      "task_name": "dr_narrow_seed029",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed029/urdf/dr_narrow_seed029.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 17.06130546,
+        "base_mass_kg": 4.81766,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        17.06130546,
+        4.81766,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed029/ppo_history/body.json",
+      "body_param_normalized": [
+        0.95947265625,
+        0.7643841505050659,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 17.06130546,
+          "base_mass_kg": 4.81766,
+          "base_length_m": 0.430939,
+          "base_width_m": 0.107105,
+          "base_height_m": 0.130587,
+          "thigh_length_m": 0.13987,
+          "calf_length_m": 0.13987,
+          "leg_length_m": 0.27974
+        }
+      }
+    },
+    "dr_narrow_seed033": {
+      "robot": "dr_narrow_seed033",
+      "task_name": "dr_narrow_seed033",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed033/urdf/dr_narrow_seed033.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 10.690454804,
+        "base_mass_kg": 2.70259,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        10.690454804,
+        2.70259,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed033/ppo_history/body.json",
+      "body_param_normalized": [
+        -1.4821182489395142,
+        -0.8735774755477905,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 10.690454804,
+          "base_mass_kg": 2.70259,
+          "base_length_m": 0.338356,
+          "base_width_m": 0.0840943,
+          "base_height_m": 0.102532,
+          "thigh_length_m": 0.174512,
+          "calf_length_m": 0.174512,
+          "leg_length_m": 0.349024
+        }
+      }
+    },
+    "dr_narrow_seed034": {
+      "robot": "dr_narrow_seed034",
+      "task_name": "dr_narrow_seed034",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed034/urdf/dr_narrow_seed034.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 14.357337439999998,
+        "base_mass_kg": 2.51549,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        14.357337439999998,
+        2.51549,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed034/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.07680735737085342,
+        -1.0184721946716309,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 14.357337439999998,
+          "base_mass_kg": 2.51549,
+          "base_length_m": 0.306763,
+          "base_width_m": 0.0762422,
+          "base_height_m": 0.0929584,
+          "thigh_length_m": 0.102944,
+          "calf_length_m": 0.102944,
+          "leg_length_m": 0.205888
+        }
+      }
+    },
+    "dr_narrow_seed035": {
+      "robot": "dr_narrow_seed035",
+      "task_name": "dr_narrow_seed035",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed035/urdf/dr_narrow_seed035.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 16.158388580000004,
+        "base_mass_kg": 5.71121,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        16.158388580000004,
+        5.71121,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed035/ppo_history/body.json",
+      "body_param_normalized": [
+        0.6134347319602966,
+        1.4563709497451782,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 16.158388580000004,
+          "base_mass_kg": 5.71121,
+          "base_length_m": 0.369888,
+          "base_width_m": 0.0919313,
+          "base_height_m": 0.112087,
+          "thigh_length_m": 0.153193,
+          "calf_length_m": 0.153193,
+          "leg_length_m": 0.306386
+        }
+      }
+    },
+    "dr_narrow_seed037": {
+      "robot": "dr_narrow_seed037",
+      "task_name": "dr_narrow_seed037",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed037/urdf/dr_narrow_seed037.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 11.44540979,
+        "base_mass_kg": 3.71104,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        11.44540979,
+        3.71104,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed037/ppo_history/body.json",
+      "body_param_normalized": [
+        -1.1927860975265503,
+        -0.09260919690132141,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 11.44540979,
+          "base_mass_kg": 3.71104,
+          "base_length_m": 0.443088,
+          "base_width_m": 0.110124,
+          "base_height_m": 0.134269,
+          "thigh_length_m": 0.173802,
+          "calf_length_m": 0.173802,
+          "leg_length_m": 0.347604
+        }
+      }
+    },
+    "dr_narrow_seed038": {
+      "robot": "dr_narrow_seed038",
+      "task_name": "dr_narrow_seed038",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed038/urdf/dr_narrow_seed038.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 12.316743299999999,
+        "base_mass_kg": 3.77935,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        12.316743299999999,
+        3.77935,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed038/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.8588528633117676,
+        -0.039708252996206284,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 12.316743299999999,
+          "base_mass_kg": 3.77935,
+          "base_length_m": 0.358861,
+          "base_width_m": 0.0891905,
+          "base_height_m": 0.108746,
+          "thigh_length_m": 0.293436,
+          "calf_length_m": 0.293436,
+          "leg_length_m": 0.586872
+        }
+      }
+    },
+    "dr_narrow_seed041": {
+      "robot": "dr_narrow_seed041",
+      "task_name": "dr_narrow_seed041",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed041/urdf/dr_narrow_seed041.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 12.233836400000001,
+        "base_mass_kg": 1.4457,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        12.233836400000001,
+        1.4457,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed041/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.8906263709068298,
+        -1.8469434976577759,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 12.233836400000001,
+          "base_mass_kg": 1.4457,
+          "base_length_m": 0.338719,
+          "base_width_m": 0.0841845,
+          "base_height_m": 0.102642,
+          "thigh_length_m": 0.225688,
+          "calf_length_m": 0.225688,
+          "leg_length_m": 0.451376
+        }
+      }
+    },
+    "dr_narrow_seed042": {
+      "robot": "dr_narrow_seed042",
+      "task_name": "dr_narrow_seed042",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed042/urdf/dr_narrow_seed042.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 11.036718035999998,
+        "base_mass_kg": 4.36706,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        11.036718035999998,
+        4.36706,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed042/ppo_history/body.json",
+      "body_param_normalized": [
+        -1.3494147062301636,
+        0.4154287874698639,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 11.036718035999998,
+          "base_mass_kg": 4.36706,
+          "base_length_m": 0.357321,
+          "base_width_m": 0.0888078,
+          "base_height_m": 0.108279,
+          "thigh_length_m": 0.249246,
+          "calf_length_m": 0.249246,
+          "leg_length_m": 0.498492
+        }
+      }
+    },
+    "dr_narrow_seed043": {
+      "robot": "dr_narrow_seed043",
+      "task_name": "dr_narrow_seed043",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed043/urdf/dr_narrow_seed043.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 16.515706319999996,
+        "base_mass_kg": 2.66689,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        16.515706319999996,
+        2.66689,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed043/ppo_history/body.json",
+      "body_param_normalized": [
+        0.7503750920295715,
+        -0.9012244939804077,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 16.515706319999996,
+          "base_mass_kg": 2.66689,
+          "base_length_m": 0.318273,
+          "base_width_m": 0.079103,
+          "base_height_m": 0.0964465,
+          "thigh_length_m": 0.114139,
+          "calf_length_m": 0.114139,
+          "leg_length_m": 0.228278
+        }
+      }
+    },
+    "dr_narrow_seed045": {
+      "robot": "dr_narrow_seed045",
+      "task_name": "dr_narrow_seed045",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed045/urdf/dr_narrow_seed045.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 10.950553361999999,
+        "base_mass_kg": 5.01245,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        10.950553361999999,
+        5.01245,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed045/ppo_history/body.json",
+      "body_param_normalized": [
+        -1.382436990737915,
+        0.9152345657348633,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 10.950553361999999,
+          "base_mass_kg": 5.01245,
+          "base_length_m": 0.449786,
+          "base_width_m": 0.111789,
+          "base_height_m": 0.136299,
+          "thigh_length_m": 0.199006,
+          "calf_length_m": 0.199006,
+          "leg_length_m": 0.398012
+        }
+      }
+    },
+    "dr_narrow_seed046": {
+      "robot": "dr_narrow_seed046",
+      "task_name": "dr_narrow_seed046",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed046/urdf/dr_narrow_seed046.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 10.899566752000002,
+        "base_mass_kg": 3.3427,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        10.899566752000002,
+        3.3427,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed046/ppo_history/body.json",
+      "body_param_normalized": [
+        -1.4019771814346313,
+        -0.3778606653213501,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 10.899566752000002,
+          "base_mass_kg": 3.3427,
+          "base_length_m": 0.418911,
+          "base_width_m": 0.104115,
+          "base_height_m": 0.126943,
+          "thigh_length_m": 0.17766,
+          "calf_length_m": 0.17766,
+          "leg_length_m": 0.35532
+        }
+      }
+    },
+    "dr_narrow_seed047": {
+      "robot": "dr_narrow_seed047",
+      "task_name": "dr_narrow_seed047",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed047/urdf/dr_narrow_seed047.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 16.33070774,
+        "base_mass_kg": 3.58388,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        16.33070774,
+        3.58388,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed047/ppo_history/body.json",
+      "body_param_normalized": [
+        0.6794751286506653,
+        -0.1910850554704666,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 16.33070774,
+          "base_mass_kg": 3.58388,
+          "base_length_m": 0.318038,
+          "base_width_m": 0.0790445,
+          "base_height_m": 0.0963751,
+          "thigh_length_m": 0.221257,
+          "calf_length_m": 0.221257,
+          "leg_length_m": 0.442514
+        }
+      }
+    },
+    "dr_narrow_seed048": {
+      "robot": "dr_narrow_seed048",
+      "task_name": "dr_narrow_seed048",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed048/urdf/dr_narrow_seed048.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 18.30558168,
+        "base_mass_kg": 4.83498,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        18.30558168,
+        4.83498,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed048/ppo_history/body.json",
+      "body_param_normalized": [
+        1.4363340139389038,
+        0.777797281742096,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 18.30558168,
+          "base_mass_kg": 4.83498,
+          "base_length_m": 0.303592,
+          "base_width_m": 0.0754541,
+          "base_height_m": 0.0919976,
+          "thigh_length_m": 0.13491,
+          "calf_length_m": 0.13491,
+          "leg_length_m": 0.26982
+        }
+      }
+    },
+    "dr_narrow_seed050": {
+      "robot": "dr_narrow_seed050",
+      "task_name": "dr_narrow_seed050",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed050/urdf/dr_narrow_seed050.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 14.19173004,
+        "base_mass_kg": 2.08991,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        14.19173004,
+        2.08991,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed050/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.14027506113052368,
+        -1.3480517864227295,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 14.19173004,
+          "base_mass_kg": 2.08991,
+          "base_length_m": 0.375388,
+          "base_width_m": 0.0932981,
+          "base_height_m": 0.113754,
+          "thigh_length_m": 0.160568,
+          "calf_length_m": 0.160568,
+          "leg_length_m": 0.321136
+        }
+      }
+    },
+    "dr_narrow_seed051": {
+      "robot": "dr_narrow_seed051",
+      "task_name": "dr_narrow_seed051",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed051/urdf/dr_narrow_seed051.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 11.93414414,
+        "base_mass_kg": 1.91471,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        11.93414414,
+        1.91471,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed051/ppo_history/body.json",
+      "body_param_normalized": [
+        -1.0054816007614136,
+        -1.4837309122085571,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 11.93414414,
+          "base_mass_kg": 1.91471,
+          "base_length_m": 0.402644,
+          "base_width_m": 0.100072,
+          "base_height_m": 0.122013,
+          "thigh_length_m": 0.19225,
+          "calf_length_m": 0.19225,
+          "leg_length_m": 0.3845
+        }
+      }
+    },
+    "dr_narrow_seed052": {
+      "robot": "dr_narrow_seed052",
+      "task_name": "dr_narrow_seed052",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed052/urdf/dr_narrow_seed052.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 10.99891646,
+        "base_mass_kg": 2.02932,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        10.99891646,
+        2.02932,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed052/ppo_history/body.json",
+      "body_param_normalized": [
+        -1.363901972770691,
+        -1.3949741125106812,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 10.99891646,
+          "base_mass_kg": 2.02932,
+          "base_length_m": 0.424822,
+          "base_width_m": 0.105584,
+          "base_height_m": 0.128734,
+          "thigh_length_m": 0.170961,
+          "calf_length_m": 0.170961,
+          "leg_length_m": 0.341922
+        }
+      }
+    },
+    "dr_narrow_seed054": {
+      "robot": "dr_narrow_seed054",
+      "task_name": "dr_narrow_seed054",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed054/urdf/dr_narrow_seed054.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 17.73485012,
+        "base_mass_kg": 2.85029,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        17.73485012,
+        2.85029,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed054/ppo_history/body.json",
+      "body_param_normalized": [
+        1.2176042795181274,
+        -0.7591949105262756,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 17.73485012,
+          "base_mass_kg": 2.85029,
+          "base_length_m": 0.364189,
+          "base_width_m": 0.0905148,
+          "base_height_m": 0.11036,
+          "thigh_length_m": 0.141221,
+          "calf_length_m": 0.141221,
+          "leg_length_m": 0.282442
+        }
+      }
+    },
+    "dr_narrow_seed055": {
+      "robot": "dr_narrow_seed055",
+      "task_name": "dr_narrow_seed055",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed055/urdf/dr_narrow_seed055.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 18.2868108,
+        "base_mass_kg": 6.36173,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        18.2868108,
+        6.36173,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed055/ppo_history/body.json",
+      "body_param_normalized": [
+        1.4291397333145142,
+        1.9601497650146484,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 18.2868108,
+          "base_mass_kg": 6.36173,
+          "base_length_m": 0.314971,
+          "base_width_m": 0.0782822,
+          "base_height_m": 0.0954457,
+          "thigh_length_m": 0.175455,
+          "calf_length_m": 0.175455,
+          "leg_length_m": 0.35091
+        }
+      }
+    },
+    "dr_narrow_seed057": {
+      "robot": "dr_narrow_seed057",
+      "task_name": "dr_narrow_seed057",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed057/urdf/dr_narrow_seed057.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 17.78639384,
+        "base_mass_kg": 2.15787,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        17.78639384,
+        2.15787,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed057/ppo_history/body.json",
+      "body_param_normalized": [
+        1.2373583316802979,
+        -1.295421838760376,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 17.78639384,
+          "base_mass_kg": 2.15787,
+          "base_length_m": 0.314104,
+          "base_width_m": 0.0780669,
+          "base_height_m": 0.0951831,
+          "thigh_length_m": 0.162025,
+          "calf_length_m": 0.162025,
+          "leg_length_m": 0.32405
+        }
+      }
+    },
+    "dr_narrow_seed058": {
+      "robot": "dr_narrow_seed058",
+      "task_name": "dr_narrow_seed058",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed058/urdf/dr_narrow_seed058.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 13.296045880000005,
+        "base_mass_kg": 3.96766,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        13.296045880000005,
+        3.96766,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed058/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.48354071378707886,
+        0.10612352937459946,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 13.296045880000005,
+          "base_mass_kg": 3.96766,
+          "base_length_m": 0.355901,
+          "base_width_m": 0.0884549,
+          "base_height_m": 0.107849,
+          "thigh_length_m": 0.200713,
+          "calf_length_m": 0.200713,
+          "leg_length_m": 0.401426
+        }
+      }
+    },
+    "dr_narrow_seed060": {
+      "robot": "dr_narrow_seed060",
+      "task_name": "dr_narrow_seed060",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed060/urdf/dr_narrow_seed060.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 13.932357439999999,
+        "base_mass_kg": 3.16265,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        13.932357439999999,
+        3.16265,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed060/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.23967809975147247,
+        -0.5172957181930542,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 13.932357439999999,
+          "base_mass_kg": 3.16265,
+          "base_length_m": 0.346235,
+          "base_width_m": 0.0860527,
+          "base_height_m": 0.10492,
+          "thigh_length_m": 0.161372,
+          "calf_length_m": 0.161372,
+          "leg_length_m": 0.322744
+        }
+      }
+    },
+    "dr_narrow_seed063": {
+      "robot": "dr_narrow_seed063",
+      "task_name": "dr_narrow_seed063",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed063/urdf/dr_narrow_seed063.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 12.821000939999998,
+        "base_mass_kg": 3.47695,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        12.821000939999998,
+        3.47695,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed063/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.6655989289283752,
+        -0.2738942503929138,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 12.821000939999998,
+          "base_mass_kg": 3.47695,
+          "base_length_m": 0.384317,
+          "base_width_m": 0.0955174,
+          "base_height_m": 0.11646,
+          "thigh_length_m": 0.11927,
+          "calf_length_m": 0.11927,
+          "leg_length_m": 0.23854
+        }
+      }
+    },
+    "dr_narrow_seed065": {
+      "robot": "dr_narrow_seed065",
+      "task_name": "dr_narrow_seed065",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed065/urdf/dr_narrow_seed065.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 16.815091380000002,
+        "base_mass_kg": 2.8048,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        16.815091380000002,
+        2.8048,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed065/ppo_history/body.json",
+      "body_param_normalized": [
+        0.8651126027107239,
+        -0.794423520565033,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 16.815091380000002,
+          "base_mass_kg": 2.8048,
+          "base_length_m": 0.333862,
+          "base_width_m": 0.0829773,
+          "base_height_m": 0.10117,
+          "thigh_length_m": 0.148789,
+          "calf_length_m": 0.148789,
+          "leg_length_m": 0.297578
+        }
+      }
+    },
+    "dr_narrow_seed066": {
+      "robot": "dr_narrow_seed066",
+      "task_name": "dr_narrow_seed066",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed066/urdf/dr_narrow_seed066.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 17.347694960000002,
+        "base_mass_kg": 2.99901,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        17.347694960000002,
+        2.99901,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed066/ppo_history/body.json",
+      "body_param_normalized": [
+        1.069229245185852,
+        -0.644022524356842,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 17.347694960000002,
+          "base_mass_kg": 2.99901,
+          "base_length_m": 0.324177,
+          "base_width_m": 0.0805704,
+          "base_height_m": 0.0982355,
+          "thigh_length_m": 0.158342,
+          "calf_length_m": 0.158342,
+          "leg_length_m": 0.316684
+        }
+      }
+    },
+    "dr_narrow_seed067": {
+      "robot": "dr_narrow_seed067",
+      "task_name": "dr_narrow_seed067",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed067/urdf/dr_narrow_seed067.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 12.434098524000003,
+        "base_mass_kg": 4.39552,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        12.434098524000003,
+        4.39552,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed067/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.8138771653175354,
+        0.437468945980072,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 12.434098524000003,
+          "base_mass_kg": 4.39552,
+          "base_length_m": 0.3831,
+          "base_width_m": 0.0952148,
+          "base_height_m": 0.116091,
+          "thigh_length_m": 0.257228,
+          "calf_length_m": 0.257228,
+          "leg_length_m": 0.514456
+        }
+      }
+    },
+    "dr_narrow_seed068": {
+      "robot": "dr_narrow_seed068",
+      "task_name": "dr_narrow_seed068",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed068/urdf/dr_narrow_seed068.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 17.7877899,
+        "base_mass_kg": 3.42066,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        17.7877899,
+        3.42066,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed068/ppo_history/body.json",
+      "body_param_normalized": [
+        1.2378934621810913,
+        -0.31748655438423157,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 17.7877899,
+          "base_mass_kg": 3.42066,
+          "base_length_m": 0.33999,
+          "base_width_m": 0.0845005,
+          "base_height_m": 0.103027,
+          "thigh_length_m": 0.208289,
+          "calf_length_m": 0.208289,
+          "leg_length_m": 0.416578
+        }
+      }
+    },
+    "dr_narrow_seed069": {
+      "robot": "dr_narrow_seed069",
+      "task_name": "dr_narrow_seed069",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed069/urdf/dr_narrow_seed069.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 11.459292535999998,
+        "base_mass_kg": 4.50418,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        11.459292535999998,
+        4.50418,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed069/ppo_history/body.json",
+      "body_param_normalized": [
+        -1.1874656677246094,
+        0.5216177105903625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 11.459292535999998,
+          "base_mass_kg": 4.50418,
+          "base_length_m": 0.34554,
+          "base_width_m": 0.0858797,
+          "base_height_m": 0.104709,
+          "thigh_length_m": 0.166344,
+          "calf_length_m": 0.166344,
+          "leg_length_m": 0.332688
+        }
+      }
+    },
+    "dr_narrow_seed072": {
+      "robot": "dr_narrow_seed072",
+      "task_name": "dr_narrow_seed072",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed072/urdf/dr_narrow_seed072.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 16.96612378,
+        "base_mass_kg": 3.88387,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        16.96612378,
+        3.88387,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed072/ppo_history/body.json",
+      "body_param_normalized": [
+        0.9229945540428162,
+        0.04123446345329285,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 16.96612378,
+          "base_mass_kg": 3.88387,
+          "base_length_m": 0.317022,
+          "base_width_m": 0.078792,
+          "base_height_m": 0.0960673,
+          "thigh_length_m": 0.18577,
+          "calf_length_m": 0.18577,
+          "leg_length_m": 0.37154
+        }
+      }
+    },
+    "dr_narrow_seed073": {
+      "robot": "dr_narrow_seed073",
+      "task_name": "dr_narrow_seed073",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed073/urdf/dr_narrow_seed073.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 12.711895570000005,
+        "base_mass_kg": 5.05942,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        12.711895570000005,
+        5.05942,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed073/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.707412838935852,
+        0.951609194278717,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 12.711895570000005,
+          "base_mass_kg": 5.05942,
+          "base_length_m": 0.397672,
+          "base_width_m": 0.0988366,
+          "base_height_m": 0.120507,
+          "thigh_length_m": 0.227836,
+          "calf_length_m": 0.227836,
+          "leg_length_m": 0.455672
+        }
+      }
+    },
+    "dr_narrow_seed074": {
+      "robot": "dr_narrow_seed074",
+      "task_name": "dr_narrow_seed074",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed074/urdf/dr_narrow_seed074.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 16.94234722,
+        "base_mass_kg": 3.38134,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        16.94234722,
+        3.38134,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed074/ppo_history/body.json",
+      "body_param_normalized": [
+        0.9138821363449097,
+        -0.3479368984699249,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 16.94234722,
+          "base_mass_kg": 3.38134,
+          "base_length_m": 0.331387,
+          "base_width_m": 0.0823624,
+          "base_height_m": 0.10042,
+          "thigh_length_m": 0.255274,
+          "calf_length_m": 0.255274,
+          "leg_length_m": 0.510548
+        }
+      }
+    },
+    "dr_narrow_seed076": {
+      "robot": "dr_narrow_seed076",
+      "task_name": "dr_narrow_seed076",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed076/urdf/dr_narrow_seed076.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 18.308596759999997,
+        "base_mass_kg": 3.63025,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        18.308596759999997,
+        3.63025,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed076/ppo_history/body.json",
+      "body_param_normalized": [
+        1.4374897480010986,
+        -0.15517497062683105,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 18.308596759999997,
+          "base_mass_kg": 3.63025,
+          "base_length_m": 0.347734,
+          "base_width_m": 0.086425,
+          "base_height_m": 0.105374,
+          "thigh_length_m": 0.164348,
+          "calf_length_m": 0.164348,
+          "leg_length_m": 0.328696
+        }
+      }
+    },
+    "dr_narrow_seed078": {
+      "robot": "dr_narrow_seed078",
+      "task_name": "dr_narrow_seed078",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed078/urdf/dr_narrow_seed078.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 18.00386144,
+        "base_mass_kg": 4.18933,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        18.00386144,
+        4.18933,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed078/ppo_history/body.json",
+      "body_param_normalized": [
+        1.3207017183303833,
+        0.27779027819633484,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 18.00386144,
+          "base_mass_kg": 4.18933,
+          "base_length_m": 0.30821,
+          "base_width_m": 0.076602,
+          "base_height_m": 0.0933971,
+          "thigh_length_m": 0.226629,
+          "calf_length_m": 0.226629,
+          "leg_length_m": 0.453258
+        }
+      }
+    },
+    "dr_narrow_seed080": {
+      "robot": "dr_narrow_seed080",
+      "task_name": "dr_narrow_seed080",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed080/urdf/dr_narrow_seed080.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 12.420605559999997,
+        "base_mass_kg": 3.81902,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        12.420605559999997,
+        3.81902,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed080/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.8190481066703796,
+        -0.008986844681203365,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 12.420605559999997,
+          "base_mass_kg": 3.81902,
+          "base_length_m": 0.379498,
+          "base_width_m": 0.0943196,
+          "base_height_m": 0.114999,
+          "thigh_length_m": 0.16542,
+          "calf_length_m": 0.16542,
+          "leg_length_m": 0.33084
+        }
+      }
+    },
+    "dr_narrow_seed082": {
+      "robot": "dr_narrow_seed082",
+      "task_name": "dr_narrow_seed082",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed082/urdf/dr_narrow_seed082.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 19.50157726,
+        "base_mass_kg": 3.32805,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        19.50157726,
+        3.32805,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed082/ppo_history/body.json",
+      "body_param_normalized": [
+        1.894692063331604,
+        -0.38920608162879944,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 19.50157726,
+          "base_mass_kg": 3.32805,
+          "base_length_m": 0.342376,
+          "base_width_m": 0.0850934,
+          "base_height_m": 0.10375,
+          "thigh_length_m": 0.217867,
+          "calf_length_m": 0.217867,
+          "leg_length_m": 0.435734
+        }
+      }
+    },
+    "dr_narrow_seed083": {
+      "robot": "dr_narrow_seed083",
+      "task_name": "dr_narrow_seed083",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed083/urdf/dr_narrow_seed083.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 13.998337740000006,
+        "base_mass_kg": 3.75867,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        13.998337740000006,
+        3.75867,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed083/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.21439167857170105,
+        -0.05572330951690674,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 13.998337740000006,
+          "base_mass_kg": 3.75867,
+          "base_length_m": 0.33964,
+          "base_width_m": 0.0844134,
+          "base_height_m": 0.102921,
+          "thigh_length_m": 0.223768,
+          "calf_length_m": 0.223768,
+          "leg_length_m": 0.447536
+        }
+      }
+    },
+    "dr_narrow_seed084": {
+      "robot": "dr_narrow_seed084",
+      "task_name": "dr_narrow_seed084",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed084/urdf/dr_narrow_seed084.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 12.07758538,
+        "base_mass_kg": 3.00867,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        12.07758538,
+        3.00867,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed084/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.9505086541175842,
+        -0.6365416049957275,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 12.07758538,
+          "base_mass_kg": 3.00867,
+          "base_length_m": 0.307888,
+          "base_width_m": 0.0765219,
+          "base_height_m": 0.0932995,
+          "thigh_length_m": 0.129403,
+          "calf_length_m": 0.129403,
+          "leg_length_m": 0.258806
+        }
+      }
+    },
+    "dr_narrow_seed085": {
+      "robot": "dr_narrow_seed085",
+      "task_name": "dr_narrow_seed085",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed085/urdf/dr_narrow_seed085.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 13.876789679999995,
+        "base_mass_kg": 4.46664,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        13.876789679999995,
+        4.46664,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed085/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.26097410917282104,
+        0.49254584312438965,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 13.876789679999995,
+          "base_mass_kg": 4.46664,
+          "base_length_m": 0.394314,
+          "base_width_m": 0.098002,
+          "base_height_m": 0.119489,
+          "thigh_length_m": 0.178213,
+          "calf_length_m": 0.178213,
+          "leg_length_m": 0.356426
+        }
+      }
+    },
+    "dr_narrow_seed086": {
+      "robot": "dr_narrow_seed086",
+      "task_name": "dr_narrow_seed086",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed086/urdf/dr_narrow_seed086.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 15.822971200000003,
+        "base_mass_kg": 2.29776,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        15.822971200000003,
+        2.29776,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed086/ppo_history/body.json",
+      "body_param_normalized": [
+        0.4848882555961609,
+        -1.1870876550674438,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 15.822971200000003,
+          "base_mass_kg": 2.29776,
+          "base_length_m": 0.331448,
+          "base_width_m": 0.0823775,
+          "base_height_m": 0.100439,
+          "thigh_length_m": 0.122475,
+          "calf_length_m": 0.122475,
+          "leg_length_m": 0.24495
+        }
+      }
+    },
+    "dr_narrow_seed089": {
+      "robot": "dr_narrow_seed089",
+      "task_name": "dr_narrow_seed089",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed089/urdf/dr_narrow_seed089.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 11.888390727999997,
+        "base_mass_kg": 4.3867,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        11.888390727999997,
+        4.3867,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed089/ppo_history/body.json",
+      "body_param_normalized": [
+        -1.023016333580017,
+        0.43063846230506897,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 11.888390727999997,
+          "base_mass_kg": 4.3867,
+          "base_length_m": 0.376154,
+          "base_width_m": 0.0934886,
+          "base_height_m": 0.113986,
+          "thigh_length_m": 0.161456,
+          "calf_length_m": 0.161456,
+          "leg_length_m": 0.322912
+        }
+      }
+    },
+    "dr_narrow_seed090": {
+      "robot": "dr_narrow_seed090",
+      "task_name": "dr_narrow_seed090",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed090/urdf/dr_narrow_seed090.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 13.523587139999998,
+        "base_mass_kg": 2.3,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        13.523587139999998,
+        2.3,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed090/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.39633697271347046,
+        -1.1853530406951904,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 13.523587139999998,
+          "base_mass_kg": 2.3,
+          "base_length_m": 0.323992,
+          "base_width_m": 0.0805242,
+          "base_height_m": 0.0981793,
+          "thigh_length_m": 0.272499,
+          "calf_length_m": 0.272499,
+          "leg_length_m": 0.544998
+        }
+      }
+    },
+    "dr_narrow_seed091": {
+      "robot": "dr_narrow_seed091",
+      "task_name": "dr_narrow_seed091",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed091/urdf/dr_narrow_seed091.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 16.391994640000004,
+        "base_mass_kg": 2.53052,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        16.391994640000004,
+        2.53052,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed091/ppo_history/body.json",
+      "body_param_normalized": [
+        0.7029629945755005,
+        -1.0068327188491821,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 16.391994640000004,
+          "base_mass_kg": 2.53052,
+          "base_length_m": 0.331207,
+          "base_width_m": 0.0823175,
+          "base_height_m": 0.100366,
+          "thigh_length_m": 0.149364,
+          "calf_length_m": 0.149364,
+          "leg_length_m": 0.298728
+        }
+      }
+    },
+    "dr_narrow_seed092": {
+      "robot": "dr_narrow_seed092",
+      "task_name": "dr_narrow_seed092",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed092/urdf/dr_narrow_seed092.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 13.697246779999997,
+        "base_mass_kg": 5.03893,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        13.697246779999997,
+        5.03893,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed092/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.3297830820083618,
+        0.935741126537323,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 13.697246779999997,
+          "base_mass_kg": 5.03893,
+          "base_length_m": 0.434267,
+          "base_width_m": 0.107932,
+          "base_height_m": 0.131596,
+          "thigh_length_m": 0.227369,
+          "calf_length_m": 0.227369,
+          "leg_length_m": 0.454738
+        }
+      }
+    },
+    "dr_narrow_seed093": {
+      "robot": "dr_narrow_seed093",
+      "task_name": "dr_narrow_seed093",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed093/urdf/dr_narrow_seed093.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 19.519088600000003,
+        "base_mass_kg": 5.64801,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        19.519088600000003,
+        5.64801,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed093/ppo_history/body.json",
+      "body_param_normalized": [
+        1.9014031887054443,
+        1.4074273109436035,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 19.519088600000003,
+          "base_mass_kg": 5.64801,
+          "base_length_m": 0.392204,
+          "base_width_m": 0.0974777,
+          "base_height_m": 0.11885,
+          "thigh_length_m": 0.179257,
+          "calf_length_m": 0.179257,
+          "leg_length_m": 0.358514
+        }
+      }
+    },
+    "dr_narrow_seed096": {
+      "robot": "dr_narrow_seed096",
+      "task_name": "dr_narrow_seed096",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed096/urdf/dr_narrow_seed096.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 11.345960997999997,
+        "base_mass_kg": 4.31124,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        11.345960997999997,
+        4.31124,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed096/ppo_history/body.json",
+      "body_param_normalized": [
+        -1.230899453163147,
+        0.3722004294395447,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 11.345960997999997,
+          "base_mass_kg": 4.31124,
+          "base_length_m": 0.333266,
+          "base_width_m": 0.0828293,
+          "base_height_m": 0.10099,
+          "thigh_length_m": 0.248551,
+          "calf_length_m": 0.248551,
+          "leg_length_m": 0.497102
+        }
+      }
+    },
+    "dr_narrow_seed098": {
+      "robot": "dr_narrow_seed098",
+      "task_name": "dr_narrow_seed098",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed098/urdf/dr_narrow_seed098.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 14.014775765999994,
+        "base_mass_kg": 6.75667,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        14.014775765999994,
+        6.75667,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed098/ppo_history/body.json",
+      "body_param_normalized": [
+        -0.20809173583984375,
+        2.266000747680664,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 14.014775765999994,
+          "base_mass_kg": 6.75667,
+          "base_length_m": 0.411152,
+          "base_width_m": 0.102187,
+          "base_height_m": 0.124591,
+          "thigh_length_m": 0.186516,
+          "calf_length_m": 0.186516,
+          "leg_length_m": 0.373032
+        }
+      }
+    },
+    "dr_narrow_seed100": {
+      "robot": "dr_narrow_seed100",
+      "task_name": "dr_narrow_seed100",
+      "urdf_path": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed100/urdf/dr_narrow_seed100.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 16.557689640000003,
+        "base_mass_kg": 5.23329,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        16.557689640000003,
+        5.23329,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "source_body_json": "/workspace/vintix_go2/dr_robots_ppo_history/dr_narrow_genloco/generated/dr_narrow_seed100/ppo_history/body.json",
+      "body_param_normalized": [
+        0.7664647102355957,
+        1.0862584114074707,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "role": "train",
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 16.557689640000003,
+          "base_mass_kg": 5.23329,
+          "base_length_m": 0.382732,
+          "base_width_m": 0.0951233,
+          "base_height_m": 0.115979,
+          "thigh_length_m": 0.200341,
+          "calf_length_m": 0.200341,
+          "leg_length_m": 0.400682
+        }
+      }
+    },
+    "go1_walking_ad": {
+      "robot": "go1",
+      "task_name": "go1_walking_ad",
+      "urdf_path": "/workspace/Genesis/genesis/assets/urdf/go1/urdf/go1.urdf",
+      "schema_version": "v1",
+      "body_param_names": [
+        "total_mass_kg",
+        "base_mass_kg",
+        "base_length_m",
+        "base_width_m",
+        "base_height_m",
+        "thigh_length_m",
+        "calf_length_m",
+        "leg_length_m"
+      ],
+      "body_param_raw": {
+        "total_mass_kg": 13.100528,
+        "base_mass_kg": 5.204,
+        "base_length_m": 0.3578174,
+        "base_width_m": 0.08893121384615385,
+        "base_height_m": 0.10842949846153843,
+        "thigh_length_m": 0.18288361538461534,
+        "calf_length_m": 0.18288361538461534,
+        "leg_length_m": 0.3657672307692307
+      },
+      "body_param_vector": [
+        13.100528,
+        5.204,
+        0.3578174,
+        0.08893121384615385,
+        0.10842949846153843,
+        0.18288361538461534,
+        0.18288361538461534,
+        0.3657672307692307
+      ],
+      "role": "eval_holdout",
+      "body_param_normalized": [
+        -0.5584719777107239,
+        1.0635753870010376,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mass_only_mask": {
+        "length_keys_fixed_to": "body_stats.mean",
+        "mass_keys_kept": [
+          "total_mass_kg",
+          "base_mass_kg"
+        ],
+        "source_task_raw_snapshot": {
+          "total_mass_kg": 13.100528,
+          "base_mass_kg": 5.204,
+          "base_length_m": 0.3762,
+          "base_width_m": 0.0935,
+          "base_height_m": 0.114,
+          "thigh_length_m": 0.213,
+          "calf_length_m": 0.213,
+          "leg_length_m": 0.426
+        }
+      }
+    }
+  },
+  "mass_only": {
+    "issue": 40,
+    "source": "/workspace/vintix_go2/dr_narrow_morph_obs_concat/configs/body_params.json",
+    "n_tasks_masked": 66,
+    "mean_raw_length": {
+      "base_length_m": 0.3578174,
+      "base_width_m": 0.08893121384615385,
+      "base_height_m": 0.10842949846153843,
+      "thigh_length_m": 0.18288361538461534,
+      "calf_length_m": 0.18288361538461534,
+      "leg_length_m": 0.3657672307692307
+    },
+    "mean_raw_mass": {
+      "total_mass_kg": 14.55775090676923,
+      "base_mass_kg": 3.8306244615384606
+    }
+  }
+}
