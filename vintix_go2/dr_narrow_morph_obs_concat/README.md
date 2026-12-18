@@ -27,9 +27,17 @@ Notion: [形態情報付きAD（DR履歴→Go1評価）](https://app.notion.com/
 - [x] Go1 **質量軸**完了。高側崖 **1.25×**、低側 0.25× でも **99.7%**
 - [x] Go1 **大きさ軸**完了（2026-12-09 04:58 UTC）。高側崖 **1.1× 0%**/10。低側 0.5–0.9× は完走 **99.3–100%**/10。size_density はやらない（合意）
 - [x] #21（形態なし）との最終比較図更新済み
-- [ ] **追加 epoch（ユーザー指示 2026-12-16）:** 5→10 学習・mass 1.0× 評価 **完了**（非改善 1/2）。10→15 学習は **完了**（`0014_epoch`）。ep15 mass 1.0× 評価は seed0 SIGSEGV 後に `--resume` 再起動中（pending 9・seed1 済）。頭打ちは連続 2 点非改善。新規 Issue なし
+- [x] **追加 epoch（ユーザー指示 2026-12-16）:** 5→10→15 まで実施。mass 1.0×（各 10 seed）は ep5 **100%/7.65** → ep10 **87.0%/7.35** → ep15 **83.5%/7.08**。連続 2 点非改善で打ち切り（`plateau_2_points`）。**採用 ckpt = `0004_epoch`（ep5）**。train loss は ep5–14 で **0.449→0.447** とほぼ平坦
 
 ## 実行ログ
+
+### 2026-12-18 22:05 UTC: ep15 mass1.0 完了・頭打ち → 採用 ep5
+
+- **分かったこと:** Go1 質量 1.0×（10 seed）で ep15 は完走 **83.5%±1.0** / return **7.08±0.05**。ep10（**87.0%/7.35**）よりさらに悪化。連続 2 点非改善のため打ち切り。採用は ep5（`0004_epoch`・**100%/7.65**）。train loss ep10–14 は **0.4478→0.4474** で平坦のまま
+- **実行内容:** 前回 tick の `--resume` 親が seed0 リトライ込みで 9 seed を完了し、`EXTRA_EPOCHS_PLATEAU_DONE` を書いた（親 PID **1514357**・終了済み）。本 tick は集計・図・記録のみ（新規 GPU ジョブなし）
+- **結果:** `results/extra_epochs_mass1_summary.json`（`stop_reason=plateau_2_points`）。図 `figures/go1_mass1_extra_epochs_completion_return_mean_std.png`、`figures/go1_mass1_extra_epochs_train_loss_5to15_vs_walking.png`
+- **考察:** 「崖＝5 epoch 打ち切り／学習不足」仮説は基準体では棄却。追加学習は imitation を動かさず、基準歩行だけ悪化させた。形態本線の次は #40（寸法チャンネル学習アブレーション・承認待ち）
+- **次:** #30 を完了扱い（質量・大きさ評価＋追加 epoch 打ち切りまで済）。#40 承認待ち。#11 STOP 維持
 
 ### 2026-12-18 20:05 UTC: 10→15 学習完了・mass1.0 評価が SIGSEGV → 再開
 
