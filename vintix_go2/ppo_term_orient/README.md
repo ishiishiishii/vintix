@@ -138,3 +138,9 @@ nohup bash vintix_go2/ppo_term_orient/run_term_sweep_go1.sh \
 - 学習完了印: `logs/TERM25_REMAINING_DONE`（20:53 UTC）
 - 評価動画完了: `logs/TERM25_VIDEOS_DONE`（21:15 UTC）。全8機の forward / random ±1 は `figures/videos/term25/`
 - **読み:** もともと ±1 成功機への 25° 副作用は全8機でも見えない。失敗3機は 25° だけで成功線を超える。±1 系収集の θ=25° 暫定確定を維持。本線デフォルト変更は `needs-decision`
+
+### 2026-12-18 — term25 動画を Notion 埋め込み・Spot/#41 方針
+
+- **動画:** 全8機の forward / random ±1（計16本）を `git add -f` → コミット `f38aee99`。jsDelivr で Notion 合併ページに横並び埋め込み済み（CDN `content-type: video/mp4` 確認）。
+- **ユーザー合意:** Spot は ±1+term25 を **他ロボット収集のあと**に揃えてから今回の履歴収集へ入れる（Issue [#41](https://github.com/ishiishiishii/vintix/issues/41)、`later`）。Laikago は今回の収集・term25 追実験の対象外（#23 は調査メモのまま later）。
+- **判断待ち（変更なし）:** 本線デフォルト θ を 25° にするか。
