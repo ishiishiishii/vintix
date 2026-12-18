@@ -73,3 +73,16 @@ Notion: [PPOとVintixの訓練コスト・モデル規模比較](https://www.not
 | #29 morph-conditioned `0004_epoch` | **1,301,082** | body token 系で +69,376 |
 
 Go1 のみ比較表の「Vintix」列は引き続き `go1_data1M`。#30/#29 は参考行。比較範囲の判断は従来どおり needs-decision。
+
+## 追記（2026-12-18・机上・#30 追加学習の壁時計）
+
+#30 obs-concat の追加 epoch（5→10、同一データ・同一設定）の実測。本比較表の正（`go1_data1M_5epochs` ≈1.83 h）とは別行。
+
+| 項目 | 値 |
+|------|-----|
+| 区間 | start_epoch=5 → epochs=10（ckpt `0009_epoch`） |
+| 壁時計 | **≈16.1 h**（2026-12-17 08:06 → 2026-12-18 00:14 UTC） |
+| 1 epoch | ≈ **3.22 h**（連続 ckpt の mtime 間隔） |
+| ログ | `dr_narrow_morph_obs_concat/logs/train_cont_to_10.log` / W&B offline `.../74m3fccu` |
+
+`go1_data1M`（≈22 min/epoch）より 1 epoch が長い主因は、narrow 成功 65 体・`context_len=2048`・`steps/epoch=85280` 側のデータ規模差。公平比較の単位を揃える判断は従来どおり needs-decision。
