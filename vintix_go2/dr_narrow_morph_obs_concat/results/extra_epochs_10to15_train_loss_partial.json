@@ -1,10 +1,10 @@
 {
   "source": "/workspace/vintix_go2/dr_narrow_morph_obs_concat/wandb/offline-run-20261218_023143-9mgir7mu/run-9mgir7mu.wandb",
   "wandb_run": "offline-run-20261218_023143-9mgir7mu",
-  "note": "10\u219215 cont; complete epochs only when n_log_points covers full epoch. Scan at tick 20261218_135801.",
+  "note": "10\u219215 cont; complete epochs when n_log_points covers full epoch. Scan at tick 20261218_170120.",
   "steps_per_epoch": 85280,
-  "max_step_seen": 301507,
-  "approx_epoch_progress": 3.5355065666041274,
+  "max_step_seen": 382302,
+  "approx_epoch_progress": 4.482915103189494,
   "epoch_mean_train_task_loss": {
     "10": {
       "mean": 0.44779604705655157,
@@ -22,17 +22,23 @@
       "frac_of_expected_logs": 1.0
     },
     "13": {
-      "mean": 0.4473627661838289,
-      "n_log_points": 91336,
-      "frac_of_expected_logs": 0.5355065666041275
+      "mean": 0.447423214071347,
+      "n_log_points": 170560,
+      "frac_of_expected_logs": 1.0
+    },
+    "14": {
+      "mean": 0.44752194770500875,
+      "n_log_points": 82365,
+      "frac_of_expected_logs": 0.4829092401500938
     }
   },
   "complete_epochs": [
     10,
     11,
-    12
+    12,
+    13
   ],
   "partial_epochs": [
-    13
+    14
   ]
 }

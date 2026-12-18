@@ -1,7 +1,7 @@
 # 形態ベクトル寸法チャンネル学習アブレーション
 
 Issue: [#40](https://github.com/ishiishiishii/vintix/issues/40)  
-状態: **設計＋学習用 body マスク＋`train.sh` まで**。学習・評価はユーザー承認後（`needs-decision`・見積もり 20–24 h）。**このディレクトリから学習を起動しない。**
+状態: **設計＋学習用 body マスク＋`train.sh`＋評価入口まで**。学習・評価はユーザー承認後（`needs-decision`・見積もり 20–24 h）。**このディレクトリから学習を起動しない。**
 
 詳細設計・推奨判断・見積もりは [`DESIGN.md`](DESIGN.md) を正とする。
 
@@ -12,10 +12,16 @@ Issue: [#40](https://github.com/ishiishiishii/vintix/issues/40)
 | マスク付き body_params | `configs/body_params_mass_only.json`（66 task・寸法6＝train mean・質量2＝真値） |
 | ビルド脚本 | `scripts/build_mass_only_body_params.py`（#30 `body_params.json` から生成） |
 | 学習入口 | `train.sh`（#30 と同型・`body_params`/`save_dir`/`group` のみ差替。W&B は online/offline、disabled 既定なし） |
+| 評価入口 | `eval_go1_worker.py` / `eval_go1_pipeline.py` / `run_eval_and_report.sh` / `scripts/scaled_go1_body_params.py`（スケール後に寸法 mean マスク） |
 
-承認後: `setsid nohup bash train.sh`（共通コードは触らない）。評価は #30 の worker を継承し、スケール後ベクトルにも同じ寸法マスクを適用する予定。
+承認後: `setsid nohup bash train.sh` → 完了後 `setsid nohup bash run_eval_and_report.sh`（共通コードは触らない）。
 
 ## 実行ログ
+
+### 2026-12-18（tick 20261218_170120）
+
+- **分かったこと / やったこと:** 承認後の評価まで一気に回せるよう、#30 と同型の Go1 mass+size 評価入口を置いた。スケール後ベクトルにも寸法 mean マスクを適用する（机上検証: size 1.1× で寸法 z=0、mass 1.25× で質量だけ ×1.25）。学習・評価ジョブは起動していない。
+- **並行:** #30 追加 epoch は `0013` 済・いま ep14 ≈48%（親 PID 1210488）。本ディレクトリの作業は未接触。
 
 ### 2026-12-18（tick 20261218_135801）
 
