@@ -88,8 +88,13 @@ def main() -> None:
     plt.close(fig2)
     print("wrote", out2)
 
-    s14 = MORPH["seeds_1_to_4_bodies_001_to_100"]
-    bins = s14["leg_bins"]
+    morph_key = (
+        "seeds_1_to_5_bodies_001_to_100"
+        if "seeds_1_to_5_bodies_001_to_100" in MORPH
+        else "seeds_1_to_4_bodies_001_to_100"
+    )
+    s_morph = MORPH[morph_key]
+    bins = s_morph["leg_bins"]
     labels = [f"{row['lo']:.2f}-{row['hi']:.2f}" for row in bins]
     x = np.arange(len(bins))
     width = 0.24
@@ -129,9 +134,11 @@ def main() -> None:
     ax.axhline(15.0, color="#444444", linestyle="--", linewidth=1.2)
     ax.tick_params(axis="both", labelsize=13)
     for i, rew in enumerate(rews):
-        ax.text(i, rew + 0.55, f"{rew:.1f}", ha="center", va="bottom", fontsize=12)
+        label = f"{rew:.2f}" if rew < 1.0 else f"{rew:.1f}"
+        ax.text(i, max(rew, 0.0) + 0.55, label, ha="center", va="bottom", fontsize=12)
     fig3.subplots_adjust(left=0.16, right=0.97, top=0.98, bottom=0.08, hspace=0.16)
-    out3 = FIG_DIR / "dr_narrow_ppo_walk_success_and_reward_by_leg_length_bin_seeds1to4.png"
+    seed_tag = "seeds1to5" if morph_key.startswith("seeds_1_to_5") else "seeds1to4"
+    out3 = FIG_DIR / f"dr_narrow_ppo_walk_success_and_reward_by_leg_length_bin_{seed_tag}.png"
     fig3.savefig(out3, dpi=160)
     plt.close(fig3)
     print("wrote", out3)
