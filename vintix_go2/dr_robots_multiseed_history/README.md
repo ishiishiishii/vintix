@@ -28,9 +28,10 @@ Vintix の学習データとして保存する。
 - シード 2: **100/100 完了**（2026-11-26 18:28 UTC）
 - シード 3: **100/100 完了**（2026-11-28 08:41 UTC）。中央 ≈**22.0 分/体**（n=100）
 - シード 4: **100/100 完了**（2026-11-29 22:42 UTC）。中央 ≈**21.9 分/体**（n=100）
-- シード 5: **61/100**（#34 一巡後に再再開。2026-12-10 02:32 UTC）。全体中央 ≈**21.9 分/体**
+- シード 5: **72/100 収集中**（2026-12-19 01:26 UTC に `--seeds 5` で再開。073 から）。全体中央 ≈**22 分/体**
 - 以降シードを増やして同じ 100 体を繰り返す。旧見積の 200 体×10 シード（≈60 日）は採らない。途中経過は `status.json` と Notion に記録
 - 区切り（ユーザー合意 2026-11-30）: シード5の 100 待ちではなく**現ジョブ区切り**で #29 学習。評価後に collect 再開（24/100 から）。#29 第1波は基準全滅で打ち切り済み
+- 2026-12-19: 12 h ガードのため再開は **`--seeds 5` のみ**（seed6 以降は起動しない）
 
 ## 実行
 
@@ -38,15 +39,25 @@ Vintix の学習データとして保存する。
 cd /workspace/vintix_go2
 # Genesis / rsl-rl-lib が入っている base conda を使う（isaacgym_py38 だと import 失敗する）
 /opt/conda/bin/python dr_robots_multiseed_history/collect.py --dry_run
-PATH="/opt/conda/bin:$PATH" setsid nohup /opt/conda/bin/python -u dr_robots_multiseed_history/collect.py \
+# seed5 だけ完走させる例（12 h ガード内）
+PATH="/opt/conda/bin:$PATH" setsid nohup /opt/conda/bin/python -u dr_robots_multiseed_history/collect.py --seeds 5 \
   > dr_robots_multiseed_history/logs/collect.log 2>&1 < /dev/null &
 ```
 
 子プロセスも起動時のインタプリタ（`sys.executable`）を使う。
 
 1 回ごとのログは `logs/<narrow|wide>/<robot_id>_seed<k>.log`、進捗は `status.json`。
+（`--seeds 5` 起動中の `status.json` は seed5 スコープのみを表示する。seed1–4 完了はディスク上の成果物が正。）
 
 ## 実行ログ
+
+
+### 2026-12-19 01:26 UTC: seed5 を 72/100 から再開（`--seeds 5`・12 h ガード）
+
+- **分かったこと:** #30 追加 epoch 完了で GPU 空き。残り 28 体 ≈10.3 h はガード内。seed6 以降まで含めると超過
+- **実行内容:** `STOP` 削除。`collect.py --seeds 5` を `setsid nohup`（collect PID **1545680**）。現ジョブ `dr_narrow_seed073` seed5
+- **結果:** 再開時点 seed5=**72**/100、空き ≈680 GB。見込み ≈**2026-12-19 11:46 UTC**
+- **次:** seed5 100/100 で再記録。seed6 以降は判断待ち
 
 
 ### 2026-12-10 02:32 UTC: #34 一巡完了後に seed5 収集再開
