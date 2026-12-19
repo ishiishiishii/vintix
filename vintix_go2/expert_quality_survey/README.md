@@ -31,9 +31,28 @@ bash vintix_go2/expert_quality_survey/run_a1_mc_speed_ratio.sh
 | A1 | `a1-walking/model_350.pt` | 0.5 | 100% | 0.486 | **97.1%** | 20.86 |
 | Mini Cheetah | `minicheetah-walking/model_2990.pt` | 0.5 | 100% | 0.486 | **97.2%** | 21.06 |
 
-いずれも完走 ≥95%・指令比 ≥80% を満たす。拡充機の採用本も同線超え（詳細は `DESK_DRAFT_32.md`）。B1 は #16 最終採用の morfic901 で指令比 **98.6%**（旧 mid05 の 60.4% は途中経過）。
+いずれも完走 ≥95%・指令比 ≥80% を満たす。拡充機の #16 最終採用本も同線超え（詳細は `DESK_DRAFT_32.md`）。
+
+## 拡充機・#16 最終採用（10 env × 1000 step）
+
+| 機体 | ckpt | 指令 | 完走 | 実測 vx | 指令比 | 報酬 |
+|------|------|-----:|-----:|--------:|-------:|-----:|
+| Aliengo | `aliengo-walking-morfic/model_300.pt` | 0.5 | 100% | 0.486 | **97.3%** | 20.73 |
+| ANYmal-B | `anymalb-walking-morfic/model_300.pt` | 0.5 | 100% | 0.503 | **100.6%** | 18.02 |
+| B1 | `b1-walking-morfic/model_900.pt` | 0.5 | 100% | 0.493 | **98.6%** | 15.52 |
+| Spot | `spot-walking-isaac/model_600.pt` | 0.7 | 100% | 0.681 | **97.2%** | 20.30 |
+| Laikago | `laikago-walking-unitree/model_300.pt` | 0.4 | 100% | 0.397 | **99.3%** | 21.31 |
+
+旧 Aliengo / kp40 / mid07 / mid05 は途中経過。
 
 ## 実行ログ
+
+### 2026-12-19 13:33 JST（tick 20261219_043019）— 拡充機を #16 最終採用本に揃え、動画の見え方をメモした
+
+- **分かったこと:** 下書きの拡充機表は B1 以外、途中 ckpt のままだった。最終採用は Aliengo morfic（指令比 **97.3%**）/ ANYmal-B morfic（**100.6%**）/ B1 morfic901（**98.6%**）/ Spot isaac601（**97.2%**）/ Laikago unitree（**99.3%**）。いずれも完走 100%・指令比 ≥80%。旧 Aliengo 動画 `aliengo_walk_model300.mp4` は白い塊で脚が見えない。A1 / Mini Cheetah の既存動画は遠景。
+- **実行内容:** 机上突合と既存 mp4 からの静止画切り出しのみ。新規録画なし。GPU 未使用。#11 seed5 収集には未接触。見た目合否は断定していない。
+- **成果物:** `DESK_DRAFT_32.md`、本 README、`figures/*.png`、Notion「PPO専門家の期待性能」
+- **次:** ユーザーの見た目確認。A1/MC の寄り再録画は GPU 空き後
 
 ### 2026-12-18 00:10 JST（tick 20261217_150809）— B1 採用本を morfic901 に揃えた
 
