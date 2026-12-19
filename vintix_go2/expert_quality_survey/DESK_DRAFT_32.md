@@ -85,6 +85,17 @@ bash vintix_go2/expert_quality_survey/run_a1_mc_speed_ratio.sh
 - Laikago は Unitree URDF 採用本だけが完走 100%。Y-up 系は全滅（#23 later）。
 - 既存4機の指令比短評価は完了（すべて ≥97%）。
 
+## 既存4機・見た目確認用動画（机上・2026-12-19）
+
+定量（完走・指令比）は合格済み。見た目合否はユーザー判断（エージェントは断定しない）。
+
+| 機体 | 推奨動画 | 備考 |
+|------|----------|------|
+| Go1 | `go1_body_scale_zeroshot/figures/demo_videos/go1_expert_mass_s1p000_nominal.mp4` | 質量1.0×・基準体 |
+| Go2 | `isciia_presentation/videos/opening_go2_expert_on_go2.mp4` | 同体デモ。旧 `Expert_result/go1/` 系は別用途 |
+| A1 | `Expert_result/unitreea1/expert_unitreea1.mp4` | 同体専門家 |
+| Mini Cheetah | `Expert_result/minicheetah/expert_minicheetah.mp4` | 同体専門家。`movie/minicheetah_expert_walking.mp4` も可 |
+
 ## 拡充機・採用 ckpt の動画リスト（机上・ユーザー確認用）
 
 パスはすべて `vintix_go2/robot_eval_expansion/figures/videos/` 配下。見た目の合否はユーザー判断（エージェントは断定しない）。
@@ -100,5 +111,6 @@ bash vintix_go2/expert_quality_survey/run_a1_mc_speed_ratio.sh
 ## 次
 - **完了（2026-12-15 21:30–23:42 UTC）:** 既存4機の指令比短評価。Go1 **98.3%** / Go2 **97.5%** / A1 **97.1%** / Mini Cheetah **97.2%**（いずれも完走 100%、合格線超え）
 - **完了（2026-12-17 机上）:** B1 の定量判定を #16 採用本（morfic901・指令比 **98.6%**）に揃えた。80% 線での「B1 不合格」表記は不要
-- 上の動画リストをユーザーが確認したら、見た目メモを本下書きと Notion に追記（残り判断）
+- **完了（2026-12-19 机上）:** 既存4機の見た目確認用パスを上表に追加（新規録画なし）
+- 上の動画リスト（既存4＋拡充5）をユーザーが確認したら、見た目メモを本下書きと Notion に追記（残り判断）
 - 見た目合否以外の計測パートは、既存4機＋拡充機（採用本）の数値表まで揃った

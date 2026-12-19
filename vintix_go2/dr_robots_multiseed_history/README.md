@@ -52,6 +52,14 @@ PATH="/opt/conda/bin:$PATH" setsid nohup /opt/conda/bin/python -u dr_robots_mult
 ## 実行ログ
 
 
+### 2026-12-19 02:58 UTC: seed5 が 75/100（073–075 完了・076 学習中）
+
+- **分かったこと:** 再開後 3 体が連続成功（22.4 / 22.8 / 27.4 分）。失敗なし。中央 ≈22.8 分/体
+- **実行内容:** 監視のみ（collect PID **1545680** / 子 train `dr_narrow_seed076` seed5・`model_200.pt`）。ジョブ未接触
+- **結果:** `status.json` seed5=**75**/100、current=`dr_narrow_seed076 seed 5`、空き ≈679 GB。残り ≈25 体（076 含む）≈ **9.2 h**（見込み ≈**2026-12-19 12:10 UTC**）
+- **次:** seed5 100/100 で再記録。seed6 以降は判断待ち
+
+
 ### 2026-12-19 01:26 UTC: seed5 を 72/100 から再開（`--seeds 5`・12 h ガード）
 
 - **分かったこと:** #30 追加 epoch 完了で GPU 空き。残り 28 体 ≈10.3 h はガード内。seed6 以降まで含めると超過
