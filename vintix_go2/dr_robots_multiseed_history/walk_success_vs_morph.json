@@ -2211,32 +2211,32 @@
       }
     ]
   },
-  "seeds_1_to_5_bodies_001_to_088": {
-    "n_bodies": 88,
+  "seeds_1_to_5_bodies_001_to_092": {
+    "n_bodies": 92,
     "n_seeds": 5,
     "groups": {
       "always": {
-        "n": 46,
+        "n": 48,
         "leg_length_m": {
-          "n": 46,
+          "n": 48,
           "min": 0.205888,
-          "median": 0.331426,
+          "median": 0.329768,
           "max": 0.498786
         },
         "total_mass_kg": {
-          "n": 46,
+          "n": 48,
           "min": 10.628476180000003,
           "median": 14.238189169999998,
           "max": 18.630000659999997
         },
         "alpha": {
-          "n": 46,
+          "n": 48,
           "min": 0.80414966155428,
           "median": 0.9108072945271106,
           "max": 1.19560460539024
         },
         "kp": {
-          "n": 46,
+          "n": 48,
           "min": 7.962089711950363,
           "median": 14.661922615856488,
           "max": 25.873240652543355
@@ -2287,31 +2287,33 @@
           "dr_narrow_seed083",
           "dr_narrow_seed084",
           "dr_narrow_seed085",
-          "dr_narrow_seed086"
+          "dr_narrow_seed086",
+          "dr_narrow_seed089",
+          "dr_narrow_seed091"
         ]
       },
       "mixed": {
-        "n": 23,
+        "n": 25,
         "leg_length_m": {
-          "n": 23,
+          "n": 25,
           "min": 0.398056,
           "median": 0.496028,
           "max": 0.61369
         },
         "total_mass_kg": {
-          "n": 23,
+          "n": 25,
           "min": 11.036718035999998,
-          "median": 13.336918579999995,
+          "median": 13.523587139999998,
           "max": 19.50157726
         },
         "alpha": {
-          "n": 23,
+          "n": 25,
           "min": 0.8135018841692834,
           "median": 0.9702885642075583,
-          "max": 1.143555706917216
+          "max": 1.1543521997750503
         },
         "kp": {
-          "n": 23,
+          "n": 25,
           "min": 17.071236738712297,
           "median": 22.918118871517027,
           "max": 30.052924680463416
@@ -2339,7 +2341,9 @@
           "dr_narrow_seed079",
           "dr_narrow_seed081",
           "dr_narrow_seed082",
-          "dr_narrow_seed088"
+          "dr_narrow_seed088",
+          "dr_narrow_seed090",
+          "dr_narrow_seed092"
         ]
       },
       "never": {
@@ -2395,41 +2399,41 @@
       {
         "lo": 0.2,
         "hi": 0.3,
-        "n": 16,
-        "n_always": 16,
+        "n": 17,
+        "n_always": 17,
         "n_mixed": 0,
         "n_never": 0,
         "mean_seed_success": 1.0,
-        "median_last_reward": 19.115000000000002
+        "median_last_reward": 19.04
       },
       {
         "lo": 0.3,
         "hi": 0.4,
-        "n": 24,
-        "n_always": 23,
+        "n": 25,
+        "n_always": 24,
         "n_mixed": 1,
         "n_never": 0,
-        "mean_seed_success": 0.9916666666666667,
-        "median_last_reward": 18.90585418701172
+        "mean_seed_success": 0.992,
+        "median_last_reward": 18.891708374023438
       },
       {
         "lo": 0.4,
         "hi": 0.5,
-        "n": 19,
+        "n": 20,
         "n_always": 7,
-        "n_mixed": 12,
+        "n_mixed": 13,
         "n_never": 0,
-        "mean_seed_success": 0.7263157894736842,
-        "median_last_reward": 17.63
+        "mean_seed_success": 0.71,
+        "median_last_reward": 17.585
       },
       {
         "lo": 0.5,
         "hi": 0.6,
-        "n": 15,
+        "n": 16,
         "n_always": 0,
-        "n_mixed": 8,
+        "n_mixed": 9,
         "n_never": 7,
-        "mean_seed_success": 0.24,
+        "mean_seed_success": 0.275,
         "median_last_reward": 0.03
       },
       {
@@ -2447,22 +2451,22 @@
       {
         "lo": 10.0,
         "hi": 12.0,
-        "n": 11,
-        "n_always": 9,
+        "n": 12,
+        "n_always": 10,
         "n_mixed": 2,
         "n_never": 0,
-        "mean_seed_success": 0.9090909090909091,
-        "median_last_reward": 18.65
+        "mean_seed_success": 0.9166666666666666,
+        "median_last_reward": 18.695
       },
       {
         "lo": 12.0,
         "hi": 14.0,
-        "n": 28,
+        "n": 30,
         "n_always": 13,
-        "n_mixed": 11,
+        "n_mixed": 13,
         "n_never": 4,
-        "mean_seed_success": 0.6714285714285715,
-        "median_last_reward": 17.797626609802244
+        "mean_seed_success": 0.6666666666666666,
+        "median_last_reward": 17.64
       },
       {
         "lo": 14.0,
@@ -2477,12 +2481,12 @@
       {
         "lo": 16.0,
         "hi": 18.0,
-        "n": 22,
-        "n_always": 14,
+        "n": 23,
+        "n_always": 15,
         "n_mixed": 6,
         "n_never": 2,
-        "mean_seed_success": 0.7636363636363637,
-        "median_last_reward": 18.494658432006837
+        "mean_seed_success": 0.7739130434782608,
+        "median_last_reward": 18.569316864013672
       },
       {
         "lo": 18.0,
@@ -2496,9 +2500,9 @@
       }
     ],
     "overlap_leg_0p40_0p62": {
-      "n": 37,
+      "n": 39,
       "n_always": 7,
-      "n_mixed": 22,
+      "n_mixed": 24,
       "n_never": 8,
       "kp_median": {
         "always": 20.466921688669395,
@@ -4265,6 +4269,86 @@
         "pd_gain_scale": 0.7059315322242691,
         "motor_strength_scale": 1.171495372615425,
         "ground_friction": 0.8426311162535608,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed089",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.322912,
+        "total_mass_kg": 11.888390727999997,
+        "alpha": 0.9998777281875336,
+        "kp": 12.171579576219123,
+        "pd_gain_scale": 0.9104317061830226,
+        "motor_strength_scale": 1.1654603253853009,
+        "ground_friction": 0.8127229192456208,
+        "median_last_reward": 18.76
+      },
+      {
+        "robot_id": "dr_narrow_seed090",
+        "group": "mixed",
+        "n_success": 4,
+        "flags": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.544998,
+        "total_mass_kg": 13.523587139999998,
+        "alpha": 0.8612216795064588,
+        "kp": 23.36826668482056,
+        "pd_gain_scale": 1.0712867337057723,
+        "motor_strength_scale": 1.0319191115365318,
+        "ground_friction": 0.9764047905409619,
+        "median_last_reward": 17.39
+      },
+      {
+        "robot_id": "dr_narrow_seed091",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.298728,
+        "total_mass_kg": 16.391994640000004,
+        "alpha": 0.8804014384471897,
+        "kp": 15.525565315102208,
+        "pd_gain_scale": 0.7456727465693849,
+        "motor_strength_scale": 1.1969145363468154,
+        "ground_friction": 0.9705511837895654,
+        "median_last_reward": 18.93
+      },
+      {
+        "robot_id": "dr_narrow_seed092",
+        "group": "mixed",
+        "n_success": 2,
+        "flags": [
+          true,
+          true,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.454738,
+        "total_mass_kg": 13.697246779999997,
+        "alpha": 1.1543521997750503,
+        "kp": 19.74850461239141,
+        "pd_gain_scale": 1.2042094986376923,
+        "motor_strength_scale": 1.08707155420237,
+        "ground_friction": 1.2039354086994025,
         "median_last_reward": 0.03
       }
     ]

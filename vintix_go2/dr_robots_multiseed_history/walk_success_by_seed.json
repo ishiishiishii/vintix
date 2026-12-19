@@ -1,7 +1,7 @@
 {
   "reward_min": 15.0,
   "note": "success = last Mean total reward >= 15, same cutoff as #21 seed1 filter",
-  "seed5_done": 88,
+  "seed5_done": 92,
   "per_seed": {
     "1": {
       "n": 100,
@@ -176,10 +176,10 @@
       ]
     },
     "5": {
-      "n": 88,
-      "n_success": 58,
-      "success_rate": 0.6590909090909091,
-      "median_success_reward": 18.765,
+      "n": 92,
+      "n_success": 61,
+      "success_rate": 0.6630434782608695,
+      "median_success_reward": 18.74,
       "fail_ids": [
         "dr_narrow_seed002",
         "dr_narrow_seed004",
@@ -210,12 +210,13 @@
         "dr_narrow_seed077",
         "dr_narrow_seed081",
         "dr_narrow_seed087",
-        "dr_narrow_seed088"
+        "dr_narrow_seed088",
+        "dr_narrow_seed092"
       ]
     }
   },
-  "bodies_001_to_088": {
-    "n": 88,
+  "bodies_001_to_092": {
+    "n": 92,
     "always_success_seeds_1_to_5": [
       "dr_narrow_seed001",
       "dr_narrow_seed003",
@@ -262,7 +263,9 @@
       "dr_narrow_seed083",
       "dr_narrow_seed084",
       "dr_narrow_seed085",
-      "dr_narrow_seed086"
+      "dr_narrow_seed086",
+      "dr_narrow_seed089",
+      "dr_narrow_seed091"
     ],
     "mixed_seeds_1_to_5": [
       "dr_narrow_seed002",
@@ -287,7 +290,9 @@
       "dr_narrow_seed079",
       "dr_narrow_seed081",
       "dr_narrow_seed082",
-      "dr_narrow_seed088"
+      "dr_narrow_seed088",
+      "dr_narrow_seed090",
+      "dr_narrow_seed092"
     ],
     "never_success_seeds_1_to_5": [
       "dr_narrow_seed004",
@@ -310,9 +315,9 @@
       "dr_narrow_seed077",
       "dr_narrow_seed087"
     ],
-    "n_always": 46,
-    "n_mixed": 23,
+    "n_always": 48,
+    "n_mixed": 25,
     "n_never": 19,
-    "n_any": 69
+    "n_any": 73
   }
 }
