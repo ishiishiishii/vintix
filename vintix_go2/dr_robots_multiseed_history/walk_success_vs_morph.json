@@ -1,0 +1,4272 @@
+{
+  "reward_min": 15.0,
+  "note": "kp is scaled with mass and leg length in generation, so higher kp in never-success is not independent of leg length",
+  "seeds_1_to_4_bodies_001_to_100": {
+    "n_bodies": 100,
+    "n_seeds": 4,
+    "groups": {
+      "always": {
+        "n": 52,
+        "leg_length_m": {
+          "n": 52,
+          "min": 0.205888,
+          "median": 0.33235,
+          "max": 0.498786
+        },
+        "total_mass_kg": {
+          "n": 52,
+          "min": 10.628476180000003,
+          "median": 14.238189169999998,
+          "max": 19.519088600000003
+        },
+        "alpha": {
+          "n": 52,
+          "min": 0.80414966155428,
+          "median": 0.9181828328719087,
+          "max": 1.19560460539024
+        },
+        "kp": {
+          "n": 52,
+          "min": 7.962089711950363,
+          "median": 15.290962903300894,
+          "max": 25.873240652543355
+        },
+        "ids": [
+          "dr_narrow_seed001",
+          "dr_narrow_seed003",
+          "dr_narrow_seed005",
+          "dr_narrow_seed007",
+          "dr_narrow_seed009",
+          "dr_narrow_seed011",
+          "dr_narrow_seed012",
+          "dr_narrow_seed015",
+          "dr_narrow_seed017",
+          "dr_narrow_seed019",
+          "dr_narrow_seed021",
+          "dr_narrow_seed022",
+          "dr_narrow_seed025",
+          "dr_narrow_seed026",
+          "dr_narrow_seed028",
+          "dr_narrow_seed029",
+          "dr_narrow_seed033",
+          "dr_narrow_seed034",
+          "dr_narrow_seed035",
+          "dr_narrow_seed037",
+          "dr_narrow_seed043",
+          "dr_narrow_seed045",
+          "dr_narrow_seed046",
+          "dr_narrow_seed047",
+          "dr_narrow_seed048",
+          "dr_narrow_seed050",
+          "dr_narrow_seed051",
+          "dr_narrow_seed052",
+          "dr_narrow_seed054",
+          "dr_narrow_seed055",
+          "dr_narrow_seed057",
+          "dr_narrow_seed058",
+          "dr_narrow_seed060",
+          "dr_narrow_seed063",
+          "dr_narrow_seed065",
+          "dr_narrow_seed066",
+          "dr_narrow_seed068",
+          "dr_narrow_seed069",
+          "dr_narrow_seed072",
+          "dr_narrow_seed076",
+          "dr_narrow_seed078",
+          "dr_narrow_seed080",
+          "dr_narrow_seed083",
+          "dr_narrow_seed084",
+          "dr_narrow_seed085",
+          "dr_narrow_seed086",
+          "dr_narrow_seed089",
+          "dr_narrow_seed091",
+          "dr_narrow_seed093",
+          "dr_narrow_seed096",
+          "dr_narrow_seed098",
+          "dr_narrow_seed100"
+        ]
+      },
+      "mixed": {
+        "n": 26,
+        "leg_length_m": {
+          "n": 26,
+          "min": 0.398056,
+          "median": 0.49726000000000004,
+          "max": 0.61369
+        },
+        "total_mass_kg": {
+          "n": 26,
+          "min": 11.036718035999998,
+          "median": 13.610416959999998,
+          "max": 19.50157726
+        },
+        "alpha": {
+          "n": 26,
+          "min": 0.8135018841692834,
+          "median": 0.97234326253218,
+          "max": 1.1543521997750503
+        },
+        "kp": {
+          "n": 26,
+          "min": 17.071236738712297,
+          "median": 23.085212383632538,
+          "max": 30.052924680463416
+        },
+        "ids": [
+          "dr_narrow_seed002",
+          "dr_narrow_seed010",
+          "dr_narrow_seed016",
+          "dr_narrow_seed020",
+          "dr_narrow_seed023",
+          "dr_narrow_seed027",
+          "dr_narrow_seed031",
+          "dr_narrow_seed032",
+          "dr_narrow_seed038",
+          "dr_narrow_seed041",
+          "dr_narrow_seed042",
+          "dr_narrow_seed053",
+          "dr_narrow_seed062",
+          "dr_narrow_seed064",
+          "dr_narrow_seed067",
+          "dr_narrow_seed071",
+          "dr_narrow_seed073",
+          "dr_narrow_seed074",
+          "dr_narrow_seed075",
+          "dr_narrow_seed079",
+          "dr_narrow_seed081",
+          "dr_narrow_seed082",
+          "dr_narrow_seed088",
+          "dr_narrow_seed090",
+          "dr_narrow_seed092",
+          "dr_narrow_seed094"
+        ]
+      },
+      "never": {
+        "n": 22,
+        "leg_length_m": {
+          "n": 22,
+          "min": 0.457868,
+          "median": 0.613091,
+          "max": 0.756514
+        },
+        "total_mass_kg": {
+          "n": 22,
+          "min": 12.194446007999995,
+          "median": 15.36496922,
+          "max": 19.492747240000007
+        },
+        "alpha": {
+          "n": 22,
+          "min": 0.8915213950227605,
+          "median": 1.1204343772974203,
+          "max": 1.1936767402170307
+        },
+        "kp": {
+          "n": 22,
+          "min": 24.120922002574517,
+          "median": 28.31045951988294,
+          "max": 46.75517736429527
+        },
+        "ids": [
+          "dr_narrow_seed004",
+          "dr_narrow_seed006",
+          "dr_narrow_seed008",
+          "dr_narrow_seed013",
+          "dr_narrow_seed014",
+          "dr_narrow_seed018",
+          "dr_narrow_seed024",
+          "dr_narrow_seed030",
+          "dr_narrow_seed036",
+          "dr_narrow_seed039",
+          "dr_narrow_seed040",
+          "dr_narrow_seed044",
+          "dr_narrow_seed049",
+          "dr_narrow_seed056",
+          "dr_narrow_seed059",
+          "dr_narrow_seed061",
+          "dr_narrow_seed070",
+          "dr_narrow_seed077",
+          "dr_narrow_seed087",
+          "dr_narrow_seed095",
+          "dr_narrow_seed097",
+          "dr_narrow_seed099"
+        ]
+      }
+    },
+    "leg_bins": [
+      {
+        "lo": 0.2,
+        "hi": 0.3,
+        "n": 17,
+        "n_always": 17,
+        "n_mixed": 0,
+        "n_never": 0,
+        "mean_seed_success": 1.0,
+        "median_last_reward": 19.02547981262207
+      },
+      {
+        "lo": 0.3,
+        "hi": 0.4,
+        "n": 27,
+        "n_always": 26,
+        "n_mixed": 1,
+        "n_never": 0,
+        "mean_seed_success": 0.9907407407407407,
+        "median_last_reward": 18.835
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.5,
+        "n": 23,
+        "n_always": 9,
+        "n_mixed": 13,
+        "n_never": 1,
+        "mean_seed_success": 0.7065217391304348,
+        "median_last_reward": 17.67301712036133
+      },
+      {
+        "lo": 0.5,
+        "hi": 0.6,
+        "n": 18,
+        "n_always": 0,
+        "n_mixed": 10,
+        "n_never": 8,
+        "mean_seed_success": 0.25,
+        "median_last_reward": 0.03
+      },
+      {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 15,
+        "n_always": 0,
+        "n_mixed": 2,
+        "n_never": 13,
+        "mean_seed_success": 0.03333333333333333,
+        "median_last_reward": 0.02
+      }
+    ],
+    "mass_bins": [
+      {
+        "lo": 10.0,
+        "hi": 12.0,
+        "n": 13,
+        "n_always": 11,
+        "n_mixed": 2,
+        "n_never": 0,
+        "mean_seed_success": 0.9230769230769231,
+        "median_last_reward": 18.6731205368042
+      },
+      {
+        "lo": 12.0,
+        "hi": 14.0,
+        "n": 31,
+        "n_always": 13,
+        "n_mixed": 13,
+        "n_never": 5,
+        "mean_seed_success": 0.6532258064516129,
+        "median_last_reward": 17.34
+      },
+      {
+        "lo": 14.0,
+        "hi": 16.0,
+        "n": 16,
+        "n_always": 6,
+        "n_mixed": 2,
+        "n_never": 8,
+        "mean_seed_success": 0.421875,
+        "median_last_reward": 0.030798146538436412
+      },
+      {
+        "lo": 16.0,
+        "hi": 18.0,
+        "n": 25,
+        "n_always": 16,
+        "n_mixed": 6,
+        "n_never": 3,
+        "mean_seed_success": 0.75,
+        "median_last_reward": 18.679658432006836
+      },
+      {
+        "lo": 18.0,
+        "hi": 21.0,
+        "n": 15,
+        "n_always": 6,
+        "n_mixed": 3,
+        "n_never": 6,
+        "mean_seed_success": 0.48333333333333334,
+        "median_last_reward": 0.030889877453446388
+      }
+    ],
+    "overlap_leg_0p40_0p62": {
+      "n": 45,
+      "n_always": 9,
+      "n_mixed": 25,
+      "n_never": 11,
+      "kp_median": {
+        "always": 20.466921688669395,
+        "mixed": 23.252305895748048,
+        "never": 27.381131761732917
+      }
+    },
+    "bodies": [
+      {
+        "robot_id": "dr_narrow_seed001",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.205978,
+        "total_mass_kg": 12.191763844000002,
+        "alpha": 0.9668088018810296,
+        "kp": 7.962089711950363,
+        "pd_gain_scale": 1.1111317002380556,
+        "motor_strength_scale": 0.9676778057613179,
+        "ground_friction": 0.9041125505025177,
+        "median_last_reward": 19.68
+      },
+      {
+        "robot_id": "dr_narrow_seed002",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "leg_length_m": 0.435708,
+        "total_mass_kg": 12.35747564,
+        "alpha": 0.9743979608568015,
+        "kp": 17.071236738712297,
+        "pd_gain_scale": 1.0174852565662236,
+        "motor_strength_scale": 1.0484535331077178,
+        "ground_friction": 0.7001204563271499,
+        "median_last_reward": 17.935769538879395
+      },
+      {
+        "robot_id": "dr_narrow_seed003",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.343772,
+        "total_mass_kg": 11.6449827,
+        "alpha": 1.0203191610298301,
+        "kp": 12.692554487314165,
+        "pd_gain_scale": 0.9740999346368266,
+        "motor_strength_scale": 0.8119504843514268,
+        "ground_friction": 0.8306073827379774,
+        "median_last_reward": 18.99733558654785
+      },
+      {
+        "robot_id": "dr_narrow_seed004",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.744562,
+        "total_mass_kg": 19.3108888,
+        "alpha": 1.1868119356054705,
+        "kp": 45.58718951773976,
+        "pd_gain_scale": 0.8186110447601518,
+        "motor_strength_scale": 1.111753168717501,
+        "ground_friction": 0.8260936493033344,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed005",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.267584,
+        "total_mass_kg": 17.41521556,
+        "alpha": 0.8887972684358958,
+        "kp": 14.775040632364213,
+        "pd_gain_scale": 1.143064177719382,
+        "motor_strength_scale": 0.83229650750595,
+        "ground_friction": 0.6407909214959387,
+        "median_last_reward": 19.009999999999998
+      },
+      {
+        "robot_id": "dr_narrow_seed006",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.651292,
+        "total_mass_kg": 15.28769574,
+        "alpha": 1.1571440605744006,
+        "kp": 31.56875555691705,
+        "pd_gain_scale": 1.1415292638092143,
+        "motor_strength_scale": 0.9752565704435496,
+        "ground_friction": 0.9668895741470677,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed007",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.332012,
+        "total_mass_kg": 15.029084859999998,
+        "alpha": 0.8305233157495829,
+        "kp": 15.82071129755744,
+        "pd_gain_scale": 1.1822434216626254,
+        "motor_strength_scale": 1.0716919984483761,
+        "ground_friction": 0.8749118756191699,
+        "median_last_reward": 19.305
+      },
+      {
+        "robot_id": "dr_narrow_seed008",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.670402,
+        "total_mass_kg": 14.392427445999994,
+        "alpha": 1.1493717611167265,
+        "kp": 30.59208223441827,
+        "pd_gain_scale": 1.0260316105255243,
+        "motor_strength_scale": 1.0221425895289322,
+        "ground_friction": 0.8587938468518018,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed009",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.34112,
+        "total_mass_kg": 14.284648299999995,
+        "alpha": 0.80414966155428,
+        "kp": 15.449570950117145,
+        "pd_gain_scale": 1.2271354513195956,
+        "motor_strength_scale": 0.8667105386129286,
+        "ground_friction": 0.7591239800378,
+        "median_last_reward": 19.081126518249512
+      },
+      {
+        "robot_id": "dr_narrow_seed010",
+        "group": "mixed",
+        "n_success": 2,
+        "flags": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "leg_length_m": 0.535346,
+        "total_mass_kg": 12.298139219999998,
+        "alpha": 1.1085282573066984,
+        "kp": 20.87438336478593,
+        "pd_gain_scale": 1.2720360077169621,
+        "motor_strength_scale": 1.074143927347119,
+        "ground_friction": 0.5662548606305077,
+        "median_last_reward": 8.075000000000001
+      },
+      {
+        "robot_id": "dr_narrow_seed011",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.357852,
+        "total_mass_kg": 10.628476180000003,
+        "alpha": 0.8721078755507077,
+        "kp": 12.059079001408886,
+        "pd_gain_scale": 0.7652416431213849,
+        "motor_strength_scale": 1.0919857880883275,
+        "ground_friction": 1.1380963170325842,
+        "median_last_reward": 18.490000000000002
+      },
+      {
+        "robot_id": "dr_narrow_seed012",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.28019,
+        "total_mass_kg": 18.630000659999997,
+        "alpha": 0.861665136951869,
+        "kp": 16.550274049459254,
+        "pd_gain_scale": 1.0636499106152972,
+        "motor_strength_scale": 0.9135313411831784,
+        "ground_friction": 0.6029069910170574,
+        "median_last_reward": 18.47
+      },
+      {
+        "robot_id": "dr_narrow_seed013",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.626808,
+        "total_mass_kg": 16.001632300000004,
+        "alpha": 1.111080964229528,
+        "kp": 31.80083367004462,
+        "pd_gain_scale": 0.8790696825335076,
+        "motor_strength_scale": 0.8140146096405749,
+        "ground_friction": 1.0415136721377105,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed014",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.587058,
+        "total_mass_kg": 15.13718902,
+        "alpha": 1.0055773375090762,
+        "kp": 28.175130268970925,
+        "pd_gain_scale": 0.9053527753688106,
+        "motor_strength_scale": 1.122592543169708,
+        "ground_friction": 0.6659412068208199,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed015",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.26911,
+        "total_mass_kg": 13.2700578,
+        "alpha": 1.1395270789074314,
+        "kp": 11.322500244319102,
+        "pd_gain_scale": 0.8584881119520241,
+        "motor_strength_scale": 1.167051959134625,
+        "ground_friction": 0.6874242604100859,
+        "median_last_reward": 19.02547981262207
+      },
+      {
+        "robot_id": "dr_narrow_seed016",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "leg_length_m": 0.398056,
+        "total_mass_kg": 16.719695400000006,
+        "alpha": 0.8893164316614156,
+        "kp": 21.101446333508992,
+        "pd_gain_scale": 0.7467954036339922,
+        "motor_strength_scale": 1.02547255209393,
+        "ground_friction": 1.205758145184377,
+        "median_last_reward": 17.994999999999997
+      },
+      {
+        "robot_id": "dr_narrow_seed017",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.270392,
+        "total_mass_kg": 16.258266600000002,
+        "alpha": 0.917866001074844,
+        "kp": 13.938234498229864,
+        "pd_gain_scale": 0.7360268081892312,
+        "motor_strength_scale": 1.178273274727363,
+        "ground_friction": 0.7683602033626618,
+        "median_last_reward": 19.328243103027344
+      },
+      {
+        "robot_id": "dr_narrow_seed018",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.62261,
+        "total_mass_kg": 16.515818080000003,
+        "alpha": 1.0601496966958366,
+        "kp": 32.602872852446595,
+        "pd_gain_scale": 1.2083874324919757,
+        "motor_strength_scale": 1.0542876461844006,
+        "ground_friction": 0.5212294439543735,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed019",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.26697,
+        "total_mass_kg": 16.568766819999997,
+        "alpha": 0.8390134406997807,
+        "kp": 14.024659805311364,
+        "pd_gain_scale": 1.0294164592505677,
+        "motor_strength_scale": 0.8863693024188721,
+        "ground_friction": 0.9767455510976395,
+        "median_last_reward": 18.679658432006836
+      },
+      {
+        "robot_id": "dr_narrow_seed020",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "leg_length_m": 0.61369,
+        "total_mass_kg": 13.925737520000004,
+        "alpha": 1.0352523204309096,
+        "kp": 27.096109558523658,
+        "pd_gain_scale": 1.1311635601606995,
+        "motor_strength_scale": 0.9089265608266336,
+        "ground_friction": 0.6453876634122112,
+        "median_last_reward": 0.027647662311792373
+      },
+      {
+        "robot_id": "dr_narrow_seed021",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.426242,
+        "total_mass_kg": 13.237185360000002,
+        "alpha": 0.819489952323651,
+        "kp": 17.88922717642453,
+        "pd_gain_scale": 1.2204426903958532,
+        "motor_strength_scale": 0.8278283818450403,
+        "ground_friction": 0.937693457163949,
+        "median_last_reward": 17.96921836853027
+      },
+      {
+        "robot_id": "dr_narrow_seed022",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.346418,
+        "total_mass_kg": 12.951171960000002,
+        "alpha": 0.883384214943537,
+        "kp": 14.224899533731179,
+        "pd_gain_scale": 1.0367222179978,
+        "motor_strength_scale": 0.8042107497264435,
+        "ground_friction": 1.108963190404015,
+        "median_last_reward": 18.41
+      },
+      {
+        "robot_id": "dr_narrow_seed023",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "leg_length_m": 0.542816,
+        "total_mass_kg": 12.019442373999997,
+        "alpha": 1.0069191535386357,
+        "kp": 20.686006080187894,
+        "pd_gain_scale": 1.230419309423263,
+        "motor_strength_scale": 0.8009859524803545,
+        "ground_friction": 0.8089475711440595,
+        "median_last_reward": 17.128920974731443
+      },
+      {
+        "robot_id": "dr_narrow_seed024",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.756514,
+        "total_mass_kg": 19.492747240000007,
+        "alpha": 1.1840069213343674,
+        "kp": 46.75517736429527,
+        "pd_gain_scale": 0.9198488518501091,
+        "motor_strength_scale": 0.9282077134260772,
+        "ground_friction": 0.7879850076137,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed025",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.380906,
+        "total_mass_kg": 16.685837836,
+        "alpha": 1.1480496546508847,
+        "kp": 20.151413754512273,
+        "pd_gain_scale": 0.7678244204166378,
+        "motor_strength_scale": 0.9609462915256811,
+        "ground_friction": 0.775310241214493,
+        "median_last_reward": 18.79585418701172
+      },
+      {
+        "robot_id": "dr_narrow_seed026",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.498786,
+        "total_mass_kg": 12.941916239999998,
+        "alpha": 0.9231739810499884,
+        "kp": 20.466921688669395,
+        "pd_gain_scale": 1.0232957551450919,
+        "motor_strength_scale": 0.8718980986903648,
+        "ground_friction": 0.6462139937312305,
+        "median_last_reward": 17.917626609802248
+      },
+      {
+        "robot_id": "dr_narrow_seed027",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.510642,
+        "total_mass_kg": 18.56224594,
+        "alpha": 0.9702885642075583,
+        "kp": 30.052924680463416,
+        "pd_gain_scale": 1.2148076272813277,
+        "motor_strength_scale": 1.1547205845967747,
+        "ground_friction": 0.9973574893473072,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed028",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.290624,
+        "total_mass_kg": 12.159622359999998,
+        "alpha": 1.0916054969156477,
+        "kp": 11.20446827273593,
+        "pd_gain_scale": 1.2824770608221303,
+        "motor_strength_scale": 0.8770803895309474,
+        "ground_friction": 1.2381601011888341,
+        "median_last_reward": 19.023642921447752
+      },
+      {
+        "robot_id": "dr_narrow_seed029",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.27974,
+        "total_mass_kg": 17.06130546,
+        "alpha": 1.1455039942280332,
+        "kp": 15.132354856484643,
+        "pd_gain_scale": 1.1321852155328433,
+        "motor_strength_scale": 0.896794569881554,
+        "ground_friction": 1.049857792490013,
+        "median_last_reward": 18.89305767059326
+      },
+      {
+        "robot_id": "dr_narrow_seed030",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.524026,
+        "total_mass_kg": 19.450373719999998,
+        "alpha": 1.057657414427334,
+        "kp": 32.31621387194227,
+        "pd_gain_scale": 1.0264817725829078,
+        "motor_strength_scale": 0.8544937288076189,
+        "ground_friction": 0.8050175762189005,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed031",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "leg_length_m": 0.494842,
+        "total_mass_kg": 18.6990166,
+        "alpha": 0.9144215286642062,
+        "kp": 29.33762875715269,
+        "pd_gain_scale": 0.929435960515788,
+        "motor_strength_scale": 0.8357598866072272,
+        "ground_friction": 0.9076510171154846,
+        "median_last_reward": 0.030889877453446388
+      },
+      {
+        "robot_id": "dr_narrow_seed032",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "leg_length_m": 0.51401,
+        "total_mass_kg": 11.424218580000002,
+        "alpha": 1.143555706917216,
+        "kp": 18.618202950249685,
+        "pd_gain_scale": 0.9071117459832145,
+        "motor_strength_scale": 0.8367136539184808,
+        "ground_friction": 0.9474150770924562,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed033",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.349024,
+        "total_mass_kg": 10.690454804,
+        "alpha": 0.899404050975092,
+        "kp": 11.83017478657604,
+        "pd_gain_scale": 0.9360392434729801,
+        "motor_strength_scale": 1.1860107279463816,
+        "ground_friction": 0.864941094912896,
+        "median_last_reward": 18.918499183654784
+      },
+      {
+        "robot_id": "dr_narrow_seed034",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.205888,
+        "total_mass_kg": 14.357337439999998,
+        "alpha": 0.8154246723525639,
+        "kp": 9.3722665285772,
+        "pd_gain_scale": 1.0890836708939142,
+        "motor_strength_scale": 0.805368243895761,
+        "ground_friction": 0.8111184747025786,
+        "median_last_reward": 19.691455879211425
+      },
+      {
+        "robot_id": "dr_narrow_seed035",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.306386,
+        "total_mass_kg": 16.158388580000004,
+        "alpha": 0.9832219792896362,
+        "kp": 15.69663836433179,
+        "pd_gain_scale": 0.7274812975136398,
+        "motor_strength_scale": 1.1186869674350972,
+        "ground_friction": 1.009228087933057,
+        "median_last_reward": 18.975
+      },
+      {
+        "robot_id": "dr_narrow_seed036",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.675174,
+        "total_mass_kg": 12.194446007999995,
+        "alpha": 1.0914028766382902,
+        "kp": 26.104625851716044,
+        "pd_gain_scale": 1.2425909461709237,
+        "motor_strength_scale": 1.1788928292709042,
+        "ground_friction": 0.524420691154197,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed037",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.347604,
+        "total_mass_kg": 11.44540979,
+        "alpha": 1.1777986411429227,
+        "kp": 12.61408636249056,
+        "pd_gain_scale": 1.0764403577676158,
+        "motor_strength_scale": 1.1170822518282864,
+        "ground_friction": 1.0650684403582122,
+        "median_last_reward": 19.25
+      },
+      {
+        "robot_id": "dr_narrow_seed038",
+        "group": "mixed",
+        "n_success": 2,
+        "flags": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "leg_length_m": 0.586872,
+        "total_mass_kg": 12.316743299999999,
+        "alpha": 0.9539092478066975,
+        "kp": 22.918118871517027,
+        "pd_gain_scale": 0.9630604906876299,
+        "motor_strength_scale": 0.9123827898711163,
+        "ground_friction": 0.555955461064826,
+        "median_last_reward": 7.635
+      },
+      {
+        "robot_id": "dr_narrow_seed039",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.573042,
+        "total_mass_kg": 14.693752680000005,
+        "alpha": 1.018755662458142,
+        "kp": 26.69677907429182,
+        "pd_gain_scale": 1.2666650514300026,
+        "motor_strength_scale": 1.1262011663001767,
+        "ground_friction": 1.1942479103544976,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed040",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.528648,
+        "total_mass_kg": 15.256928620000002,
+        "alpha": 0.9630748112321145,
+        "kp": 25.572512281604453,
+        "pd_gain_scale": 1.060489655329548,
+        "motor_strength_scale": 1.1923755452751221,
+        "ground_friction": 1.014681234024843,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed041",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "leg_length_m": 0.451376,
+        "total_mass_kg": 12.233836400000001,
+        "alpha": 0.900369449497976,
+        "kp": 17.508172628595528,
+        "pd_gain_scale": 0.8698201811030359,
+        "motor_strength_scale": 0.932903940019097,
+        "ground_friction": 0.8140850652119772,
+        "median_last_reward": 17.165
+      },
+      {
+        "robot_id": "dr_narrow_seed042",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "leg_length_m": 0.498492,
+        "total_mass_kg": 11.036718035999998,
+        "alpha": 0.949816047538945,
+        "kp": 17.44366864575256,
+        "pd_gain_scale": 1.2819459112971967,
+        "motor_strength_scale": 0.808233797718321,
+        "ground_friction": 1.0310544333470342,
+        "median_last_reward": 17.7891792678833
+      },
+      {
+        "robot_id": "dr_narrow_seed043",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.228278,
+        "total_mass_kg": 16.515706319999996,
+        "alpha": 0.8460218265559116,
+        "kp": 11.953659990415186,
+        "pd_gain_scale": 1.1812282711772,
+        "motor_strength_scale": 0.9579800073724023,
+        "ground_friction": 1.0503112222102122,
+        "median_last_reward": 19.425
+      },
+      {
+        "robot_id": "dr_narrow_seed044",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.601232,
+        "total_mass_kg": 14.06179508,
+        "alpha": 1.1339368594662598,
+        "kp": 26.805415297887944,
+        "pd_gain_scale": 0.9739726653633624,
+        "motor_strength_scale": 1.184210490082267,
+        "ground_friction": 1.032610994995305,
+        "median_last_reward": 0.022523557990789415
+      },
+      {
+        "robot_id": "dr_narrow_seed045",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.398012,
+        "total_mass_kg": 10.950553361999999,
+        "alpha": 1.19560460539024,
+        "kp": 13.81885055030721,
+        "pd_gain_scale": 1.0900614526525316,
+        "motor_strength_scale": 1.1424728194382499,
+        "ground_friction": 0.9705437620283195,
+        "median_last_reward": 18.424999999999997
+      },
+      {
+        "robot_id": "dr_narrow_seed046",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.35532,
+        "total_mass_kg": 10.899566752000002,
+        "alpha": 1.1135329403223002,
+        "kp": 12.279157696507095,
+        "pd_gain_scale": 0.75094477287682,
+        "motor_strength_scale": 1.0031737362815167,
+        "ground_friction": 0.8412529391950841,
+        "median_last_reward": 18.6731205368042
+      },
+      {
+        "robot_id": "dr_narrow_seed047",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.442514,
+        "total_mass_kg": 16.33070774,
+        "alpha": 0.8453953887574599,
+        "kp": 22.912459471521345,
+        "pd_gain_scale": 0.7144068124872165,
+        "motor_strength_scale": 0.9023969725191849,
+        "ground_friction": 0.6849870363309815,
+        "median_last_reward": 18.029433975219725
+      },
+      {
+        "robot_id": "dr_narrow_seed048",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.26982,
+        "total_mass_kg": 18.30558168,
+        "alpha": 0.806996108372461,
+        "kp": 15.660201994608734,
+        "pd_gain_scale": 0.7851382929089783,
+        "motor_strength_scale": 0.844924810157084,
+        "ground_friction": 0.7678789961224921,
+        "median_last_reward": 18.630000000000003
+      },
+      {
+        "robot_id": "dr_narrow_seed049",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.559244,
+        "total_mass_kg": 15.442242700000001,
+        "alpha": 0.9203857823423658,
+        "kp": 27.381131761732917,
+        "pd_gain_scale": 0.9992682099449595,
+        "motor_strength_scale": 1.0886601826263886,
+        "ground_friction": 1.17217257571773,
+        "median_last_reward": 0.031596293076872825
+      },
+      {
+        "robot_id": "dr_narrow_seed050",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.321136,
+        "total_mass_kg": 14.19173004,
+        "alpha": 0.9978406582152086,
+        "kp": 14.449872758396316,
+        "pd_gain_scale": 0.9110588904979374,
+        "motor_strength_scale": 0.938616481825079,
+        "ground_friction": 0.732507011513999,
+        "median_last_reward": 18.835
+      },
+      {
+        "robot_id": "dr_narrow_seed051",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.3845,
+        "total_mass_kg": 11.93414414,
+        "alpha": 1.0702925662014209,
+        "kp": 14.548804599348763,
+        "pd_gain_scale": 0.8309095367099264,
+        "motor_strength_scale": 0.8697373544096485,
+        "ground_friction": 0.8658468434846305,
+        "median_last_reward": 19.195821800231933
+      },
+      {
+        "robot_id": "dr_narrow_seed052",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.341922,
+        "total_mass_kg": 10.99891646,
+        "alpha": 1.1292441362839167,
+        "kp": 11.923853638838807,
+        "pd_gain_scale": 1.15885416896155,
+        "motor_strength_scale": 1.054621337934219,
+        "ground_friction": 0.8908457377034179,
+        "median_last_reward": 18.84
+      },
+      {
+        "robot_id": "dr_narrow_seed053",
+        "group": "mixed",
+        "n_success": 2,
+        "flags": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "leg_length_m": 0.463182,
+        "total_mass_kg": 17.969855139999996,
+        "alpha": 1.1386649628840535,
+        "kp": 26.389790213207647,
+        "pd_gain_scale": 0.8559864102058354,
+        "motor_strength_scale": 0.8537913289235896,
+        "ground_friction": 0.7608387671342914,
+        "median_last_reward": 8.790230251476169
+      },
+      {
+        "robot_id": "dr_narrow_seed054",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.282442,
+        "total_mass_kg": 17.73485012,
+        "alpha": 0.9680731868563095,
+        "kp": 15.881681735176844,
+        "pd_gain_scale": 0.9428764233979808,
+        "motor_strength_scale": 0.9566248119921326,
+        "ground_friction": 0.5222427566186923,
+        "median_last_reward": 19.18923625946045
+      },
+      {
+        "robot_id": "dr_narrow_seed055",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.35091,
+        "total_mass_kg": 18.2868108,
+        "alpha": 0.8372433146687432,
+        "kp": 20.34573596564352,
+        "pd_gain_scale": 1.1654299231863603,
+        "motor_strength_scale": 0.8205714835535538,
+        "ground_friction": 1.0753700340715229,
+        "median_last_reward": 18.49812240600586
+      },
+      {
+        "robot_id": "dr_narrow_seed056",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.596834,
+        "total_mass_kg": 12.746785000000001,
+        "alpha": 1.1936767402170307,
+        "kp": 24.120922002574517,
+        "pd_gain_scale": 0.7540570661462627,
+        "motor_strength_scale": 0.930453368140124,
+        "ground_friction": 0.7937438458755561,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed057",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.32405,
+        "total_mass_kg": 17.78639384,
+        "alpha": 0.83493985716087,
+        "kp": 18.274252371922547,
+        "pd_gain_scale": 1.2391173101075306,
+        "motor_strength_scale": 0.8287215818198552,
+        "ground_friction": 0.8185154460412138,
+        "median_last_reward": 19.425
+      },
+      {
+        "robot_id": "dr_narrow_seed058",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.401426,
+        "total_mass_kg": 13.296045880000005,
+        "alpha": 0.9460422332090775,
+        "kp": 16.922623449741067,
+        "pd_gain_scale": 0.9284090962919046,
+        "motor_strength_scale": 1.115552487665788,
+        "ground_friction": 1.2266260202804848,
+        "median_last_reward": 18.469981307983396
+      },
+      {
+        "robot_id": "dr_narrow_seed059",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.681074,
+        "total_mass_kg": 12.822745139999999,
+        "alpha": 1.1696140462297702,
+        "kp": 27.689492748805034,
+        "pd_gain_scale": 0.9465846462167813,
+        "motor_strength_scale": 1.051100896963873,
+        "ground_friction": 0.9864655996869511,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed060",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.322744,
+        "total_mass_kg": 13.932357439999999,
+        "alpha": 0.9203493320186475,
+        "kp": 14.256813653864977,
+        "pd_gain_scale": 1.2246649363436148,
+        "motor_strength_scale": 1.0769605105616344,
+        "ground_friction": 0.592545028010078,
+        "median_last_reward": 18.282296867370604
+      },
+      {
+        "robot_id": "dr_narrow_seed061",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.662894,
+        "total_mass_kg": 18.83663508,
+        "alpha": 1.1297877903653126,
+        "kp": 39.590145735153,
+        "pd_gain_scale": 0.9922010655139373,
+        "motor_strength_scale": 0.8562940722856067,
+        "ground_friction": 0.7556938115499757,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed062",
+        "group": "mixed",
+        "n_success": 2,
+        "flags": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "leg_length_m": 0.466488,
+        "total_mass_kg": 15.40468912,
+        "alpha": 0.8135018841692834,
+        "kp": 22.784164243420427,
+        "pd_gain_scale": 0.7107142920948489,
+        "motor_strength_scale": 1.058324172866034,
+        "ground_friction": 1.2150931452982219,
+        "median_last_reward": 8.47614677719772
+      },
+      {
+        "robot_id": "dr_narrow_seed063",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.23854,
+        "total_mass_kg": 12.821000939999998,
+        "alpha": 1.0215764090002346,
+        "kp": 9.696674891891222,
+        "pd_gain_scale": 0.9711217751423025,
+        "motor_strength_scale": 0.8356985243810781,
+        "ground_friction": 0.669341535392487,
+        "median_last_reward": 19.515
+      },
+      {
+        "robot_id": "dr_narrow_seed064",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          false,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.444152,
+        "total_mass_kg": 13.336918579999995,
+        "alpha": 0.9516394101735081,
+        "kp": 18.7813501664373,
+        "pd_gain_scale": 1.0288551981699343,
+        "motor_strength_scale": 1.0875001488739837,
+        "ground_friction": 0.7971665161995641,
+        "median_last_reward": 17.880000000000003
+      },
+      {
+        "robot_id": "dr_narrow_seed065",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.297578,
+        "total_mass_kg": 16.815091380000002,
+        "alpha": 0.8874580200588824,
+        "kp": 15.864987722464692,
+        "pd_gain_scale": 1.003429099817235,
+        "motor_strength_scale": 0.8920158506395097,
+        "ground_friction": 0.6768551660881723,
+        "median_last_reward": 19.095
+      },
+      {
+        "robot_id": "dr_narrow_seed066",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.316684,
+        "total_mass_kg": 17.347694960000002,
+        "alpha": 0.8617150312525104,
+        "kp": 17.418373015490353,
+        "pd_gain_scale": 1.1974572653666473,
+        "motor_strength_scale": 0.8348704014435833,
+        "ground_friction": 0.850849896740825,
+        "median_last_reward": 18.810000000000002
+      },
+      {
+        "robot_id": "dr_narrow_seed067",
+        "group": "mixed",
+        "n_success": 2,
+        "flags": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "leg_length_m": 0.514456,
+        "total_mass_kg": 12.434098524000003,
+        "alpha": 1.0183405719739915,
+        "kp": 20.281600735141666,
+        "pd_gain_scale": 1.0551216995745172,
+        "motor_strength_scale": 1.1285243397537992,
+        "ground_friction": 0.5351714800012847,
+        "median_last_reward": 8.690000000000001
+      },
+      {
+        "robot_id": "dr_narrow_seed068",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.416578,
+        "total_mass_kg": 17.7877899,
+        "alpha": 0.9037485879793774,
+        "kp": 23.49405654730104,
+        "pd_gain_scale": 1.1799753906451487,
+        "motor_strength_scale": 1.1368835596394493,
+        "ground_friction": 1.1996720173004412,
+        "median_last_reward": 17.68
+      },
+      {
+        "robot_id": "dr_narrow_seed069",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.332688,
+        "total_mass_kg": 11.459292535999998,
+        "alpha": 0.9184996646689735,
+        "kp": 12.087448328044054,
+        "pd_gain_scale": 1.1727244350986263,
+        "motor_strength_scale": 1.0931132823806615,
+        "ground_friction": 1.0233722427512826,
+        "median_last_reward": 18.54
+      },
+      {
+        "robot_id": "dr_narrow_seed070",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.54106,
+        "total_mass_kg": 18.258913676,
+        "alpha": 1.1709922154475834,
+        "kp": 31.322762068163055,
+        "pd_gain_scale": 0.8573708003711362,
+        "motor_strength_scale": 0.9452618699149694,
+        "ground_friction": 0.8394227729354424,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed071",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "leg_length_m": 0.496028,
+        "total_mass_kg": 17.0249751,
+        "alpha": 0.8742301099274158,
+        "kp": 26.775177945722085,
+        "pd_gain_scale": 1.1299936043553518,
+        "motor_strength_scale": 0.9289657727314395,
+        "ground_friction": 0.6752949426665943,
+        "median_last_reward": 0.030426131896674632
+      },
+      {
+        "robot_id": "dr_narrow_seed072",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.37154,
+        "total_mass_kg": 16.96612378,
+        "alpha": 0.8426952809021243,
+        "kp": 19.986092629403387,
+        "pd_gain_scale": 1.2680055531309455,
+        "motor_strength_scale": 0.9728588780733403,
+        "ground_friction": 0.8755091545077005,
+        "median_last_reward": 18.5
+      },
+      {
+        "robot_id": "dr_narrow_seed073",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "leg_length_m": 0.455672,
+        "total_mass_kg": 12.711895570000005,
+        "alpha": 1.0570759663144316,
+        "kp": 18.36548270024015,
+        "pd_gain_scale": 1.058080028703551,
+        "motor_strength_scale": 0.9616332697570256,
+        "ground_friction": 0.7329709639236093,
+        "median_last_reward": 17.67301712036133
+      },
+      {
+        "robot_id": "dr_narrow_seed074",
+        "group": "mixed",
+        "n_success": 2,
+        "flags": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "leg_length_m": 0.510548,
+        "total_mass_kg": 16.94234722,
+        "alpha": 0.8808809173720966,
+        "kp": 27.42520264324415,
+        "pd_gain_scale": 0.9858566904195704,
+        "motor_strength_scale": 1.147988801382429,
+        "ground_friction": 0.584675656377588,
+        "median_last_reward": 8.790000000000001
+      },
+      {
+        "robot_id": "dr_narrow_seed075",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "leg_length_m": 0.607642,
+        "total_mass_kg": 12.20607168,
+        "alpha": 1.0275760880476983,
+        "kp": 23.51599658774619,
+        "pd_gain_scale": 1.1030747064274287,
+        "motor_strength_scale": 1.059256480971227,
+        "ground_friction": 1.2001866262039422,
+        "median_last_reward": 0.030232562087476253
+      },
+      {
+        "robot_id": "dr_narrow_seed076",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.328696,
+        "total_mass_kg": 18.308596759999997,
+        "alpha": 0.9243319199025422,
+        "kp": 19.080474321811288,
+        "pd_gain_scale": 0.7992107363923899,
+        "motor_strength_scale": 1.144077310057873,
+        "ground_friction": 1.070554166046495,
+        "median_last_reward": 19.545
+      },
+      {
+        "robot_id": "dr_narrow_seed077",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.623616,
+        "total_mass_kg": 13.452384799999999,
+        "alpha": 1.1676436127196728,
+        "kp": 26.598443239949393,
+        "pd_gain_scale": 1.129115132367854,
+        "motor_strength_scale": 0.9602218014719557,
+        "ground_friction": 0.9090671941819286,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed078",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.453258,
+        "total_mass_kg": 18.00386144,
+        "alpha": 0.8192724910000951,
+        "kp": 25.873240652543355,
+        "pd_gain_scale": 1.2525872743023894,
+        "motor_strength_scale": 1.060095101451373,
+        "ground_friction": 0.8655738370618152,
+        "median_last_reward": 18.01847038269043
+      },
+      {
+        "robot_id": "dr_narrow_seed079",
+        "group": "mixed",
+        "n_success": 2,
+        "flags": [
+          false,
+          true,
+          true,
+          false
+        ],
+        "leg_length_m": 0.426448,
+        "total_mass_kg": 17.534752199999996,
+        "alpha": 1.0002672505361525,
+        "kp": 23.708572335947796,
+        "pd_gain_scale": 1.1926677372998842,
+        "motor_strength_scale": 1.0846926301665203,
+        "ground_friction": 0.6706847962744722,
+        "median_last_reward": 8.236783457249404
+      },
+      {
+        "robot_id": "dr_narrow_seed080",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.33084,
+        "total_mass_kg": 12.420605559999997,
+        "alpha": 1.008766286600102,
+        "kp": 13.028681585770403,
+        "pd_gain_scale": 0.7482638136230764,
+        "motor_strength_scale": 1.1987427585206318,
+        "ground_friction": 0.5903797390201294,
+        "median_last_reward": 18.39
+      },
+      {
+        "robot_id": "dr_narrow_seed081",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "leg_length_m": 0.575196,
+        "total_mass_kg": 12.750008739999997,
+        "alpha": 0.9421676471220946,
+        "kp": 23.252305895748048,
+        "pd_gain_scale": 0.9656172322813693,
+        "motor_strength_scale": 0.9596445965957521,
+        "ground_friction": 1.0888631654086995,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed082",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "leg_length_m": 0.435734,
+        "total_mass_kg": 19.50157726,
+        "alpha": 0.910090267920535,
+        "kp": 26.942064704735404,
+        "pd_gain_scale": 1.0557922345622446,
+        "motor_strength_scale": 1.0460058467471127,
+        "ground_friction": 0.6005375011080983,
+        "median_last_reward": 17.395
+      },
+      {
+        "robot_id": "dr_narrow_seed083",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.447536,
+        "total_mass_kg": 13.998337740000006,
+        "alpha": 0.902816970842056,
+        "kp": 19.86296747551084,
+        "pd_gain_scale": 0.728274670841185,
+        "motor_strength_scale": 1.0295963659082368,
+        "ground_friction": 0.7205574439110979,
+        "median_last_reward": 17.189999999999998
+      },
+      {
+        "robot_id": "dr_narrow_seed084",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.258806,
+        "total_mass_kg": 12.07758538,
+        "alpha": 0.8184163974525942,
+        "kp": 9.910467572364784,
+        "pd_gain_scale": 0.9971836568533248,
+        "motor_strength_scale": 0.9161800501684844,
+        "ground_friction": 0.5982641699546698,
+        "median_last_reward": 18.71
+      },
+      {
+        "robot_id": "dr_narrow_seed085",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.356426,
+        "total_mass_kg": 13.876789679999995,
+        "alpha": 1.0481495258213025,
+        "kp": 15.681877997342031,
+        "pd_gain_scale": 0.8362888861029406,
+        "motor_strength_scale": 1.1703186936715286,
+        "ground_friction": 0.9864791567339745,
+        "median_last_reward": 18.955
+      },
+      {
+        "robot_id": "dr_narrow_seed086",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.24495,
+        "total_mass_kg": 15.822971200000003,
+        "alpha": 0.8810427814515562,
+        "kp": 12.288678136075259,
+        "pd_gain_scale": 1.2054513293523144,
+        "motor_strength_scale": 0.9001406548060714,
+        "ground_friction": 0.8650645235968153,
+        "median_last_reward": 19.305
+      },
+      {
+        "robot_id": "dr_narrow_seed087",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.665758,
+        "total_mass_kg": 15.446601919999997,
+        "alpha": 1.0625056740931826,
+        "kp": 32.605362734363005,
+        "pd_gain_scale": 0.9003411047687586,
+        "motor_strength_scale": 1.0667441433682678,
+        "ground_friction": 0.9627789628336598,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed088",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "leg_length_m": 0.463928,
+        "total_mass_kg": 16.977528059999997,
+        "alpha": 1.0590204197412094,
+        "kp": 24.97265570854594,
+        "pd_gain_scale": 0.7059315322242691,
+        "motor_strength_scale": 1.171495372615425,
+        "ground_friction": 0.8426311162535608,
+        "median_last_reward": 0.03243536442518234
+      },
+      {
+        "robot_id": "dr_narrow_seed089",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.322912,
+        "total_mass_kg": 11.888390727999997,
+        "alpha": 0.9998777281875336,
+        "kp": 12.171579576219123,
+        "pd_gain_scale": 0.9104317061830226,
+        "motor_strength_scale": 1.1654603253853009,
+        "ground_friction": 0.8127229192456208,
+        "median_last_reward": 18.76
+      },
+      {
+        "robot_id": "dr_narrow_seed090",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "leg_length_m": 0.544998,
+        "total_mass_kg": 13.523587139999998,
+        "alpha": 0.8612216795064588,
+        "kp": 23.36826668482056,
+        "pd_gain_scale": 1.0712867337057723,
+        "motor_strength_scale": 1.0319191115365318,
+        "ground_friction": 0.9764047905409619,
+        "median_last_reward": 17.34
+      },
+      {
+        "robot_id": "dr_narrow_seed091",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.298728,
+        "total_mass_kg": 16.391994640000004,
+        "alpha": 0.8804014384471897,
+        "kp": 15.525565315102208,
+        "pd_gain_scale": 0.7456727465693849,
+        "motor_strength_scale": 1.1969145363468154,
+        "ground_friction": 0.9705511837895654,
+        "median_last_reward": 18.96594223022461
+      },
+      {
+        "robot_id": "dr_narrow_seed092",
+        "group": "mixed",
+        "n_success": 2,
+        "flags": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "leg_length_m": 0.454738,
+        "total_mass_kg": 13.697246779999997,
+        "alpha": 1.1543521997750503,
+        "kp": 19.74850461239141,
+        "pd_gain_scale": 1.2042094986376923,
+        "motor_strength_scale": 1.08707155420237,
+        "ground_friction": 1.2039354086994025,
+        "median_last_reward": 8.120000000000001
+      },
+      {
+        "robot_id": "dr_narrow_seed093",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.358514,
+        "total_mass_kg": 19.519088600000003,
+        "alpha": 1.0425417351105901,
+        "kp": 22.18734533191418,
+        "pd_gain_scale": 0.9498102942955495,
+        "motor_strength_scale": 0.8942392778732022,
+        "ground_friction": 1.059129090124208,
+        "median_last_reward": 19.285
+      },
+      {
+        "robot_id": "dr_narrow_seed094",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          true,
+          false,
+          false
+        ],
+        "leg_length_m": 0.551362,
+        "total_mass_kg": 15.12631662,
+        "alpha": 1.0877543144975834,
+        "kp": 26.4429379428484,
+        "pd_gain_scale": 0.8841795359373693,
+        "motor_strength_scale": 1.181445914150105,
+        "ground_friction": 0.8711095777519176,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed095",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.526522,
+        "total_mass_kg": 17.039693179999997,
+        "alpha": 0.8915213950227605,
+        "kp": 28.445788770794955,
+        "pd_gain_scale": 1.2750948115873464,
+        "motor_strength_scale": 1.0033468402868007,
+        "ground_friction": 1.2310549959101316,
+        "median_last_reward": 0.0318757326900959
+      },
+      {
+        "robot_id": "dr_narrow_seed096",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.497102,
+        "total_mass_kg": 11.345960997999997,
+        "alpha": 0.8858747556067307,
+        "kp": 17.882427984958085,
+        "pd_gain_scale": 0.8744909103994677,
+        "motor_strength_scale": 0.9306189862775102,
+        "ground_friction": 0.5292177234309828,
+        "median_last_reward": 17.78
+      },
+      {
+        "robot_id": "dr_narrow_seed097",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.457868,
+        "total_mass_kg": 19.311442160000002,
+        "alpha": 1.1347776497058095,
+        "kp": 28.03462090531321,
+        "pd_gain_scale": 0.8793160641507821,
+        "motor_strength_scale": 0.8849600199488126,
+        "ground_friction": 0.7588576379162146,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed098",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.373032,
+        "total_mass_kg": 14.014775765999994,
+        "alpha": 1.0929068992275408,
+        "kp": 16.575701995068183,
+        "pd_gain_scale": 0.9453348392854749,
+        "motor_strength_scale": 0.946079102141923,
+        "ground_friction": 0.5619130667310814,
+        "median_last_reward": 19.055
+      },
+      {
+        "robot_id": "dr_narrow_seed099",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.603572,
+        "total_mass_kg": 13.195282500000003,
+        "alpha": 1.0689114234523167,
+        "kp": 25.25151648892356,
+        "pd_gain_scale": 1.14806026059658,
+        "motor_strength_scale": 1.1079172112759759,
+        "ground_friction": 0.5051192997827414,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed100",
+        "group": "always",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.400682,
+        "total_mass_kg": 16.557689640000003,
+        "alpha": 1.0173619767163862,
+        "kp": 21.03484221679359,
+        "pd_gain_scale": 0.8255212732703137,
+        "motor_strength_scale": 1.1565287817249055,
+        "ground_friction": 0.9313199970704376,
+        "median_last_reward": 18.706614913940427
+      }
+    ]
+  },
+  "seeds_1_to_5_bodies_001_to_088": {
+    "n_bodies": 88,
+    "n_seeds": 5,
+    "groups": {
+      "always": {
+        "n": 46,
+        "leg_length_m": {
+          "n": 46,
+          "min": 0.205888,
+          "median": 0.331426,
+          "max": 0.498786
+        },
+        "total_mass_kg": {
+          "n": 46,
+          "min": 10.628476180000003,
+          "median": 14.238189169999998,
+          "max": 18.630000659999997
+        },
+        "alpha": {
+          "n": 46,
+          "min": 0.80414966155428,
+          "median": 0.9108072945271106,
+          "max": 1.19560460539024
+        },
+        "kp": {
+          "n": 46,
+          "min": 7.962089711950363,
+          "median": 14.661922615856488,
+          "max": 25.873240652543355
+        },
+        "ids": [
+          "dr_narrow_seed001",
+          "dr_narrow_seed003",
+          "dr_narrow_seed005",
+          "dr_narrow_seed007",
+          "dr_narrow_seed009",
+          "dr_narrow_seed011",
+          "dr_narrow_seed012",
+          "dr_narrow_seed015",
+          "dr_narrow_seed017",
+          "dr_narrow_seed019",
+          "dr_narrow_seed021",
+          "dr_narrow_seed022",
+          "dr_narrow_seed025",
+          "dr_narrow_seed026",
+          "dr_narrow_seed028",
+          "dr_narrow_seed029",
+          "dr_narrow_seed033",
+          "dr_narrow_seed034",
+          "dr_narrow_seed035",
+          "dr_narrow_seed037",
+          "dr_narrow_seed043",
+          "dr_narrow_seed045",
+          "dr_narrow_seed046",
+          "dr_narrow_seed047",
+          "dr_narrow_seed048",
+          "dr_narrow_seed050",
+          "dr_narrow_seed051",
+          "dr_narrow_seed052",
+          "dr_narrow_seed054",
+          "dr_narrow_seed055",
+          "dr_narrow_seed057",
+          "dr_narrow_seed058",
+          "dr_narrow_seed060",
+          "dr_narrow_seed063",
+          "dr_narrow_seed065",
+          "dr_narrow_seed066",
+          "dr_narrow_seed068",
+          "dr_narrow_seed069",
+          "dr_narrow_seed072",
+          "dr_narrow_seed076",
+          "dr_narrow_seed078",
+          "dr_narrow_seed080",
+          "dr_narrow_seed083",
+          "dr_narrow_seed084",
+          "dr_narrow_seed085",
+          "dr_narrow_seed086"
+        ]
+      },
+      "mixed": {
+        "n": 23,
+        "leg_length_m": {
+          "n": 23,
+          "min": 0.398056,
+          "median": 0.496028,
+          "max": 0.61369
+        },
+        "total_mass_kg": {
+          "n": 23,
+          "min": 11.036718035999998,
+          "median": 13.336918579999995,
+          "max": 19.50157726
+        },
+        "alpha": {
+          "n": 23,
+          "min": 0.8135018841692834,
+          "median": 0.9702885642075583,
+          "max": 1.143555706917216
+        },
+        "kp": {
+          "n": 23,
+          "min": 17.071236738712297,
+          "median": 22.918118871517027,
+          "max": 30.052924680463416
+        },
+        "ids": [
+          "dr_narrow_seed002",
+          "dr_narrow_seed010",
+          "dr_narrow_seed016",
+          "dr_narrow_seed020",
+          "dr_narrow_seed023",
+          "dr_narrow_seed027",
+          "dr_narrow_seed031",
+          "dr_narrow_seed032",
+          "dr_narrow_seed038",
+          "dr_narrow_seed041",
+          "dr_narrow_seed042",
+          "dr_narrow_seed053",
+          "dr_narrow_seed062",
+          "dr_narrow_seed064",
+          "dr_narrow_seed067",
+          "dr_narrow_seed071",
+          "dr_narrow_seed073",
+          "dr_narrow_seed074",
+          "dr_narrow_seed075",
+          "dr_narrow_seed079",
+          "dr_narrow_seed081",
+          "dr_narrow_seed082",
+          "dr_narrow_seed088"
+        ]
+      },
+      "never": {
+        "n": 19,
+        "leg_length_m": {
+          "n": 19,
+          "min": 0.524026,
+          "median": 0.623616,
+          "max": 0.756514
+        },
+        "total_mass_kg": {
+          "n": 19,
+          "min": 12.194446007999995,
+          "median": 15.28769574,
+          "max": 19.492747240000007
+        },
+        "alpha": {
+          "n": 19,
+          "min": 0.9203857823423658,
+          "median": 1.1297877903653126,
+          "max": 1.1936767402170307
+        },
+        "kp": {
+          "n": 19,
+          "min": 24.120922002574517,
+          "median": 30.59208223441827,
+          "max": 46.75517736429527
+        },
+        "ids": [
+          "dr_narrow_seed004",
+          "dr_narrow_seed006",
+          "dr_narrow_seed008",
+          "dr_narrow_seed013",
+          "dr_narrow_seed014",
+          "dr_narrow_seed018",
+          "dr_narrow_seed024",
+          "dr_narrow_seed030",
+          "dr_narrow_seed036",
+          "dr_narrow_seed039",
+          "dr_narrow_seed040",
+          "dr_narrow_seed044",
+          "dr_narrow_seed049",
+          "dr_narrow_seed056",
+          "dr_narrow_seed059",
+          "dr_narrow_seed061",
+          "dr_narrow_seed070",
+          "dr_narrow_seed077",
+          "dr_narrow_seed087"
+        ]
+      }
+    },
+    "leg_bins": [
+      {
+        "lo": 0.2,
+        "hi": 0.3,
+        "n": 16,
+        "n_always": 16,
+        "n_mixed": 0,
+        "n_never": 0,
+        "mean_seed_success": 1.0,
+        "median_last_reward": 19.115000000000002
+      },
+      {
+        "lo": 0.3,
+        "hi": 0.4,
+        "n": 24,
+        "n_always": 23,
+        "n_mixed": 1,
+        "n_never": 0,
+        "mean_seed_success": 0.9916666666666667,
+        "median_last_reward": 18.90585418701172
+      },
+      {
+        "lo": 0.4,
+        "hi": 0.5,
+        "n": 19,
+        "n_always": 7,
+        "n_mixed": 12,
+        "n_never": 0,
+        "mean_seed_success": 0.7263157894736842,
+        "median_last_reward": 17.63
+      },
+      {
+        "lo": 0.5,
+        "hi": 0.6,
+        "n": 15,
+        "n_always": 0,
+        "n_mixed": 8,
+        "n_never": 7,
+        "mean_seed_success": 0.24,
+        "median_last_reward": 0.03
+      },
+      {
+        "lo": 0.6,
+        "hi": 0.8,
+        "n": 14,
+        "n_always": 0,
+        "n_mixed": 2,
+        "n_never": 12,
+        "mean_seed_success": 0.028571428571428574,
+        "median_last_reward": 0.02
+      }
+    ],
+    "mass_bins": [
+      {
+        "lo": 10.0,
+        "hi": 12.0,
+        "n": 11,
+        "n_always": 9,
+        "n_mixed": 2,
+        "n_never": 0,
+        "mean_seed_success": 0.9090909090909091,
+        "median_last_reward": 18.65
+      },
+      {
+        "lo": 12.0,
+        "hi": 14.0,
+        "n": 28,
+        "n_always": 13,
+        "n_mixed": 11,
+        "n_never": 4,
+        "mean_seed_success": 0.6714285714285715,
+        "median_last_reward": 17.797626609802244
+      },
+      {
+        "lo": 14.0,
+        "hi": 16.0,
+        "n": 14,
+        "n_always": 5,
+        "n_mixed": 1,
+        "n_never": 8,
+        "mean_seed_success": 0.4,
+        "median_last_reward": 0.03
+      },
+      {
+        "lo": 16.0,
+        "hi": 18.0,
+        "n": 22,
+        "n_always": 14,
+        "n_mixed": 6,
+        "n_never": 2,
+        "mean_seed_success": 0.7636363636363637,
+        "median_last_reward": 18.494658432006837
+      },
+      {
+        "lo": 18.0,
+        "hi": 21.0,
+        "n": 13,
+        "n_always": 5,
+        "n_mixed": 3,
+        "n_never": 5,
+        "mean_seed_success": 0.49230769230769234,
+        "median_last_reward": 0.03
+      }
+    ],
+    "overlap_leg_0p40_0p62": {
+      "n": 37,
+      "n_always": 7,
+      "n_mixed": 22,
+      "n_never": 8,
+      "kp_median": {
+        "always": 20.466921688669395,
+        "mixed": 23.085212383632538,
+        "never": 27.093273529810432
+      }
+    },
+    "bodies": [
+      {
+        "robot_id": "dr_narrow_seed001",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.205978,
+        "total_mass_kg": 12.191763844000002,
+        "alpha": 0.9668088018810296,
+        "kp": 7.962089711950363,
+        "pd_gain_scale": 1.1111317002380556,
+        "motor_strength_scale": 0.9676778057613179,
+        "ground_friction": 0.9041125505025177,
+        "median_last_reward": 19.49
+      },
+      {
+        "robot_id": "dr_narrow_seed002",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          true,
+          false,
+          true,
+          true,
+          false
+        ],
+        "leg_length_m": 0.435708,
+        "total_mass_kg": 12.35747564,
+        "alpha": 0.9743979608568015,
+        "kp": 17.071236738712297,
+        "pd_gain_scale": 1.0174852565662236,
+        "motor_strength_scale": 1.0484535331077178,
+        "ground_friction": 0.7001204563271499,
+        "median_last_reward": 17.91153907775879
+      },
+      {
+        "robot_id": "dr_narrow_seed003",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.343772,
+        "total_mass_kg": 11.6449827,
+        "alpha": 1.0203191610298301,
+        "kp": 12.692554487314165,
+        "pd_gain_scale": 0.9740999346368266,
+        "motor_strength_scale": 0.8119504843514268,
+        "ground_friction": 0.8306073827379774,
+        "median_last_reward": 18.57
+      },
+      {
+        "robot_id": "dr_narrow_seed004",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.744562,
+        "total_mass_kg": 19.3108888,
+        "alpha": 1.1868119356054705,
+        "kp": 45.58718951773976,
+        "pd_gain_scale": 0.8186110447601518,
+        "motor_strength_scale": 1.111753168717501,
+        "ground_friction": 0.8260936493033344,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed005",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.267584,
+        "total_mass_kg": 17.41521556,
+        "alpha": 0.8887972684358958,
+        "kp": 14.775040632364213,
+        "pd_gain_scale": 1.143064177719382,
+        "motor_strength_scale": 0.83229650750595,
+        "ground_friction": 0.6407909214959387,
+        "median_last_reward": 18.97
+      },
+      {
+        "robot_id": "dr_narrow_seed006",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.651292,
+        "total_mass_kg": 15.28769574,
+        "alpha": 1.1571440605744006,
+        "kp": 31.56875555691705,
+        "pd_gain_scale": 1.1415292638092143,
+        "motor_strength_scale": 0.9752565704435496,
+        "ground_friction": 0.9668895741470677,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed007",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.332012,
+        "total_mass_kg": 15.029084859999998,
+        "alpha": 0.8305233157495829,
+        "kp": 15.82071129755744,
+        "pd_gain_scale": 1.1822434216626254,
+        "motor_strength_scale": 1.0716919984483761,
+        "ground_friction": 0.8749118756191699,
+        "median_last_reward": 19.19
+      },
+      {
+        "robot_id": "dr_narrow_seed008",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.670402,
+        "total_mass_kg": 14.392427445999994,
+        "alpha": 1.1493717611167265,
+        "kp": 30.59208223441827,
+        "pd_gain_scale": 1.0260316105255243,
+        "motor_strength_scale": 1.0221425895289322,
+        "ground_friction": 0.8587938468518018,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed009",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.34112,
+        "total_mass_kg": 14.284648299999995,
+        "alpha": 0.80414966155428,
+        "kp": 15.449570950117145,
+        "pd_gain_scale": 1.2271354513195956,
+        "motor_strength_scale": 0.8667105386129286,
+        "ground_friction": 0.7591239800378,
+        "median_last_reward": 19.022253036499023
+      },
+      {
+        "robot_id": "dr_narrow_seed010",
+        "group": "mixed",
+        "n_success": 2,
+        "flags": [
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "leg_length_m": 0.535346,
+        "total_mass_kg": 12.298139219999998,
+        "alpha": 1.1085282573066984,
+        "kp": 20.87438336478593,
+        "pd_gain_scale": 1.2720360077169621,
+        "motor_strength_scale": 1.074143927347119,
+        "ground_friction": 0.5662548606305077,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed011",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.357852,
+        "total_mass_kg": 10.628476180000003,
+        "alpha": 0.8721078755507077,
+        "kp": 12.059079001408886,
+        "pd_gain_scale": 0.7652416431213849,
+        "motor_strength_scale": 1.0919857880883275,
+        "ground_friction": 1.1380963170325842,
+        "median_last_reward": 18.25
+      },
+      {
+        "robot_id": "dr_narrow_seed012",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.28019,
+        "total_mass_kg": 18.630000659999997,
+        "alpha": 0.861665136951869,
+        "kp": 16.550274049459254,
+        "pd_gain_scale": 1.0636499106152972,
+        "motor_strength_scale": 0.9135313411831784,
+        "ground_friction": 0.6029069910170574,
+        "median_last_reward": 18.36
+      },
+      {
+        "robot_id": "dr_narrow_seed013",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.626808,
+        "total_mass_kg": 16.001632300000004,
+        "alpha": 1.111080964229528,
+        "kp": 31.80083367004462,
+        "pd_gain_scale": 0.8790696825335076,
+        "motor_strength_scale": 0.8140146096405749,
+        "ground_friction": 1.0415136721377105,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed014",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.587058,
+        "total_mass_kg": 15.13718902,
+        "alpha": 1.0055773375090762,
+        "kp": 28.175130268970925,
+        "pd_gain_scale": 0.9053527753688106,
+        "motor_strength_scale": 1.122592543169708,
+        "ground_friction": 0.6659412068208199,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed015",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.26911,
+        "total_mass_kg": 13.2700578,
+        "alpha": 1.1395270789074314,
+        "kp": 11.322500244319102,
+        "pd_gain_scale": 0.8584881119520241,
+        "motor_strength_scale": 1.167051959134625,
+        "ground_friction": 0.6874242604100859,
+        "median_last_reward": 19.04
+      },
+      {
+        "robot_id": "dr_narrow_seed016",
+        "group": "mixed",
+        "n_success": 4,
+        "flags": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.398056,
+        "total_mass_kg": 16.719695400000006,
+        "alpha": 0.8893164316614156,
+        "kp": 21.101446333508992,
+        "pd_gain_scale": 0.7467954036339922,
+        "motor_strength_scale": 1.02547255209393,
+        "ground_friction": 1.205758145184377,
+        "median_last_reward": 18.2
+      },
+      {
+        "robot_id": "dr_narrow_seed017",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.270392,
+        "total_mass_kg": 16.258266600000002,
+        "alpha": 0.917866001074844,
+        "kp": 13.938234498229864,
+        "pd_gain_scale": 0.7360268081892312,
+        "motor_strength_scale": 1.178273274727363,
+        "ground_friction": 0.7683602033626618,
+        "median_last_reward": 19.226486206054688
+      },
+      {
+        "robot_id": "dr_narrow_seed018",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.62261,
+        "total_mass_kg": 16.515818080000003,
+        "alpha": 1.0601496966958366,
+        "kp": 32.602872852446595,
+        "pd_gain_scale": 1.2083874324919757,
+        "motor_strength_scale": 1.0542876461844006,
+        "ground_friction": 0.5212294439543735,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed019",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.26697,
+        "total_mass_kg": 16.568766819999997,
+        "alpha": 0.8390134406997807,
+        "kp": 14.024659805311364,
+        "pd_gain_scale": 1.0294164592505677,
+        "motor_strength_scale": 0.8863693024188721,
+        "ground_friction": 0.9767455510976395,
+        "median_last_reward": 18.569316864013672
+      },
+      {
+        "robot_id": "dr_narrow_seed020",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "leg_length_m": 0.61369,
+        "total_mass_kg": 13.925737520000004,
+        "alpha": 1.0352523204309096,
+        "kp": 27.096109558523658,
+        "pd_gain_scale": 1.1311635601606995,
+        "motor_strength_scale": 0.9089265608266336,
+        "ground_friction": 0.6453876634122112,
+        "median_last_reward": 0.025295324623584747
+      },
+      {
+        "robot_id": "dr_narrow_seed021",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.426242,
+        "total_mass_kg": 13.237185360000002,
+        "alpha": 0.819489952323651,
+        "kp": 17.88922717642453,
+        "pd_gain_scale": 1.2204426903958532,
+        "motor_strength_scale": 0.8278283818450403,
+        "ground_friction": 0.937693457163949,
+        "median_last_reward": 17.99
+      },
+      {
+        "robot_id": "dr_narrow_seed022",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.346418,
+        "total_mass_kg": 12.951171960000002,
+        "alpha": 0.883384214943537,
+        "kp": 14.224899533731179,
+        "pd_gain_scale": 1.0367222179978,
+        "motor_strength_scale": 0.8042107497264435,
+        "ground_friction": 1.108963190404015,
+        "median_last_reward": 18.46
+      },
+      {
+        "robot_id": "dr_narrow_seed023",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "leg_length_m": 0.542816,
+        "total_mass_kg": 12.019442373999997,
+        "alpha": 1.0069191535386357,
+        "kp": 20.686006080187894,
+        "pd_gain_scale": 1.230419309423263,
+        "motor_strength_scale": 0.8009859524803545,
+        "ground_friction": 0.8089475711440595,
+        "median_last_reward": 16.63
+      },
+      {
+        "robot_id": "dr_narrow_seed024",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.756514,
+        "total_mass_kg": 19.492747240000007,
+        "alpha": 1.1840069213343674,
+        "kp": 46.75517736429527,
+        "pd_gain_scale": 0.9198488518501091,
+        "motor_strength_scale": 0.9282077134260772,
+        "ground_friction": 0.7879850076137,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed025",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.380906,
+        "total_mass_kg": 16.685837836,
+        "alpha": 1.1480496546508847,
+        "kp": 20.151413754512273,
+        "pd_gain_scale": 0.7678244204166378,
+        "motor_strength_scale": 0.9609462915256811,
+        "ground_friction": 0.775310241214493,
+        "median_last_reward": 18.891708374023438
+      },
+      {
+        "robot_id": "dr_narrow_seed026",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.498786,
+        "total_mass_kg": 12.941916239999998,
+        "alpha": 0.9231739810499884,
+        "kp": 20.466921688669395,
+        "pd_gain_scale": 1.0232957551450919,
+        "motor_strength_scale": 0.8718980986903648,
+        "ground_friction": 0.6462139937312305,
+        "median_last_reward": 17.855253219604492
+      },
+      {
+        "robot_id": "dr_narrow_seed027",
+        "group": "mixed",
+        "n_success": 2,
+        "flags": [
+          true,
+          false,
+          false,
+          false,
+          true
+        ],
+        "leg_length_m": 0.510642,
+        "total_mass_kg": 18.56224594,
+        "alpha": 0.9702885642075583,
+        "kp": 30.052924680463416,
+        "pd_gain_scale": 1.2148076272813277,
+        "motor_strength_scale": 1.1547205845967747,
+        "ground_friction": 0.9973574893473072,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed028",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.290624,
+        "total_mass_kg": 12.159622359999998,
+        "alpha": 1.0916054969156477,
+        "kp": 11.20446827273593,
+        "pd_gain_scale": 1.2824770608221303,
+        "motor_strength_scale": 0.8770803895309474,
+        "ground_friction": 1.2381601011888341,
+        "median_last_reward": 18.997285842895508
+      },
+      {
+        "robot_id": "dr_narrow_seed029",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.27974,
+        "total_mass_kg": 17.06130546,
+        "alpha": 1.1455039942280332,
+        "kp": 15.132354856484643,
+        "pd_gain_scale": 1.1321852155328433,
+        "motor_strength_scale": 0.896794569881554,
+        "ground_friction": 1.049857792490013,
+        "median_last_reward": 18.93
+      },
+      {
+        "robot_id": "dr_narrow_seed030",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.524026,
+        "total_mass_kg": 19.450373719999998,
+        "alpha": 1.057657414427334,
+        "kp": 32.31621387194227,
+        "pd_gain_scale": 1.0264817725829078,
+        "motor_strength_scale": 0.8544937288076189,
+        "ground_friction": 0.8050175762189005,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed031",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "leg_length_m": 0.494842,
+        "total_mass_kg": 18.6990166,
+        "alpha": 0.9144215286642062,
+        "kp": 29.33762875715269,
+        "pd_gain_scale": 0.929435960515788,
+        "motor_strength_scale": 0.8357598866072272,
+        "ground_friction": 0.9076510171154846,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed032",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "leg_length_m": 0.51401,
+        "total_mass_kg": 11.424218580000002,
+        "alpha": 1.143555706917216,
+        "kp": 18.618202950249685,
+        "pd_gain_scale": 0.9071117459832145,
+        "motor_strength_scale": 0.8367136539184808,
+        "ground_friction": 0.9474150770924562,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed033",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.349024,
+        "total_mass_kg": 10.690454804,
+        "alpha": 0.899404050975092,
+        "kp": 11.83017478657604,
+        "pd_gain_scale": 0.9360392434729801,
+        "motor_strength_scale": 1.1860107279463816,
+        "ground_friction": 0.864941094912896,
+        "median_last_reward": 18.93699836730957
+      },
+      {
+        "robot_id": "dr_narrow_seed034",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.205888,
+        "total_mass_kg": 14.357337439999998,
+        "alpha": 0.8154246723525639,
+        "kp": 9.3722665285772,
+        "pd_gain_scale": 1.0890836708939142,
+        "motor_strength_scale": 0.805368243895761,
+        "ground_friction": 0.8111184747025786,
+        "median_last_reward": 19.7
+      },
+      {
+        "robot_id": "dr_narrow_seed035",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.306386,
+        "total_mass_kg": 16.158388580000004,
+        "alpha": 0.9832219792896362,
+        "kp": 15.69663836433179,
+        "pd_gain_scale": 0.7274812975136398,
+        "motor_strength_scale": 1.1186869674350972,
+        "ground_friction": 1.009228087933057,
+        "median_last_reward": 18.92
+      },
+      {
+        "robot_id": "dr_narrow_seed036",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.675174,
+        "total_mass_kg": 12.194446007999995,
+        "alpha": 1.0914028766382902,
+        "kp": 26.104625851716044,
+        "pd_gain_scale": 1.2425909461709237,
+        "motor_strength_scale": 1.1788928292709042,
+        "ground_friction": 0.524420691154197,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed037",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.347604,
+        "total_mass_kg": 11.44540979,
+        "alpha": 1.1777986411429227,
+        "kp": 12.61408636249056,
+        "pd_gain_scale": 1.0764403577676158,
+        "motor_strength_scale": 1.1170822518282864,
+        "ground_friction": 1.0650684403582122,
+        "median_last_reward": 19.25
+      },
+      {
+        "robot_id": "dr_narrow_seed038",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "leg_length_m": 0.586872,
+        "total_mass_kg": 12.316743299999999,
+        "alpha": 0.9539092478066975,
+        "kp": 22.918118871517027,
+        "pd_gain_scale": 0.9630604906876299,
+        "motor_strength_scale": 0.9123827898711163,
+        "ground_friction": 0.555955461064826,
+        "median_last_reward": 15.24
+      },
+      {
+        "robot_id": "dr_narrow_seed039",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.573042,
+        "total_mass_kg": 14.693752680000005,
+        "alpha": 1.018755662458142,
+        "kp": 26.69677907429182,
+        "pd_gain_scale": 1.2666650514300026,
+        "motor_strength_scale": 1.1262011663001767,
+        "ground_friction": 1.1942479103544976,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed040",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.528648,
+        "total_mass_kg": 15.256928620000002,
+        "alpha": 0.9630748112321145,
+        "kp": 25.572512281604453,
+        "pd_gain_scale": 1.060489655329548,
+        "motor_strength_scale": 1.1923755452751221,
+        "ground_friction": 1.014681234024843,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed041",
+        "group": "mixed",
+        "n_success": 4,
+        "flags": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.451376,
+        "total_mass_kg": 12.233836400000001,
+        "alpha": 0.900369449497976,
+        "kp": 17.508172628595528,
+        "pd_gain_scale": 0.8698201811030359,
+        "motor_strength_scale": 0.932903940019097,
+        "ground_friction": 0.8140850652119772,
+        "median_last_reward": 17.5
+      },
+      {
+        "robot_id": "dr_narrow_seed042",
+        "group": "mixed",
+        "n_success": 4,
+        "flags": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.498492,
+        "total_mass_kg": 11.036718035999998,
+        "alpha": 0.949816047538945,
+        "kp": 17.44366864575256,
+        "pd_gain_scale": 1.2819459112971967,
+        "motor_strength_scale": 0.808233797718321,
+        "ground_friction": 1.0310544333470342,
+        "median_last_reward": 17.63
+      },
+      {
+        "robot_id": "dr_narrow_seed043",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.228278,
+        "total_mass_kg": 16.515706319999996,
+        "alpha": 0.8460218265559116,
+        "kp": 11.953659990415186,
+        "pd_gain_scale": 1.1812282711772,
+        "motor_strength_scale": 0.9579800073724023,
+        "ground_friction": 1.0503112222102122,
+        "median_last_reward": 19.37
+      },
+      {
+        "robot_id": "dr_narrow_seed044",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.601232,
+        "total_mass_kg": 14.06179508,
+        "alpha": 1.1339368594662598,
+        "kp": 26.805415297887944,
+        "pd_gain_scale": 0.9739726653633624,
+        "motor_strength_scale": 1.184210490082267,
+        "ground_friction": 1.032610994995305,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed045",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.398012,
+        "total_mass_kg": 10.950553361999999,
+        "alpha": 1.19560460539024,
+        "kp": 13.81885055030721,
+        "pd_gain_scale": 1.0900614526525316,
+        "motor_strength_scale": 1.1424728194382499,
+        "ground_friction": 0.9705437620283195,
+        "median_last_reward": 18.65
+      },
+      {
+        "robot_id": "dr_narrow_seed046",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.35532,
+        "total_mass_kg": 10.899566752000002,
+        "alpha": 1.1135329403223002,
+        "kp": 12.279157696507095,
+        "pd_gain_scale": 0.75094477287682,
+        "motor_strength_scale": 1.0031737362815167,
+        "ground_friction": 0.8412529391950841,
+        "median_last_reward": 18.74
+      },
+      {
+        "robot_id": "dr_narrow_seed047",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.442514,
+        "total_mass_kg": 16.33070774,
+        "alpha": 0.8453953887574599,
+        "kp": 22.912459471521345,
+        "pd_gain_scale": 0.7144068124872165,
+        "motor_strength_scale": 0.9023969725191849,
+        "ground_friction": 0.6849870363309815,
+        "median_last_reward": 17.77
+      },
+      {
+        "robot_id": "dr_narrow_seed048",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.26982,
+        "total_mass_kg": 18.30558168,
+        "alpha": 0.806996108372461,
+        "kp": 15.660201994608734,
+        "pd_gain_scale": 0.7851382929089783,
+        "motor_strength_scale": 0.844924810157084,
+        "ground_friction": 0.7678789961224921,
+        "median_last_reward": 18.67
+      },
+      {
+        "robot_id": "dr_narrow_seed049",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.559244,
+        "total_mass_kg": 15.442242700000001,
+        "alpha": 0.9203857823423658,
+        "kp": 27.381131761732917,
+        "pd_gain_scale": 0.9992682099449595,
+        "motor_strength_scale": 1.0886601826263886,
+        "ground_friction": 1.17217257571773,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed050",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.321136,
+        "total_mass_kg": 14.19173004,
+        "alpha": 0.9978406582152086,
+        "kp": 14.449872758396316,
+        "pd_gain_scale": 0.9110588904979374,
+        "motor_strength_scale": 0.938616481825079,
+        "ground_friction": 0.732507011513999,
+        "median_last_reward": 18.92
+      },
+      {
+        "robot_id": "dr_narrow_seed051",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.3845,
+        "total_mass_kg": 11.93414414,
+        "alpha": 1.0702925662014209,
+        "kp": 14.548804599348763,
+        "pd_gain_scale": 0.8309095367099264,
+        "motor_strength_scale": 0.8697373544096485,
+        "ground_friction": 0.8658468434846305,
+        "median_last_reward": 19.08
+      },
+      {
+        "robot_id": "dr_narrow_seed052",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.341922,
+        "total_mass_kg": 10.99891646,
+        "alpha": 1.1292441362839167,
+        "kp": 11.923853638838807,
+        "pd_gain_scale": 1.15885416896155,
+        "motor_strength_scale": 1.054621337934219,
+        "ground_friction": 0.8908457377034179,
+        "median_last_reward": 18.93
+      },
+      {
+        "robot_id": "dr_narrow_seed053",
+        "group": "mixed",
+        "n_success": 2,
+        "flags": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ],
+        "leg_length_m": 0.463182,
+        "total_mass_kg": 17.969855139999996,
+        "alpha": 1.1386649628840535,
+        "kp": 26.389790213207647,
+        "pd_gain_scale": 0.8559864102058354,
+        "motor_strength_scale": 0.8537913289235896,
+        "ground_friction": 0.7608387671342914,
+        "median_last_reward": 0.030460502952337265
+      },
+      {
+        "robot_id": "dr_narrow_seed054",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.282442,
+        "total_mass_kg": 17.73485012,
+        "alpha": 0.9680731868563095,
+        "kp": 15.881681735176844,
+        "pd_gain_scale": 0.9428764233979808,
+        "motor_strength_scale": 0.9566248119921326,
+        "ground_friction": 0.5222427566186923,
+        "median_last_reward": 19.19
+      },
+      {
+        "robot_id": "dr_narrow_seed055",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.35091,
+        "total_mass_kg": 18.2868108,
+        "alpha": 0.8372433146687432,
+        "kp": 20.34573596564352,
+        "pd_gain_scale": 1.1654299231863603,
+        "motor_strength_scale": 0.8205714835535538,
+        "ground_friction": 1.0753700340715229,
+        "median_last_reward": 18.65
+      },
+      {
+        "robot_id": "dr_narrow_seed056",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.596834,
+        "total_mass_kg": 12.746785000000001,
+        "alpha": 1.1936767402170307,
+        "kp": 24.120922002574517,
+        "pd_gain_scale": 0.7540570661462627,
+        "motor_strength_scale": 0.930453368140124,
+        "ground_friction": 0.7937438458755561,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed057",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.32405,
+        "total_mass_kg": 17.78639384,
+        "alpha": 0.83493985716087,
+        "kp": 18.274252371922547,
+        "pd_gain_scale": 1.2391173101075306,
+        "motor_strength_scale": 0.8287215818198552,
+        "ground_friction": 0.8185154460412138,
+        "median_last_reward": 19.28
+      },
+      {
+        "robot_id": "dr_narrow_seed058",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.401426,
+        "total_mass_kg": 13.296045880000005,
+        "alpha": 0.9460422332090775,
+        "kp": 16.922623449741067,
+        "pd_gain_scale": 0.9284090962919046,
+        "motor_strength_scale": 1.115552487665788,
+        "ground_friction": 1.2266260202804848,
+        "median_last_reward": 18.24
+      },
+      {
+        "robot_id": "dr_narrow_seed059",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.681074,
+        "total_mass_kg": 12.822745139999999,
+        "alpha": 1.1696140462297702,
+        "kp": 27.689492748805034,
+        "pd_gain_scale": 0.9465846462167813,
+        "motor_strength_scale": 1.051100896963873,
+        "ground_friction": 0.9864655996869511,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed060",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.322744,
+        "total_mass_kg": 13.932357439999999,
+        "alpha": 0.9203493320186475,
+        "kp": 14.256813653864977,
+        "pd_gain_scale": 1.2246649363436148,
+        "motor_strength_scale": 1.0769605105616344,
+        "ground_friction": 0.592545028010078,
+        "median_last_reward": 17.87459373474121
+      },
+      {
+        "robot_id": "dr_narrow_seed061",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.662894,
+        "total_mass_kg": 18.83663508,
+        "alpha": 1.1297877903653126,
+        "kp": 39.590145735153,
+        "pd_gain_scale": 0.9922010655139373,
+        "motor_strength_scale": 0.8562940722856067,
+        "ground_friction": 0.7556938115499757,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed062",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.466488,
+        "total_mass_kg": 15.40468912,
+        "alpha": 0.8135018841692834,
+        "kp": 22.784164243420427,
+        "pd_gain_scale": 0.7107142920948489,
+        "motor_strength_scale": 1.058324172866034,
+        "ground_friction": 1.2150931452982219,
+        "median_last_reward": 16.92
+      },
+      {
+        "robot_id": "dr_narrow_seed063",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.23854,
+        "total_mass_kg": 12.821000939999998,
+        "alpha": 1.0215764090002346,
+        "kp": 9.696674891891222,
+        "pd_gain_scale": 0.9711217751423025,
+        "motor_strength_scale": 0.8356985243810781,
+        "ground_friction": 0.669341535392487,
+        "median_last_reward": 19.56
+      },
+      {
+        "robot_id": "dr_narrow_seed064",
+        "group": "mixed",
+        "n_success": 4,
+        "flags": [
+          false,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.444152,
+        "total_mass_kg": 13.336918579999995,
+        "alpha": 0.9516394101735081,
+        "kp": 18.7813501664373,
+        "pd_gain_scale": 1.0288551981699343,
+        "motor_strength_scale": 1.0875001488739837,
+        "ground_friction": 0.7971665161995641,
+        "median_last_reward": 17.74
+      },
+      {
+        "robot_id": "dr_narrow_seed065",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.297578,
+        "total_mass_kg": 16.815091380000002,
+        "alpha": 0.8874580200588824,
+        "kp": 15.864987722464692,
+        "pd_gain_scale": 1.003429099817235,
+        "motor_strength_scale": 0.8920158506395097,
+        "ground_friction": 0.6768551660881723,
+        "median_last_reward": 19.25
+      },
+      {
+        "robot_id": "dr_narrow_seed066",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.316684,
+        "total_mass_kg": 17.347694960000002,
+        "alpha": 0.8617150312525104,
+        "kp": 17.418373015490353,
+        "pd_gain_scale": 1.1974572653666473,
+        "motor_strength_scale": 0.8348704014435833,
+        "ground_friction": 0.850849896740825,
+        "median_last_reward": 18.94
+      },
+      {
+        "robot_id": "dr_narrow_seed067",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          true,
+          false,
+          true,
+          false,
+          true
+        ],
+        "leg_length_m": 0.514456,
+        "total_mass_kg": 12.434098524000003,
+        "alpha": 1.0183405719739915,
+        "kp": 20.281600735141666,
+        "pd_gain_scale": 1.0551216995745172,
+        "motor_strength_scale": 1.1285243397537992,
+        "ground_friction": 0.5351714800012847,
+        "median_last_reward": 17.35
+      },
+      {
+        "robot_id": "dr_narrow_seed068",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.416578,
+        "total_mass_kg": 17.7877899,
+        "alpha": 0.9037485879793774,
+        "kp": 23.49405654730104,
+        "pd_gain_scale": 1.1799753906451487,
+        "motor_strength_scale": 1.1368835596394493,
+        "ground_friction": 1.1996720173004412,
+        "median_last_reward": 17.64
+      },
+      {
+        "robot_id": "dr_narrow_seed069",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.332688,
+        "total_mass_kg": 11.459292535999998,
+        "alpha": 0.9184996646689735,
+        "kp": 12.087448328044054,
+        "pd_gain_scale": 1.1727244350986263,
+        "motor_strength_scale": 1.0931132823806615,
+        "ground_friction": 1.0233722427512826,
+        "median_last_reward": 18.57
+      },
+      {
+        "robot_id": "dr_narrow_seed070",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.54106,
+        "total_mass_kg": 18.258913676,
+        "alpha": 1.1709922154475834,
+        "kp": 31.322762068163055,
+        "pd_gain_scale": 0.8573708003711362,
+        "motor_strength_scale": 0.9452618699149694,
+        "ground_friction": 0.8394227729354424,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed071",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.496028,
+        "total_mass_kg": 17.0249751,
+        "alpha": 0.8742301099274158,
+        "kp": 26.775177945722085,
+        "pd_gain_scale": 1.1299936043553518,
+        "motor_strength_scale": 0.9289657727314395,
+        "ground_friction": 0.6752949426665943,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed072",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.37154,
+        "total_mass_kg": 16.96612378,
+        "alpha": 0.8426952809021243,
+        "kp": 19.986092629403387,
+        "pd_gain_scale": 1.2680055531309455,
+        "motor_strength_scale": 0.9728588780733403,
+        "ground_friction": 0.8755091545077005,
+        "median_last_reward": 18.42
+      },
+      {
+        "robot_id": "dr_narrow_seed073",
+        "group": "mixed",
+        "n_success": 4,
+        "flags": [
+          true,
+          true,
+          false,
+          true,
+          true
+        ],
+        "leg_length_m": 0.455672,
+        "total_mass_kg": 12.711895570000005,
+        "alpha": 1.0570759663144316,
+        "kp": 18.36548270024015,
+        "pd_gain_scale": 1.058080028703551,
+        "motor_strength_scale": 0.9616332697570256,
+        "ground_friction": 0.7329709639236093,
+        "median_last_reward": 17.95
+      },
+      {
+        "robot_id": "dr_narrow_seed074",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          true,
+          true,
+          false,
+          false,
+          true
+        ],
+        "leg_length_m": 0.510548,
+        "total_mass_kg": 16.94234722,
+        "alpha": 0.8808809173720966,
+        "kp": 27.42520264324415,
+        "pd_gain_scale": 0.9858566904195704,
+        "motor_strength_scale": 1.147988801382429,
+        "ground_friction": 0.584675656377588,
+        "median_last_reward": 17.55
+      },
+      {
+        "robot_id": "dr_narrow_seed075",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "leg_length_m": 0.607642,
+        "total_mass_kg": 12.20607168,
+        "alpha": 1.0275760880476983,
+        "kp": 23.51599658774619,
+        "pd_gain_scale": 1.1030747064274287,
+        "motor_strength_scale": 1.059256480971227,
+        "ground_friction": 1.2001866262039422,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed076",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.328696,
+        "total_mass_kg": 18.308596759999997,
+        "alpha": 0.9243319199025422,
+        "kp": 19.080474321811288,
+        "pd_gain_scale": 0.7992107363923899,
+        "motor_strength_scale": 1.144077310057873,
+        "ground_friction": 1.070554166046495,
+        "median_last_reward": 19.53
+      },
+      {
+        "robot_id": "dr_narrow_seed077",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.623616,
+        "total_mass_kg": 13.452384799999999,
+        "alpha": 1.1676436127196728,
+        "kp": 26.598443239949393,
+        "pd_gain_scale": 1.129115132367854,
+        "motor_strength_scale": 0.9602218014719557,
+        "ground_friction": 0.9090671941819286,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed078",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.453258,
+        "total_mass_kg": 18.00386144,
+        "alpha": 0.8192724910000951,
+        "kp": 25.873240652543355,
+        "pd_gain_scale": 1.2525872743023894,
+        "motor_strength_scale": 1.060095101451373,
+        "ground_friction": 0.8655738370618152,
+        "median_last_reward": 17.95
+      },
+      {
+        "robot_id": "dr_narrow_seed079",
+        "group": "mixed",
+        "n_success": 3,
+        "flags": [
+          false,
+          true,
+          true,
+          false,
+          true
+        ],
+        "leg_length_m": 0.426448,
+        "total_mass_kg": 17.534752199999996,
+        "alpha": 1.0002672505361525,
+        "kp": 23.708572335947796,
+        "pd_gain_scale": 1.1926677372998842,
+        "motor_strength_scale": 1.0846926301665203,
+        "ground_friction": 0.6706847962744722,
+        "median_last_reward": 16.44
+      },
+      {
+        "robot_id": "dr_narrow_seed080",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.33084,
+        "total_mass_kg": 12.420605559999997,
+        "alpha": 1.008766286600102,
+        "kp": 13.028681585770403,
+        "pd_gain_scale": 0.7482638136230764,
+        "motor_strength_scale": 1.1987427585206318,
+        "ground_friction": 0.5903797390201294,
+        "median_last_reward": 18.42
+      },
+      {
+        "robot_id": "dr_narrow_seed081",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.575196,
+        "total_mass_kg": 12.750008739999997,
+        "alpha": 0.9421676471220946,
+        "kp": 23.252305895748048,
+        "pd_gain_scale": 0.9656172322813693,
+        "motor_strength_scale": 0.9596445965957521,
+        "ground_friction": 1.0888631654086995,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed082",
+        "group": "mixed",
+        "n_success": 4,
+        "flags": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.435734,
+        "total_mass_kg": 19.50157726,
+        "alpha": 0.910090267920535,
+        "kp": 26.942064704735404,
+        "pd_gain_scale": 1.0557922345622446,
+        "motor_strength_scale": 1.0460058467471127,
+        "ground_friction": 0.6005375011080983,
+        "median_last_reward": 17.25
+      },
+      {
+        "robot_id": "dr_narrow_seed083",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.447536,
+        "total_mass_kg": 13.998337740000006,
+        "alpha": 0.902816970842056,
+        "kp": 19.86296747551084,
+        "pd_gain_scale": 0.728274670841185,
+        "motor_strength_scale": 1.0295963659082368,
+        "ground_friction": 0.7205574439110979,
+        "median_last_reward": 17.54
+      },
+      {
+        "robot_id": "dr_narrow_seed084",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.258806,
+        "total_mass_kg": 12.07758538,
+        "alpha": 0.8184163974525942,
+        "kp": 9.910467572364784,
+        "pd_gain_scale": 0.9971836568533248,
+        "motor_strength_scale": 0.9161800501684844,
+        "ground_friction": 0.5982641699546698,
+        "median_last_reward": 18.76
+      },
+      {
+        "robot_id": "dr_narrow_seed085",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.356426,
+        "total_mass_kg": 13.876789679999995,
+        "alpha": 1.0481495258213025,
+        "kp": 15.681877997342031,
+        "pd_gain_scale": 0.8362888861029406,
+        "motor_strength_scale": 1.1703186936715286,
+        "ground_friction": 0.9864791567339745,
+        "median_last_reward": 19.19
+      },
+      {
+        "robot_id": "dr_narrow_seed086",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.24495,
+        "total_mass_kg": 15.822971200000003,
+        "alpha": 0.8810427814515562,
+        "kp": 12.288678136075259,
+        "pd_gain_scale": 1.2054513293523144,
+        "motor_strength_scale": 0.9001406548060714,
+        "ground_friction": 0.8650645235968153,
+        "median_last_reward": 19.36
+      },
+      {
+        "robot_id": "dr_narrow_seed087",
+        "group": "never",
+        "n_success": 0,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.665758,
+        "total_mass_kg": 15.446601919999997,
+        "alpha": 1.0625056740931826,
+        "kp": 32.605362734363005,
+        "pd_gain_scale": 0.9003411047687586,
+        "motor_strength_scale": 1.0667441433682678,
+        "ground_friction": 0.9627789628336598,
+        "median_last_reward": 0.02
+      },
+      {
+        "robot_id": "dr_narrow_seed088",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "leg_length_m": 0.463928,
+        "total_mass_kg": 16.977528059999997,
+        "alpha": 1.0590204197412094,
+        "kp": 24.97265570854594,
+        "pd_gain_scale": 0.7059315322242691,
+        "motor_strength_scale": 1.171495372615425,
+        "ground_friction": 0.8426311162535608,
+        "median_last_reward": 0.03
+      }
+    ]
+  }
+}

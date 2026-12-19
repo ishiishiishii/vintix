@@ -106,7 +106,7 @@ def main() -> None:
 
     per_seed = {k: summarize(v) for k, v in by_seed.items()}
 
-    n_compare = min(84, max_done[5])
+    n_compare = max_done[5]
     compare_ids = [robot_id(i) for i in range(1, n_compare + 1)]
     seed_maps = {
         seed: {row["robot_id"]: row["success"] for row in by_seed[str(seed)]}
