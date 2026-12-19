@@ -2211,34 +2211,34 @@
       }
     ]
   },
-  "seeds_1_to_5_bodies_001_to_092": {
-    "n_bodies": 92,
+  "seeds_1_to_5_bodies_001_to_096": {
+    "n_bodies": 96,
     "n_seeds": 5,
     "groups": {
       "always": {
-        "n": 48,
+        "n": 50,
         "leg_length_m": {
-          "n": 48,
+          "n": 50,
           "min": 0.205888,
-          "median": 0.329768,
+          "median": 0.331426,
           "max": 0.498786
         },
         "total_mass_kg": {
-          "n": 48,
+          "n": 50,
           "min": 10.628476180000003,
           "median": 14.238189169999998,
-          "max": 18.630000659999997
+          "max": 19.519088600000003
         },
         "alpha": {
-          "n": 48,
+          "n": 50,
           "min": 0.80414966155428,
           "median": 0.9108072945271106,
           "max": 1.19560460539024
         },
         "kp": {
-          "n": 48,
+          "n": 50,
           "min": 7.962089711950363,
-          "median": 14.661922615856488,
+          "median": 14.953697744424428,
           "max": 25.873240652543355
         },
         "ids": [
@@ -2289,33 +2289,35 @@
           "dr_narrow_seed085",
           "dr_narrow_seed086",
           "dr_narrow_seed089",
-          "dr_narrow_seed091"
+          "dr_narrow_seed091",
+          "dr_narrow_seed093",
+          "dr_narrow_seed096"
         ]
       },
       "mixed": {
-        "n": 25,
+        "n": 27,
         "leg_length_m": {
-          "n": 25,
+          "n": 27,
           "min": 0.398056,
-          "median": 0.496028,
+          "median": 0.498492,
           "max": 0.61369
         },
         "total_mass_kg": {
-          "n": 25,
+          "n": 27,
           "min": 11.036718035999998,
-          "median": 13.523587139999998,
+          "median": 13.697246779999997,
           "max": 19.50157726
         },
         "alpha": {
-          "n": 25,
+          "n": 27,
           "min": 0.8135018841692834,
           "median": 0.9702885642075583,
           "max": 1.1543521997750503
         },
         "kp": {
-          "n": 25,
+          "n": 27,
           "min": 17.071236738712297,
-          "median": 22.918118871517027,
+          "median": 23.252305895748048,
           "max": 30.052924680463416
         },
         "ids": [
@@ -2343,7 +2345,9 @@
           "dr_narrow_seed082",
           "dr_narrow_seed088",
           "dr_narrow_seed090",
-          "dr_narrow_seed092"
+          "dr_narrow_seed092",
+          "dr_narrow_seed094",
+          "dr_narrow_seed095"
         ]
       },
       "never": {
@@ -2409,31 +2413,31 @@
       {
         "lo": 0.3,
         "hi": 0.4,
-        "n": 25,
-        "n_always": 24,
+        "n": 26,
+        "n_always": 25,
         "n_mixed": 1,
         "n_never": 0,
-        "mean_seed_success": 0.992,
-        "median_last_reward": 18.891708374023438
+        "mean_seed_success": 0.9923076923076923,
+        "median_last_reward": 18.90585418701172
       },
       {
         "lo": 0.4,
         "hi": 0.5,
-        "n": 20,
-        "n_always": 7,
+        "n": 21,
+        "n_always": 8,
         "n_mixed": 13,
         "n_never": 0,
-        "mean_seed_success": 0.71,
-        "median_last_reward": 17.585
+        "mean_seed_success": 0.7238095238095238,
+        "median_last_reward": 17.62
       },
       {
         "lo": 0.5,
         "hi": 0.6,
-        "n": 16,
+        "n": 18,
         "n_always": 0,
-        "n_mixed": 9,
+        "n_mixed": 11,
         "n_never": 7,
-        "mean_seed_success": 0.275,
+        "mean_seed_success": 0.26666666666666666,
         "median_last_reward": 0.03
       },
       {
@@ -2451,12 +2455,12 @@
       {
         "lo": 10.0,
         "hi": 12.0,
-        "n": 12,
-        "n_always": 10,
+        "n": 13,
+        "n_always": 11,
         "n_mixed": 2,
         "n_never": 0,
-        "mean_seed_success": 0.9166666666666666,
-        "median_last_reward": 18.695
+        "mean_seed_success": 0.9230769230769231,
+        "median_last_reward": 18.65
       },
       {
         "lo": 12.0,
@@ -2471,42 +2475,42 @@
       {
         "lo": 14.0,
         "hi": 16.0,
-        "n": 14,
+        "n": 15,
         "n_always": 5,
-        "n_mixed": 1,
+        "n_mixed": 2,
         "n_never": 8,
-        "mean_seed_success": 0.4,
+        "mean_seed_success": 0.38666666666666666,
         "median_last_reward": 0.03
       },
       {
         "lo": 16.0,
         "hi": 18.0,
-        "n": 23,
+        "n": 24,
         "n_always": 15,
-        "n_mixed": 6,
+        "n_mixed": 7,
         "n_never": 2,
-        "mean_seed_success": 0.7739130434782608,
-        "median_last_reward": 18.569316864013672
+        "mean_seed_success": 0.75,
+        "median_last_reward": 18.494658432006837
       },
       {
         "lo": 18.0,
         "hi": 21.0,
-        "n": 13,
-        "n_always": 5,
+        "n": 14,
+        "n_always": 6,
         "n_mixed": 3,
         "n_never": 5,
-        "mean_seed_success": 0.49230769230769234,
-        "median_last_reward": 0.03
+        "mean_seed_success": 0.5285714285714286,
+        "median_last_reward": 8.64
       }
     ],
     "overlap_leg_0p40_0p62": {
-      "n": 39,
-      "n_always": 7,
-      "n_mixed": 24,
+      "n": 42,
+      "n_always": 8,
+      "n_mixed": 26,
       "n_never": 8,
       "kp_median": {
-        "always": 20.466921688669395,
-        "mixed": 23.085212383632538,
+        "always": 20.164944582090115,
+        "mixed": 23.310286290284303,
         "never": 27.093273529810432
       }
     },
@@ -4350,6 +4354,86 @@
         "motor_strength_scale": 1.08707155420237,
         "ground_friction": 1.2039354086994025,
         "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed093",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.358514,
+        "total_mass_kg": 19.519088600000003,
+        "alpha": 1.0425417351105901,
+        "kp": 22.18734533191418,
+        "pd_gain_scale": 0.9498102942955495,
+        "motor_strength_scale": 0.8942392778732022,
+        "ground_friction": 1.059129090124208,
+        "median_last_reward": 19.45
+      },
+      {
+        "robot_id": "dr_narrow_seed094",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "leg_length_m": 0.551362,
+        "total_mass_kg": 15.12631662,
+        "alpha": 1.0877543144975834,
+        "kp": 26.4429379428484,
+        "pd_gain_scale": 0.8841795359373693,
+        "motor_strength_scale": 1.181445914150105,
+        "ground_friction": 0.8711095777519176,
+        "median_last_reward": 0.03
+      },
+      {
+        "robot_id": "dr_narrow_seed095",
+        "group": "mixed",
+        "n_success": 1,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "leg_length_m": 0.526522,
+        "total_mass_kg": 17.039693179999997,
+        "alpha": 0.8915213950227605,
+        "kp": 28.445788770794955,
+        "pd_gain_scale": 1.2750948115873464,
+        "motor_strength_scale": 1.0033468402868007,
+        "ground_friction": 1.2310549959101316,
+        "median_last_reward": 0.0337514653801918
+      },
+      {
+        "robot_id": "dr_narrow_seed096",
+        "group": "always",
+        "n_success": 5,
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "leg_length_m": 0.497102,
+        "total_mass_kg": 11.345960997999997,
+        "alpha": 0.8858747556067307,
+        "kp": 17.882427984958085,
+        "pd_gain_scale": 0.8744909103994677,
+        "motor_strength_scale": 0.9306189862775102,
+        "ground_friction": 0.5292177234309828,
+        "median_last_reward": 17.62
       }
     ]
   }
