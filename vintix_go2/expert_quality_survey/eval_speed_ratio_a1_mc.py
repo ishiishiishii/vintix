@@ -47,6 +47,12 @@ def main():
     ap.add_argument("--rollout_steps", type=int, default=1000)
     ap.add_argument("--out_json", type=str, default="")
     ap.add_argument("--cmd_vx", type=float, default=0.5)
+    ap.add_argument("--video", type=str, default="", help="optional mp4 path (1 env camera)")
+    ap.add_argument(
+        "--follow_cam",
+        action="store_true",
+        help="keep recording camera close and follow env-0 base (for gait QA)",
+    )
     args = ap.parse_args()
 
     env_cfg, obs_cfg, reward_cfg, command_cfg, EnvCls, get_train_cfg = _load_cfgs(
@@ -88,6 +94,13 @@ def main():
     if isinstance(obs, tuple):
         obs = obs[0]
 
+    record = bool(args.video)
+    if record:
+        Path(args.video).parent.mkdir(parents=True, exist_ok=True)
+        if args.follow_cam:
+            env.cam.set_pose(pos=(2.2, -2.0, 1.1), lookat=(0.0, 0.0, 0.35))
+        env.cam.start_recording()
+
     ep_len = torch.zeros(n, device=gs.device)
     ep_ret = torch.zeros(n, device=gs.device)
     finished_lens, finished_rets = [], []
@@ -118,9 +131,21 @@ def main():
             ep_ret = torch.where(done, torch.zeros_like(ep_ret), ep_ret)
         alive = alive & (~reset)
 
+        if record:
+            if args.follow_cam and hasattr(env, "base_pos"):
+                p = env.base_pos[0].detach().float().cpu().numpy()
+                env.cam.set_pose(
+                    pos=(float(p[0]) + 2.2, float(p[1]) - 2.0, float(p[2]) + 0.9),
+                    lookat=(float(p[0]), float(p[1]), float(p[2]) + 0.25),
+                )
+            env.cam.render()
+
     if alive.any():
         finished_lens += ep_len[alive].tolist()
         finished_rets += ep_ret[alive].tolist()
+
+    if record:
+        env.cam.stop_recording(save_to_filename=str(args.video), fps=int(1.0 / env.dt))
 
     vx_all = np.concatenate(vx_meas)
     err_all = np.concatenate(vx_err_sq)
@@ -145,7 +170,7 @@ def main():
         "speed_ratio_vs_cmd": speed_ratio,
         "pass_completion": completion >= 0.95,
         "pass_speed": speed_ratio >= 0.80 if abs(cmd_vx) > 1e-6 else False,
-        "video": None,
+        "video": args.video or None,
         "note": "Judge by completion + speed tracking; return is reference only. Wrapper for a1/minicheetah (#32).",
     }
     text = json.dumps(payload, indent=2) + "\n"

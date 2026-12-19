@@ -1,0 +1,18 @@
+{
+  "robot": "a1",
+  "model_path": "/workspace/Genesis/logs/a1-walking/model_350.pt",
+  "checked_at_utc": "2026-12-19T12:16:50Z",
+  "num_envs": 1,
+  "rollout_steps": 1000,
+  "cmd_vx": 0.5,
+  "completion_rate": 1.0,
+  "mean_episode_length": 1000.0,
+  "mean_return": 20.85930714143578,
+  "mean_forward_vx": 0.4856768846511841,
+  "vx_tracking_rmse": 0.047549083828926086,
+  "speed_ratio_vs_cmd": 0.9713537693023682,
+  "pass_completion": true,
+  "pass_speed": true,
+  "video": "/workspace/vintix_go2/expert_quality_survey/figures/videos/a1_expert_follow_cam.mp4",
+  "note": "Judge by completion + speed tracking; return is reference only. Wrapper for a1/minicheetah (#32)."
+}

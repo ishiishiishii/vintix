@@ -108,8 +108,8 @@ bash vintix_go2/expert_quality_survey/run_a1_mc_speed_ratio.sh
 |------|----------|------|
 | Go1 | `go1_body_scale_zeroshot/figures/demo_videos/go1_expert_mass_s1p000_nominal.mp4` | 寄りカメラ。脚が見える |
 | Go2 | `isciia_presentation/videos/opening_go2_expert_on_go2.mp4` | 寄りカメラ。脚が見える |
-| A1 | `Expert_result/unitreea1/expert_unitreea1.mp4` | 遠景。歩容の細部は読み取りにくい |
-| Mini Cheetah | `Expert_result/minicheetah/expert_minicheetah.mp4` | 遠景。`movie/minicheetah_expert_walking.mp4` も遠景 |
+| A1 | `expert_quality_survey/figures/videos/a1_expert_follow_cam.mp4` | 寄りカメラ。脚が見える。旧 `Expert_result/unitreea1/expert_unitreea1.mp4` は遠景 |
+| Mini Cheetah | `expert_quality_survey/figures/videos/minicheetah_expert_follow_cam.mp4` | 寄りカメラ。脚が見える。旧 `Expert_result/minicheetah/expert_minicheetah.mp4` は遠景 |
 
 ## 拡充機・最終採用 ckpt の動画リスト（机上・ユーザー確認用）
 
@@ -135,8 +135,10 @@ bash vintix_go2/expert_quality_survey/run_a1_mc_speed_ratio.sh
 | Spot 採用 | `spot_isaac601_adopted_t2p0.png` | 4 脚が見える。胴はおおむね水平 |
 | B1 採用 | `b1_morfic901_adopted_t1p5.png` | 4 脚が見える。胴はおおむね水平 |
 | Laikago 採用 | `laikago_unitree_adopted_t1p5.png` | 4 脚が見える。胴はおおむね水平 |
-| A1 | `a1_expert_distant_camera_t1p5.png` | 機体が画面内で小さい |
-| Mini Cheetah | `minicheetah_expert_distant_camera_t1p5.png` | 機体が画面内で小さい |
+| A1 旧遠景 | `a1_expert_distant_camera_t1p5.png` | 機体が画面内で小さい |
+| Mini Cheetah 旧遠景 | `minicheetah_expert_distant_camera_t1p5.png` | 機体が画面内で小さい |
+| A1 寄り | `a1_expert_follow_cam_t1p5.png` | 機体が大きく写る。胴と複数の脚が見える。旧遠景より追いやすい |
+| Mini Cheetah 寄り | `minicheetah_expert_follow_cam_t1p5.png` | 4 脚が見える。胴はおおむね水平 |
 
 ## 次
 - **完了（2026-12-15 21:30–23:42 UTC）:** 既存4機の指令比短評価。Go1 **98.3%** / Go2 **97.5%** / A1 **97.1%** / Mini Cheetah **97.2%**（いずれも完走 100%、合格線超え）
@@ -144,4 +146,5 @@ bash vintix_go2/expert_quality_survey/run_a1_mc_speed_ratio.sh
 - **完了（2026-12-19 机上）:** 既存4機の見た目確認用パスを上表に追加（新規録画なし）
 - **完了（2026-12-19 机上）:** 拡充機の定量表と動画パスを #16 最終採用本に揃えた。旧 Aliengo 動画はメッシュ崩れ。A1/MC は寄り動画が既存ファイルに無い
 - 上の動画リストをユーザーが確認したら、見た目メモを本下書きと Notion に追記（残り判断）
-- A1 / Mini Cheetah の寄りカメラ再録画は GPU 空き後（#11 seed5 収集中は起動しない）
+- **完了（2026-12-19 12:16–12:18 UTC）:** A1 / Mini Cheetah の寄りカメラ動画を再録画。1 env × 1000 step、指令 0.5 m/s。A1 完走 100%・指令比 **97.1%**、Mini Cheetah 完走 100%・指令比 **96.4%**。静止画では脚が見える（Mini Cheetah は 4 脚を識別できる）。見た目合否はユーザー判断
+- 上の動画リストをユーザーが確認したら、見た目メモを本下書きと Notion に追記（残り判断）

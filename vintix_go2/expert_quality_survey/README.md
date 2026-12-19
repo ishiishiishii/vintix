@@ -47,6 +47,13 @@ bash vintix_go2/expert_quality_survey/run_a1_mc_speed_ratio.sh
 
 ## 実行ログ
 
+### 2026-12-19 21:18 JST（tick 20261219_121037）— A1 / Mini Cheetah の寄り動画を録画した
+
+- **分かったこと:** #11 seed5 完了後に GPU が空いたので、A1 と Mini Cheetah の寄りカメラ動画を撮った。1 env × 1000 step・指令 0.5 m/s。A1 は完走 **100%**・実測 vx **0.486**・指令比 **97.1%**・報酬 20.86。Mini Cheetah は完走 **100%**・実測 vx **0.482**・指令比 **96.4%**・報酬 21.05。いずれも完走 ≥95%・指令比 ≥80% を満たす。t=1.5 s の静止画では脚が見える（Mini Cheetah は 4 脚を識別できる）。見た目合否は断定していない
+- **実行内容:** 実験ディレクトリ側ラッパ `eval_speed_ratio_a1_mc.py` に `--video` / `--follow_cam` を足し、共通 `eval_expert_quality.py` は変更していない。ckpt は `a1-walking/model_350.pt` と `minicheetah-walking/model_2990.pt`
+- **成果物:** `figures/videos/a1_expert_follow_cam.mp4`、`figures/videos/minicheetah_expert_follow_cam.mp4`、`figures/a1_expert_follow_cam_t1p5.png`、`figures/minicheetah_expert_follow_cam_t1p5.png`、`results/{a1,minicheetah}_follow_cam_quality.json`
+- **次:** ユーザーの見た目確認。Issue [#32](https://github.com/ishiishiishii/vintix/issues/32)
+
 ### 2026-12-19 13:33 JST（tick 20261219_043019）— 拡充機を #16 最終採用本に揃え、動画の見え方をメモした
 
 - **分かったこと:** 下書きの拡充機表は B1 以外、途中 ckpt のままだった。最終採用は Aliengo morfic（指令比 **97.3%**）/ ANYmal-B morfic（**100.6%**）/ B1 morfic901（**98.6%**）/ Spot isaac601（**97.2%**）/ Laikago unitree（**99.3%**）。いずれも完走 100%・指令比 ≥80%。旧 Aliengo 動画 `aliengo_walk_model300.mp4` は白い塊で脚が見えない。A1 / Mini Cheetah の既存動画は遠景。
